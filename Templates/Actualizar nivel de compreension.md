@@ -8,6 +8,11 @@ const nuevoNivel = await tp.system.suggester(
     ["❓", "🤔", "💡", "✅", "🎯", "COMPLETADO"]
 );
 
+const resultadoRepaso = await tp.system.suggester(
+    ["❌ Fallado", "🟠 Difícil", "✅ Correcto", "🟢 Fácil"],
+    ["fallado", "dificil", "correcto", "facil"]
+);
+
 // 2. Seleccionar Días para Próxima Revisión (si aplica)
 let dias = null;
 if (nuevoNivel !== "COMPLETADO") {
@@ -38,6 +43,7 @@ await app.fileManager.processFrontMatter(file, (fm) => {
     } else {
         fm["nivel-comprension"] = nuevoNivel;
         fm["proxima-revision"] = tp.date.now("YYYY-MM-DD", dias);
+        fm["intervalo-dias"] = dias;
         if (nuevoNivel === "✅" || nuevoNivel === "🎯") {
             fm.status = "🌳 Maduro";
         } else if (nuevoNivel === "💡") {
@@ -47,6 +53,7 @@ await app.fileManager.processFrontMatter(file, (fm) => {
         }
     }
     fm["ultima-revision"] = tp.date.now("YYYY-MM-DD");
+    fm["resultado-repaso"] = resultadoRepaso;
     fm.modified = tp.date.now("YYYY-MM-DD");
     
     // B. Actualizar Tiempo Estimado

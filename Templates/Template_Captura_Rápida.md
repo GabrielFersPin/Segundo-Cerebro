@@ -2,13 +2,16 @@
 created: <% tp.date.now("YYYY-MM-DD") %>
 modified: <% tp.date.now("YYYY-MM-DD") %>
 area: ""
-tipo_nota: "captura_rapida"
-status: "🌱"
+tipo_nota: captura_rapida
+status: "captura"
 nivel-comprension: ""
+resultado-repaso: ""
 proxima-revision: "<% tp.date.now('YYYY-MM-DD', 2) %>"
 ultima-revision: "<% tp.date.now('YYYY-MM-DD') %>"
 veces-revisado: 0
+intervalo-dias: 2
 tiempo-repaso: "5min"
+prioridad: "media"
 ---
 
 # <% await tp.system.prompt("📌 Título del concepto:") %>
@@ -180,6 +183,17 @@ _%>
 
 -
 -
+
+## 🔗 Conexiones explicadas
+
+- [[ ]] — Se relaciona porque...
+
+## 🧪 Aplicación
+
+- [ ] Explicarlo sin consultar la nota
+- [ ] Resolver un caso nuevo o escribir un ejemplo
+- [ ] Compararlo con una alternativa
+- [ ] Usarlo en un proyecto
 
 ---
 

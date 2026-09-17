@@ -13,6 +13,11 @@ const nivelComprension = await tp.system.suggester(
     ["❓", "🤔", "💡", "✅", "🎯"]
 );
 
+const resultadoRepaso = await tp.system.suggester(
+    ["⏳ Pendiente", "❌ Fallado", "🟠 Difícil", "✅ Correcto", "🟢 Fácil"],
+    ["", "fallado", "dificil", "correcto", "facil"]
+);
+
 const diasHastaRevision = await tp.system.prompt(
     "📅 Días hasta próxima revisión:",
     "7"
@@ -52,9 +57,11 @@ await app.fileManager.processFrontMatter(file, (frontmatter) => {
     frontmatter.tipo_nota = frontmatter.tipo_nota || "tecnica";
     frontmatter.area = area;
     frontmatter["nivel-comprension"] = nivelComprension;
+    frontmatter["resultado-repaso"] = resultadoRepaso;
     frontmatter["proxima-revision"] = proximaRevision;
     frontmatter["ultima-revision"] = tp.date.now("YYYY-MM-DD");
     frontmatter["veces-revisado"] = frontmatter["veces-revisado"] || 0;
+    frontmatter["intervalo-dias"] = parseInt(diasHastaRevision) || 7;
     frontmatter.estado = estadoCalculado;
     frontmatter["tiempo-repaso"] = tiempoRepaso;
 });

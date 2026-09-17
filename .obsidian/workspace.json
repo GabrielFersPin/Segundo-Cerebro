@@ -4,53 +4,38 @@
     "type": "split",
     "children": [
       {
-        "id": "83b95c6fc3f6a7d9",
+        "id": "8067ba5ed22056a6",
         "type": "tabs",
         "children": [
           {
-            "id": "f76ea66aad094ebe",
+            "id": "271e790ccb11bda5",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Data Studies/Cloud/AWS/Security & Governance/Amazon GuardDuty.md",
+                "file": "Dashboard_General.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Amazon GuardDuty"
+              "title": "Dashboard_General"
             }
           },
           {
-            "id": "7dab3549218e42c4",
+            "id": "d8b9a3d65d402c9b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Data Studies/Cloud/AWS/Security & Governance/AWS Shield.md",
+                "file": "Data Studies/Big Data/PySpark/Lectura y escritura de datos.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AWS Shield"
-            }
-          },
-          {
-            "id": "e2812b5d9dd587b8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Data Studies/Cloud/AWS/Security & Governance/Amazon Inspector.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Amazon Inspector"
+              "title": "Lectura y escritura de datos"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -232,44 +217,43 @@
       "card-board:CardBoard": false
     }
   },
-  "active": "60dfcc24e4dc9430",
+  "active": "271e790ccb11bda5",
   "lastOpenFiles": [
+    "Data Studies/Big Data/PySpark/SparkContext.md",
+    "__pycache__/migrar_data_studies.cpython-312.pyc",
+    "migrar_data_studies.py",
+    "__pycache__/crear_nota.cpython-312.pyc",
+    "__pycache__/agent_crewai.cpython-312.pyc",
+    "__pycache__",
+    "Dashboard_General.md",
+    "Data Studies/Big Data/PySpark/PySpark - Métodos más utilizados.md",
+    "Data Studies/Big Data/PySpark/Lectura y escritura de datos.md",
+    "Data Studies/Big Data/Spark.md",
+    "Data Studies/Cloud/AWS/Network/AWS Direct Connect.md",
+    "Data Studies/Cloud/AWS/Network/Security Groups.md",
+    "Data Studies/Cloud/AWS/Architecture & IaC/AWS CloudFormation.md",
+    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Autopilot.md",
+    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Services.md",
+    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Model Registry.md",
+    "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeDeploy.md",
+    "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeBuild.md",
+    "Ideas y Tareas.md",
+    "Data Studies/Big Data/PySpark/SparkSession.md",
+    "Data Studies/Big Data/PySpark",
+    "Sin título.md",
+    "Reading/Libros que quiero leer.md",
+    "Data Studies/Cloud/AWS/Security & Governance/Amazon GuardDuty.md",
+    "Data Studies/Cloud/AWS/Security & Governance/AWS Shield.md",
+    "Data Studies/Cloud/AWS/Security & Governance/Amazon Inspector.md",
+    "Data Studies/Cloud/AWS/Security & Governance/AWS Security Hub.md",
     "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Clarify.md",
     "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Training Jobs.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Services.md",
     "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Processing job.md",
     "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Pipelines.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Model Registry.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Model Monitor.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Model Cards.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Lineage.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker JumpStart.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Inference.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Feature Store.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Experiments.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Endpoints.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Data Wrangler.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Autopilot.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker AI Clarify.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Trainning Jobs.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Services.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Processing job.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Pipelines.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Model Registry.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Model Monitor.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Model Cards.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker Lineage.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/AWS SageMaker JumpStart.md",
     "Data Studies/Cloud/AWS/Amazon SageMaker",
     "Data Studies/Cloud/AWS/Developer Tools & DevOps",
     "Data Studies/Cloud/AWS/Messaging & Integration",
     "Data Studies/Cloud/AWS/Architecture & IaC",
-    "Data Studies/Cloud/AWS/Security & Governance",
-    "Data Studies/Cloud/AWS/AI & GenAI",
-    "Data Studies/Cloud/AWS/Data & Analytics",
-    "Data Studies/Cloud/AWS/Databases/Amazon Timestream",
-    "Data Studies/Cloud/AWS/Databases",
-    "Data Studies/Cloud/AWS/Compute",
     "Data Studies/Cloud/AWS/Pasted image 20260812130040.png",
     "Data Studies/Cloud/AWS/Pasted image 20260812130035.png",
     "Data Studies/Cloud/AWS/Pasted image 20260814100325.png",
