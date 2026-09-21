@@ -4,35 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "8067ba5ed22056a6",
+        "id": "86e65b8ecef82a9a",
         "type": "tabs",
         "children": [
           {
-            "id": "271e790ccb11bda5",
+            "id": "5851259c85f0d69a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dashboard_General.md",
+                "file": "Data Studies/Cloud/AWS/Network/AWS Direct Connect.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dashboard_General"
-            }
-          },
-          {
-            "id": "d8b9a3d65d402c9b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Data Studies/Big Data/PySpark/Lectura y escritura de datos.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Lectura y escritura de datos"
+              "title": "AWS Direct Connect"
             }
           }
         ]
@@ -200,6 +186,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "flashcards-obsidian:Update Anki from current note": false,
       "bases:Crear nueva base": false,
       "switcher:Abrir selector rápido": false,
       "graph:Abrir vista gráfica": false,
@@ -209,7 +196,6 @@
       "templates:Insertar plantilla": false,
       "command-palette:Abrir paleta de comandos": false,
       "templater-obsidian:Templater": false,
-      "flashcards-obsidian:Generate flashcards": false,
       "obsidian-kanban:Create new board": false,
       "obsidian-excalidraw-plugin:Nuevo Bosquejo": false,
       "obsidian-spaced-repetition:Revisar Tarjetas": false,
@@ -217,39 +203,40 @@
       "card-board:CardBoard": false
     }
   },
-  "active": "271e790ccb11bda5",
+  "active": "5851259c85f0d69a",
   "lastOpenFiles": [
+    "Dashboard_General.md",
+    "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeBuild.md",
+    "Data Studies/Big Data/PySpark/SparkSession.md",
     "Data Studies/Big Data/PySpark/SparkContext.md",
+    "Data Studies/Redes/URL.md",
+    "Journal/2026-09-03.md",
+    "Journal/2026-03-10.md",
+    "Journal/2025-11-25.md",
+    "Journal/2025-11-23.md",
+    "Journal/Daily Reflections 987e386f166c48bb82d28f21d1b7a0f4.md",
+    "Journal/Daily Reflections 207d9e6377644084b3b5efce31f78aa1.md",
+    "Journal/Daily Entry fb31871c7b184c1f94e1c510bcd92aab.md",
+    "Journal/Dayli Reflections 8a0e5988bc4d4e2c9070723ed768d7ae.md",
+    "Journal/Daily reflections 87dc04d1fd8e4cdfb4584d155481c8fb.md",
+    "Journal/Daily reflections 314766cabffc459c906abadbcdc248e5.md",
+    "Journal/Daily Reflections bf05386d458144c1ac76f2c6e1fdaea9.md",
+    "Journal/Daily Reflections 5fead1e0d4634955af0cce96b51a5738.md",
+    "Journal/2025-11-28.md",
+    "Journal/Thoughts.md",
+    "Journal/Maria Clara.md",
+    "Journal/2026-01-05.md",
+    "Journal/Journal.md",
+    "Journal/Daily reflections bf2984fa6ee645b4a9e8da259aa2fc1a.md",
+    "Journal/2026-04-24.md",
+    "Journal/2026-05-29.md",
+    "Journal/2026-08-04.md",
     "__pycache__/migrar_data_studies.cpython-312.pyc",
     "migrar_data_studies.py",
     "__pycache__/crear_nota.cpython-312.pyc",
     "__pycache__/agent_crewai.cpython-312.pyc",
     "__pycache__",
-    "Dashboard_General.md",
-    "Data Studies/Big Data/PySpark/PySpark - Métodos más utilizados.md",
-    "Data Studies/Big Data/PySpark/Lectura y escritura de datos.md",
-    "Data Studies/Big Data/Spark.md",
-    "Data Studies/Cloud/AWS/Network/AWS Direct Connect.md",
-    "Data Studies/Cloud/AWS/Network/Security Groups.md",
-    "Data Studies/Cloud/AWS/Architecture & IaC/AWS CloudFormation.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Autopilot.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Services.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Model Registry.md",
-    "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeDeploy.md",
-    "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeBuild.md",
-    "Ideas y Tareas.md",
-    "Data Studies/Big Data/PySpark/SparkSession.md",
     "Data Studies/Big Data/PySpark",
-    "Sin título.md",
-    "Reading/Libros que quiero leer.md",
-    "Data Studies/Cloud/AWS/Security & Governance/Amazon GuardDuty.md",
-    "Data Studies/Cloud/AWS/Security & Governance/AWS Shield.md",
-    "Data Studies/Cloud/AWS/Security & Governance/Amazon Inspector.md",
-    "Data Studies/Cloud/AWS/Security & Governance/AWS Security Hub.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Clarify.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Training Jobs.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Processing job.md",
-    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Pipelines.md",
     "Data Studies/Cloud/AWS/Amazon SageMaker",
     "Data Studies/Cloud/AWS/Developer Tools & DevOps",
     "Data Studies/Cloud/AWS/Messaging & Integration",

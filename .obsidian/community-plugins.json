@@ -9,5 +9,6 @@
   "obsidian-spaced-repetition",
   "obsidian-shellcommands",
   "templater-obsidian",
-  "dataview"
+  "dataview",
+  "innerlevel-sync"
 ]
