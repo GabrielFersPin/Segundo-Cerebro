@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "86e65b8ecef82a9a",
+        "id": "e8e3c192fd45e146",
         "type": "tabs",
         "children": [
           {
-            "id": "5851259c85f0d69a",
+            "id": "a55834dbd704a1b7",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Data Studies/Cloud/AWS/Network/AWS Direct Connect.md",
+                "file": "Data Studies/Big Data/Spark.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AWS Direct Connect"
+              "title": "Spark"
             }
           }
         ]
@@ -203,9 +203,14 @@
       "card-board:CardBoard": false
     }
   },
-  "active": "5851259c85f0d69a",
+  "active": "a55834dbd704a1b7",
   "lastOpenFiles": [
     "Dashboard_General.md",
+    "Data Studies/Big Data/PySpark/Lectura y escritura de datos.md",
+    "Sin título.md",
+    "Data Studies/Cloud/AWS/Security & Governance/AWS Secret Manager.md",
+    "Data Studies/Cloud/Docker/Docker.md",
+    "Data Studies/Cloud/AWS/Network/AWS Direct Connect.md",
     "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeBuild.md",
     "Data Studies/Big Data/PySpark/SparkSession.md",
     "Data Studies/Big Data/PySpark/SparkContext.md",
@@ -226,11 +231,6 @@
     "Journal/Thoughts.md",
     "Journal/Maria Clara.md",
     "Journal/2026-01-05.md",
-    "Journal/Journal.md",
-    "Journal/Daily reflections bf2984fa6ee645b4a9e8da259aa2fc1a.md",
-    "Journal/2026-04-24.md",
-    "Journal/2026-05-29.md",
-    "Journal/2026-08-04.md",
     "__pycache__/migrar_data_studies.cpython-312.pyc",
     "migrar_data_studies.py",
     "__pycache__/crear_nota.cpython-312.pyc",

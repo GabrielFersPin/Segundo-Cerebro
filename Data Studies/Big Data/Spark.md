@@ -35,7 +35,27 @@ prioridad: "media"
 
 Spark divide los datos y el trabajo entre varias particiones que pueden procesarse en paralelo. Una aplicación Spark tiene un proceso **driver**, que coordina el trabajo, y procesos **executor**, que ejecutan las tareas sobre los datos.
 
-En PySpark, la abstracción principal para trabajar con datos estructurados es el **DataFrame**. Normalmente se crea mediante una [[SparkSession]] y se transforma usando operaciones como `select`, `filter`, `withColumn` y `groupBy`.
+En PySpark, la abstracción principal para trabajar con datos estructurados es el **DataFrame**. Normalmente se crea mediante una [[SparkSession]] y se transforma usando operaciones como `select`, `filter`, `withColumn` y `groupB
+flowchart TD
+    A[Aplicación Spark] --> B[Driver]
+
+    B -->|Coordina el trabajo| C[Planificación de tareas]
+    C --> D[División de datos en particiones]
+
+    D --> P1[Partición 1]
+    D --> P2[Partición 2]
+    D --> P3[Partición 3]
+    D --> P4[Partición N]
+
+    P1 --> E1[Executor 1]
+    P2 --> E2[Executor 2]
+    P3 --> E3[Executor 3]
+    P4 --> E4[Executor N]
+
+    E1 --> R[Procesamiento paralelo]
+    E2 --> R
+    E3 --> R
+    E4 --> R
 
 Spark distingue entre:
 

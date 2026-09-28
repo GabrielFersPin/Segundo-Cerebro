@@ -1,20 +1,20 @@
 ---
 created: 2026-09-10
-modified: 2026-09-16
+modified: 2026-09-25
 area: Big Data
 tipo_nota: tecnica
-status: 🌱 Semilla
-nivel-comprension: 🤔
-proxima-revision: 2026-09-23
-ultima-revision: 2026-09-16
-veces-revisado: 1
+status: 🌿 Creciendo
+nivel-comprension: 💡
+proxima-revision: 2026-10-25
+ultima-revision: 2026-09-25
+veces-revisado: 2
 tiempo-repaso: 5min
 tipo-captura: concepto
 origen: Aprendizaje PySpark
 tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 30
+prioridad: media
 ---
 
 # PySpark - Lectura y escritura de datos
@@ -121,13 +121,13 @@ ventas.write.mode("overwrite").option("header", True).csv("salidas/ventas_csv")
 
 ## 🎴 Flashcards
 
-¿Para qué sirve `inferSchema=True`?::Para pedirle a Spark que intente deducir automáticamente los tipos de las columnas al leer datos, especialmente CSV.
+¿Para qué sirve `inferSchema=True`?::Para pedirle a Spark que intente deducir automáticamente los tipos de las columnas al leer datos, especialmente CSV. #card
 
-¿Qué diferencia hay entre `overwrite` y `append`?::`overwrite` reemplaza los datos existentes; `append` añade nuevos datos al destino.
+¿Qué diferencia hay entre `overwrite` y `append`?::`overwrite` reemplaza los datos existentes; `append` añade nuevos datos al destino.#card
 
-¿Por qué Spark puede crear varios archivos al guardar un DataFrame?::Porque escribe en paralelo, normalmente generando una salida por cada partición.
+¿Por qué Spark puede crear varios archivos al guardar un DataFrame?::Porque escribe en paralelo, normalmente generando una salida por cada partición.#card
 
-¿Cuándo conviene usar un esquema explícito?::En procesos importantes o repetibles, porque ofrece control sobre los tipos y evita inferencias inesperadas.
+¿Cuándo conviene usar un esquema explícito?::En procesos importantes o repetibles, porque ofrece control sobre los tipos y evita inferencias inesperadas.#card
 
 ## ❓ Preguntas / Dudas pendientes
 
@@ -154,10 +154,6 @@ ventas.write.mode("overwrite").option("header", True).csv("salidas/ventas_csv")
 ## 💭 Notas adicionales / Ideas rápidas
 
 La ruta de escritura representa normalmente una carpeta que contiene varios archivos de salida y metadatos, no un único archivo final.
-
-Tags: #big-data #spark #pyspark #dataframe #lectura-datos #escritura-datos #captura-rapida
-
-
 ---
 
 ## 🚧 Plan de Mejora / Tareas Pendientes
@@ -179,3 +175,4 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 ## 🔗 Conexiones explicadas
 
 - [[ ]] — Se relaciona porque...
+- La lectura y escritura de PySpark es casi lo mismo que en Python, excepto por la parte de definir exactamente los tipos de datos para mejorar la eficiencia del almacenamiento de las tablas.

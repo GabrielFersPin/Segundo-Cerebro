@@ -1,5 +1,5 @@
 ---
-area: Infraestructura-Nube
+area: Infraestructura
 cards-deck: Nube::Docker
 created: 2025-11-20
 modified: 2026-08-20
@@ -14,8 +14,8 @@ tiempo-estimado: 20min
 proxima-revision: 2026-09-19
 resultado-repaso: ""
 intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-data-studies-cloud-docker-docker-md-2026-09-21"
+prioridad: media
+innerlevel_card_id: obsidian-data-studies-cloud-docker-docker-md-2026-09-21
 innerlevel_last_sync: 2026-09-21
 ---
 # 🐳 DOCKER
@@ -51,40 +51,33 @@ Docker: Hardware → OS → Docker Engine → [App] + [App]
 
 **Ventaja**: Más ligero, arranca en segundos
 
-
-
-**Relacionado**: 
-- [[Kubernetes vs Docker Compose]]
-- [[Contenedores vs VMs]]
-- [[Docker para Data Science]]
-
 ## 🎴 Flashcards
 
-¿Qué es Docker?::Es una plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores, aislando la app del sistema host.
+¿Qué es Docker?::Es una plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores, aislando la app del sistema host. #card 
 
-¿Qué es una imagen en Docker?::Es una plantilla inmutable que define cómo debe ejecutarse una aplicación.
+¿Qué es una imagen en Docker?::Es una plantilla inmutable que define cómo debe ejecutarse una aplicación. #card 
 
-¿Qué es un contenedor?::Es la instancia ejecutable de una imagen; es como un objeto creado a partir de una clase.
+¿Qué es un contenedor?::Es la instancia ejecutable de una imagen; es como un objeto creado a partir de una clase. #card 
 
-¿Qué es un Dockerfile?::Es la receta que define cómo crear una imagen Docker.
+¿Qué es un Dockerfile?::Es la receta que define cómo crear una imagen Docker. #card 
 
-¿Qué es Docker Hub?::Es el registro público donde se almacenan y comparten imágenes de contenedores.
+¿Qué es Docker Hub?::Es el registro público donde se almacenan y comparten imágenes de contenedores. #card 
 
-¿Qué es un volume en Docker?::Es un almacenamiento persistente para datos que deben sobrevivir a la vida del contenedor.
+¿Qué es un volume en Docker?::Es un almacenamiento persistente para datos que deben sobrevivir a la vida del contenedor. #card 
 
-¿Qué es una red en Docker?::Es la capa que permite la comunicación entre contenedores y entre estos y el exterior.
+¿Qué es una red en Docker?::Es la capa que permite la comunicación entre contenedores y entre estos y el exterior. #card 
 
-¿Cuál es la diferencia principal entre un contenedor y una VM?::Los contenedores comparten el kernel del sistema operativo y son más ligeros; las VMs virtualizan hardware y requieren un SO completo.
+¿Cuál es la diferencia principal entre un contenedor y una VM?::Los contenedores comparten el kernel del sistema operativo y son más ligeros; las VMs virtualizan hardware y requieren un SO completo. #card 
 
-¿Qué significa “un proceso por contenedor”?::Cada contenedor debe ejecutar normalmente un único proceso principal, manteniendo aislamiento y simplicidad.
+¿Qué significa “un proceso por contenedor”?::Cada contenedor debe ejecutar normalmente un único proceso principal, manteniendo aislamiento y simplicidad. #card 
 
-¿Qué es la inmutabilidad en Docker?::Las imágenes no se modifican y, si cambias algo, se reconstruyen; no se parchean en producción.
+¿Qué es la inmutabilidad en Docker?::Las imágenes no se modifican y, si cambias algo, se reconstruyen; no se parchean en producción. #card 
 
-¿Qué quiere decir “Configuration as Code” en Docker?::La configuración de la aplicación se define en un Dockerfile, lo que hace la ejecución reproducible.
+¿Qué quiere decir “Configuration as Code” en Docker?::La configuración de la aplicación se define en un Dockerfile, lo que hace la ejecución reproducible. #card 
 
-¿Por qué Docker es más ligero que una VM?::Porque comparte el kernel del host y no necesita virtualizar hardware ni un SO completo para cada instancia.
+¿Por qué Docker es más ligero que una VM?::Porque comparte el kernel del host y no necesita virtualizar hardware ni un SO completo para cada instancia.#card 
 
-¿Qué ventaja principal tiene Docker sobre un entorno tradicional?::Permite que la app “funcione igual en todas las máquinas” y arranca mucho más rápido.
+¿Qué ventaja principal tiene Docker sobre un entorno tradicional?::Permite que la app “funcione igual en todas las máquinas” y arranca mucho más rápido.#card 
 
 
 ---

@@ -1,20 +1,20 @@
 ---
 created: 2026-08-19
-modified: 2026-08-19
+modified: 2026-09-21
 area: Cloud
 tipo_nota: captura_rapida
-status: 🌱 Semilla
+status: 🌿 Creciendo
 estado: por procesar
-nivel-comprension: 🤔
-proxima-revision: 2026-09-12
-ultima-revision: 2026-08-19
-veces-revisado: 1
+nivel-comprension: 💡
+proxima-revision: 2026-10-21
+ultima-revision: 2026-09-21
+veces-revisado: 2
 tiempo-repaso: 5min
 tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-data-studies-cloud-aws-network-aws-direct-connect-md-2026-09-21"
+resultado-repaso: correcto
+intervalo-dias: 30
+prioridad: media
+innerlevel_card_id: obsidian-data-studies-cloud-aws-network-aws-direct-connect-md-2026-09-21
 innerlevel_last_sync: 2026-09-21
 ---
 
