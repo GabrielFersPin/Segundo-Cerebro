@@ -29,7 +29,7 @@ TABLE WITHOUT ID
   nivel-comprension as "Nivel",
   tiempo-repaso as "⏱️"
 FROM ""
-WHERE contains(list("tecnica", "nota_estudio", "captura_rapida", "permanente", "problema"), tipo_nota)
+WHERE contains(list("tecnica", "nota_estudio", "captura_rapida"), tipo_nota)
   AND area
   AND proxima-revision <= date(today)
 SORT area ASC
@@ -43,8 +43,9 @@ TABLE WITHOUT ID
   proxima-revision as "📅 Fecha",
   nivel-comprension as "Nivel"
 FROM ""
-WHERE contains(list("tecnica", "nota_estudio", "captura_rapida", "permanente", "problema"), tipo_nota)
+WHERE contains(list("tecnica", "nota_estudio", "captura_rapida"), tipo_nota)
   AND area
+  AND proxima-revision
   AND proxima-revision > date(today)
   AND proxima-revision <= date(today) + dur(7 days)
 SORT proxima-revision ASC
@@ -105,48 +106,6 @@ SORT proxima-revision ASC
 - **Temas dominados (✅/🎯)**: `$= dv.pages('""').where(p => p["nivel-comprension"] == "✅" || p["nivel-comprension"] == "🎯").length`
 - **En progreso (💡)**: `$= dv.pages('""').where(p => p["nivel-comprension"] == "💡").length`
 - **Necesitan atención (❓/🤔)**: `$= dv.pages('""').where(p => p["nivel-comprension"] == "❓" || p["nivel-comprension"] == "🤔").length`
-
-## 🧭 Cuellos de botella del sistema
-
-### 🧹 Capturas que necesitan procesamiento
-```dataview
-TABLE WITHOUT ID
-  file.link as "Nota",
-  choice(area, area, asignatura) as "Area",
-  choice(proxima-revision, proxima-revision, proxima_revision) as "Fecha"
-FROM ""
-WHERE contains(list("captura_rapida", "clase"), tipo_nota)
-  AND (status = "🔴 Por procesar" OR procesamiento = "CAPTURA-RAPIDA" OR !area)
-SORT file.ctime ASC
-LIMIT 20
-```
-
-### 🧪 Notas sin aplicación o recuperación registrada
-```dataview
-TABLE WITHOUT ID
-  file.link as "Nota",
-  choice(area, area, asignatura) as "Area",
-  choice(nivel-comprension, nivel-comprension, nivel_comprension) as "Nivel",
-  choice(resultado-repaso, resultado-repaso, "Pendiente") as "Resultado"
-FROM ""
-WHERE contains(list("tecnica", "nota_estudio", "captura_rapida", "permanente", "problema"), tipo_nota)
-  AND (!resultado-repaso OR !file.outlinks OR length(file.outlinks) = 0)
-  AND status != "🎉 Completado / Archivado"
-SORT file.mtime DESC
-LIMIT 20
-```
-
-### 🔁 Revisiones difíciles o fallidas
-```dataview
-TABLE WITHOUT ID
-  file.link as "Nota",
-  resultado-repaso as "Resultado",
-  veces-revisado as "Repasos",
-  choice(proxima-revision, proxima-revision, proxima_revision) as "Próxima revisión"
-FROM ""
-WHERE resultado-repaso = "fallado" OR resultado-repaso = "dificil"
-SORT choice(proxima-revision, proxima_revision, date("9999-12-31")) ASC
-```
 
 ---
 

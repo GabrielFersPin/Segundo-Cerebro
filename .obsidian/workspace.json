@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "e8e3c192fd45e146",
+        "id": "a81ac19c0b552e67",
         "type": "tabs",
         "children": [
           {
-            "id": "a55834dbd704a1b7",
+            "id": "79a9b7afaf0ad497",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Data Studies/Big Data/Spark.md",
+                "file": "SSH Keys.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Spark"
+              "title": "SSH Keys"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:Amazon conect",
+                "query": "tag:#card",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -203,13 +203,26 @@
       "card-board:CardBoard": false
     }
   },
-  "active": "a55834dbd704a1b7",
+  "active": "79a9b7afaf0ad497",
   "lastOpenFiles": [
+    "Data Studies/Cloud/AWS/Compute/SSH Keys.md",
+    "Data Studies/Cloud/AWS/Compute/AWS Lambda.md",
+    "SSH Keys.md",
     "Dashboard_General.md",
-    "Data Studies/Big Data/PySpark/Lectura y escritura de datos.md",
-    "Sin título.md",
-    "Data Studies/Cloud/AWS/Security & Governance/AWS Secret Manager.md",
+    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Processing job.md",
+    "Café/Método Tetsu Kasuya.md",
+    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Services.md",
+    "Data Studies/Cloud/AWS/Amazon SageMaker/Amazon SageMaker Model Registry.md",
+    "Data Studies/Cloud/Modelos de Implementación.md",
+    "Data Studies/Cloud/Modelos Servicios.md",
     "Data Studies/Cloud/Docker/Docker.md",
+    "Data Studies/Cloud/AWS/Storage/Amazon Glacier.md",
+    "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeDeploy.md",
+    "Data Studies/Cloud/AWS/Databases/Amazon RDS.md",
+    "Data Studies/Big Data/Spark.md",
+    "Ideas y Tareas.md",
+    "Data Studies/Big Data/PySpark/Lectura y escritura de datos.md",
+    "Data Studies/Cloud/AWS/Security & Governance/AWS Secret Manager.md",
     "Data Studies/Cloud/AWS/Network/AWS Direct Connect.md",
     "Data Studies/Cloud/AWS/Developer Tools & DevOps/AWS CodeBuild.md",
     "Data Studies/Big Data/PySpark/SparkSession.md",
@@ -218,19 +231,6 @@
     "Journal/2026-09-03.md",
     "Journal/2026-03-10.md",
     "Journal/2025-11-25.md",
-    "Journal/2025-11-23.md",
-    "Journal/Daily Reflections 987e386f166c48bb82d28f21d1b7a0f4.md",
-    "Journal/Daily Reflections 207d9e6377644084b3b5efce31f78aa1.md",
-    "Journal/Daily Entry fb31871c7b184c1f94e1c510bcd92aab.md",
-    "Journal/Dayli Reflections 8a0e5988bc4d4e2c9070723ed768d7ae.md",
-    "Journal/Daily reflections 87dc04d1fd8e4cdfb4584d155481c8fb.md",
-    "Journal/Daily reflections 314766cabffc459c906abadbcdc248e5.md",
-    "Journal/Daily Reflections bf05386d458144c1ac76f2c6e1fdaea9.md",
-    "Journal/Daily Reflections 5fead1e0d4634955af0cce96b51a5738.md",
-    "Journal/2025-11-28.md",
-    "Journal/Thoughts.md",
-    "Journal/Maria Clara.md",
-    "Journal/2026-01-05.md",
     "__pycache__/migrar_data_studies.cpython-312.pyc",
     "migrar_data_studies.py",
     "__pycache__/crear_nota.cpython-312.pyc",

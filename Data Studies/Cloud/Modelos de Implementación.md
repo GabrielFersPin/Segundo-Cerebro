@@ -2,20 +2,20 @@
 area: Infraestructura-Nube
 cards-deck: Nube::Modelos-Implementacion
 created: 2025-11-20
-modified: 2026-08-20
-nivel-comprension: 💡
+modified: 2026-09-30
+nivel-comprension: 🎯
 dias-para-revision: 2
-status: 🌿 Creciendo
+status: 🎉 Completado / Archivado
 tiempo-repaso: 5min
 tipo_nota: tecnica
-ultima-revision: 2026-08-20
-veces-revisado: 3
+ultima-revision: 2026-09-30
+veces-revisado: 4
 tiempo-estimado: 20min
-proxima-revision: 2026-09-19
-resultado-repaso: ""
+proxima-revision: ""
+resultado-repaso: correcto
 intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-data-studies-cloud-modelos-de-implementaci-n-md-2026-09-21"
+prioridad: media
+innerlevel_card_id: obsidian-data-studies-cloud-modelos-de-implementaci-n-md-2026-09-21
 innerlevel_last_sync: 2026-09-21
 ---
 

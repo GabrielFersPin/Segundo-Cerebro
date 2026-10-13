@@ -1,18 +1,18 @@
 ---
 created: 2026-09-07
-modified: 2026-09-10
+modified: 2026-09-30
 area: Machine Learning
 tipo_nota: captura_rapida
 status: 🌿 Creciendo
 nivel-comprension: 💡
-proxima-revision: 2026-09-24
-ultima-revision: 2026-09-10
-veces-revisado: 1
+proxima-revision: 2026-10-30
+ultima-revision: 2026-09-30
+veces-revisado: 2
 tiempo-repaso: 5min
 tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 30
+prioridad: media
 ---
 
 # Amazon SageMaker Model Registry
@@ -31,7 +31,6 @@ prioridad: "media"
 
 ### 🎯 Detalles / Contenido
 
-<!-- Captura rápida del contenido sin preocuparte por formato perfecto -->
 Permite:
 
 - Guardar distintas versiones de un modelo.
@@ -66,7 +65,7 @@ Importante:
 
 ## 🎴 Flashcards
 
-¿Qué es Amazon SageMaker Model Registry?::Un repositorio para registrar, versionar y gestionar modelos de machine learning. #aws #sagemaker
+¿Qué es Amazon SageMaker Model Registry?::Un repositorio para registrar, versionar y gestionar modelos de machine learning. #aws #sagemaker #card 
 
 ¿Qué información puede asociarse a una versión de modelo?::Metadatos, métricas, parámetros y artefactos del modelo. #aws #model-registry
 
@@ -74,15 +73,15 @@ Importante:
 
 ¿Qué controla SageMaker Model Registry antes del despliegue?::Qué versiones del modelo están autorizadas para desplegarse. #aws #model-registry
 
-¿Qué ventaja ofrece el versionado de modelos?::Permite mantener un historial de cambios y gestionar distintas versiones del mismo modelo. #machine-learning #model-versioning
+¿Qué ventaja ofrece el versionado de modelos?::Permite mantener un historial de cambios y gestionar distintas versiones del mismo modelo. #machine-learning #model-versioning #card
 
-¿Cuál es el flujo típico desde el entrenamiento hasta el despliegue?::Entrenar el modelo → evaluar métricas → registrar la versión → aprobar el modelo → desplegarlo en un SageMaker Endpoint. #mlops #sagemaker
+¿Cuál es el flujo típico desde el entrenamiento hasta el despliegue?::Entrenar el modelo → evaluar métricas → registrar la versión → aprobar el modelo → desplegarlo en un SageMaker Endpoint. #mlops #sagemaker #card
 
 ¿Qué servicio entrena el modelo antes de registrarlo?:::Amazon SageMaker Training Jobs #aws #sagemaker
 
 ¿Qué servicio automatiza el flujo de entrenamiento, validación y despliegue?:::Amazon SageMaker Pipelines #aws #mlops
 
-¿Qué servicio sirve el modelo para realizar predicciones?:::Amazon SageMaker Endpoints #aws #sagemaker
+¿Qué servicio sirve el modelo para realizar predicciones?:::Amazon SageMaker Endpoints #aws #sagemaker #card
 
 Cloze: El Model Registry permite registrar, ==versionar== y gestionar modelos de machine learning. #aws #model-registry
 
@@ -117,7 +116,6 @@ Cloze: El Model Registry permite registrar, ==versionar== y gestionar modelos de
 
 ## 💭 Notas adicionales / Ideas rápidas
 
-<!-- Zona libre para cualquier cosa que quieras capturar rápido -->
 
 SageMaker Model Registry funciona como un control de versiones y catálogo de modelos de machine learning listos para ser evaluados o desplegados.
 
@@ -141,6 +139,8 @@ Tags: #pendiente-procesar #captura-rapida
 
 ---
 
+---
+
 ## 🚧 Plan de Mejora / Tareas Pendientes
 
 Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima revisión. Usa los tags: `#mejora-concepto`, `#mejora-practica`, `#mejora-analogia`.
@@ -148,15 +148,3 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 - [ ] Tarea para aclarar una duda de concepto. Usa #mejora-concepto
 - [ ] Tarea para implementar un ejercicio práctico. Usa #mejora-practica
 - [ ] Tarea para crear una analogía o diagrama. Usa #mejora-analogia
-
-
-## 🧪 Aplicación
-
-- [ ] Explicarlo sin consultar la nota
-- [ ] Resolver un caso nuevo o escribir un ejemplo
-- [ ] Compararlo con una alternativa
-- [ ] Usarlo en un proyecto
-
-## 🔗 Conexiones explicadas
-
-- [[ ]] — Se relaciona porque...

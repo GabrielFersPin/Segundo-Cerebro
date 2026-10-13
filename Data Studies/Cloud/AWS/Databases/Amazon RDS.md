@@ -1,18 +1,18 @@
 ---
 created: 2026-08-20
-modified: 2026-08-25
+modified: 2026-09-29
 area: Cloud
 tipo_nota: captura_rapida
 status: 🌿 Creciendo
 nivel-comprension: 💡
-proxima-revision: 2026-09-24
-ultima-revision: 2026-08-25
-veces-revisado: 1
+proxima-revision: 2026-12-03
+ultima-revision: 2026-09-29
+veces-revisado: 2
 tiempo-repaso: 5min
 tiempo-estimado: 30m
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 65
+prioridad: media
 ---
 
 # Amazon RDS
@@ -31,8 +31,6 @@ prioridad: "media"
 
 
 ### 🎯 Detalles / Contenido
-
-<!-- Captura rápida del contenido sin preocuparte por formato perfecto -->
 
 En vez de administrar tú mismos el servidor de base de datos, RDS te da:
 
@@ -86,8 +84,7 @@ En resumen: RDS es para tener una base de datos SQL en la nube sin tener que enc
 
 <!-- ¿Con qué otros temas se relaciona? Escribe rápido, ya harás los links después -->
 
--
--[[SQL]]
+-MySQL, PostgresSQL
 
 
 ---
@@ -104,8 +101,6 @@ En resumen: RDS es para tener una base de datos SQL en la nube sin tener que enc
 ---
 
 ## 💭 Notas adicionales / Ideas rápidas
-
-<!-- Zona libre para cualquier cosa que quieras capturar rápido -->
 
 Es un almacenamiento de base de datos como Azure SQL Databases que es serverless.
 
@@ -149,3 +144,4 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 ## 🔗 Conexiones explicadas
 
 - [[ ]] — Se relaciona porque...
+- Es una base de datos estructurada [[SQL]]

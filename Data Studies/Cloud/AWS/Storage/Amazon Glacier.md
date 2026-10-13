@@ -1,18 +1,18 @@
 ---
 created: 2026-08-20
-modified: 2026-08-25
+modified: 2026-09-30
 area: Cloud
 tipo_nota: captura_rapida
 status: 🌿 Creciendo
 nivel-comprension: 💡
-proxima-revision: 2026-09-24
-ultima-revision: 2026-08-25
-veces-revisado: 1
+proxima-revision: 2026-12-09
+ultima-revision: 2026-09-30
+veces-revisado: 2
 tiempo-repaso: 5min
 tiempo-estimado: 5min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 70
+prioridad: media
 ---
 
 # Amazon Glacier
@@ -31,9 +31,6 @@ prioridad: "media"
 
 
 ### 🎯 Detalles / Contenido
-
-<!-- Captura rápida del contenido sin preocuparte por formato perfecto -->
-
 
 Características típicas:
 
@@ -54,15 +51,15 @@ Características típicas:
 
 ## 🎴 Flashcards
 
-¿Qué es Amazon Glacier?::Es un servicio de almacenamiento de archivos y backups en AWS pensado para datos accesados muy raramente. #aws #glacier #storage
+¿Qué es Amazon Glacier?::Es un servicio de almacenamiento de archivos y backups en AWS pensado para datos accesados muy raramente. #aws #glacier #storage #card 
 
-¿Para qué tipo de datos se usa Glacier?::Para backups, archivos históricos, cumplimiento y datos de retención a largo plazo que no necesitan acceso frecuente. #aws #glacier
+¿Para qué tipo de datos se usa Glacier?::Para backups, archivos históricos, cumplimiento y datos de retención a largo plazo que no necesitan acceso frecuente. #aws #glacier#card
 
-¿Por qué Glacier suele ser más barato que un almacenamiento “caliente”?::Porque está optimizado para datos poco accesados y no está pensado para consultas frecuentes ni baja latencia. #aws #glacier
+¿Por qué Glacier suele ser más barato que un almacenamiento “caliente”?::Porque está optimizado para datos poco accesados y no está pensado para consultas frecuentes ni baja latencia. #aws #glacier#card
 
-¿Cuál es la principal limitación de Glacier?::La recuperación suele ser más lenta que en almacenamiento de acceso frecuente. #aws #glacier
+¿Cuál es la principal limitación de Glacier?::La recuperación suele ser más lenta que en almacenamiento de acceso frecuente. #aws #glacier#card
 
-¿Glacier está pensado para acceso frecuente o para archivado?::Para archivado y datos de acceso infrecuente. #aws #glacier
+¿Glacier está pensado para acceso frecuente o para archivado?::Para archivado y datos de acceso infrecuente. #aws #glacier#card  
 
 > 💡 **Formato recomendado**:
 > - Inline: `¿Pregunta?::Respuesta #tags`

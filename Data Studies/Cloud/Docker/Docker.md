@@ -2,18 +2,18 @@
 area: Infraestructura
 cards-deck: Nube::Docker
 created: 2025-11-20
-modified: 2026-08-20
+modified: 2026-09-30
 nivel-comprension: 💡
 dias-para-revision: 25
 status: 🌿 Creciendo
 tiempo-repaso: 5min
 tipo_nota: tecnica
-ultima-revision: 2026-08-20
-veces-revisado: 3
+ultima-revision: 2026-09-30
+veces-revisado: 4
 tiempo-estimado: 20min
-proxima-revision: 2026-09-19
-resultado-repaso: ""
-intervalo-dias: 7
+proxima-revision: 2026-12-09
+resultado-repaso: correcto
+intervalo-dias: 70
 prioridad: media
 innerlevel_card_id: obsidian-data-studies-cloud-docker-docker-md-2026-09-21
 innerlevel_last_sync: 2026-09-21
@@ -101,3 +101,4 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 ## 🔗 Conexiones explicadas
 
 - [[ ]] — Se relaciona porque...
+- Docker permite empaquetar una aplicación junto con sus dependencias y configuraciones en una imagen, para ejecutarla dentro de contenedores de forma aislada y reproducible. Los contenedores utilizan el kernel del sistema operativo anfitrión, por lo que no necesitan una máquina virtual completa, aunque sí utilizan el hardware y los recursos de la máquina.

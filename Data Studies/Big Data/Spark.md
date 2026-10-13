@@ -1,20 +1,20 @@
 ---
 created: 2026-09-10
-modified: 2026-09-16
+modified: 2026-09-29
 area: Big Data
 tipo_nota: tecnica
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-09-23
-ultima-revision: 2026-09-16
-veces-revisado: 1
+status: 🌱 Semilla
+nivel-comprension: 🤔
+proxima-revision: 2026-10-29
+ultima-revision: 2026-09-29
+veces-revisado: 2
 tiempo-repaso: 5min
 tipo-captura: concepto
 origen: Clase
 tiempo-estimado: 20min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 30
+prioridad: media
 ---
 
 # Spark
@@ -36,26 +36,30 @@ prioridad: "media"
 Spark divide los datos y el trabajo entre varias particiones que pueden procesarse en paralelo. Una aplicación Spark tiene un proceso **driver**, que coordina el trabajo, y procesos **executor**, que ejecutan las tareas sobre los datos.
 
 En PySpark, la abstracción principal para trabajar con datos estructurados es el **DataFrame**. Normalmente se crea mediante una [[SparkSession]] y se transforma usando operaciones como `select`, `filter`, `withColumn` y `groupB
+
+```mermaid
+
 flowchart TD
-    A[Aplicación Spark] --> B[Driver]
+    A["Aplicación Spark"] --> B[Driver]
 
-    B -->|Coordina el trabajo| C[Planificación de tareas]
-    C --> D[División de datos en particiones]
+    B -->|"Coordina el trabajo"| C["Planificación de tareas"]
+    C --> D["División de datos en particiones"]
 
-    D --> P1[Partición 1]
-    D --> P2[Partición 2]
-    D --> P3[Partición 3]
-    D --> P4[Partición N]
+    D --> P1["Partición 1"]
+    D --> P2["Partición 2"]
+    D --> P3["Partición 3"]
+    D --> P4["Partición N"]
 
-    P1 --> E1[Executor 1]
-    P2 --> E2[Executor 2]
-    P3 --> E3[Executor 3]
-    P4 --> E4[Executor N]
+    P1 --> E1["Executor 1"]
+    P2 --> E2["Executor 2"]
+    P3 --> E3["Executor 3"]
+    P4 --> E4["Executor N"]
 
-    E1 --> R[Procesamiento paralelo]
+    E1 --> R["Procesamiento paralelo"]
     E2 --> R
     E3 --> R
     E4 --> R
+```
 
 Spark distingue entre:
 
@@ -106,8 +110,9 @@ En este ejemplo, `filter`, `groupBy` y `agg` son transformaciones. `show()` es l
 ## ❓ Preguntas / Dudas pendientes
 
 - [ ] ¿Qué diferencia hay entre el driver y los executors?
+  - El driver coordina la aplicación (planifica/scheduler, mantiene el SparkContext, construye el DAG y envía tareas), y los executors ejecutan las tareas y pueden mantener particiones/caché en memoria o disco.
 - [ ] ¿Cómo se visualiza el plan de ejecución con `explain()`?
-
+ - Mostra el plan de ejecución que Spark utilizará para procesar el dataframe.
 ## 🧩 Conexiones potenciales
 
 - [[SparkSession]]
@@ -119,9 +124,9 @@ En este ejemplo, `filter`, `groupBy` y `agg` son transformaciones. `show()` es l
 
 - [x] Revisar y expandir contenido
 - [x] Crear flashcards si es necesario
-- [ ] Hacer ejercicios relacionados
+- [x] Hacer ejercicios relacionados ✅ 2026-09-29
 - [ ] Conectar con otras notas
-- [ ] Actualizar nivel de comprensión
+- [x] Actualizar nivel de comprensión ✅ 2026-09-29
 
 ## 💭 Notas adicionales / Ideas rápidas
 

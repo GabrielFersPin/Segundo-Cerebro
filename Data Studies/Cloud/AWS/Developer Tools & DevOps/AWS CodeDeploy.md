@@ -1,19 +1,19 @@
 ---
 created: 2026-09-07
-modified: 2026-09-10
+modified: 2026-09-29
 area: Cloud
 tipo_nota: captura_rapida
 status: 🌿 Creciendo
 nivel-comprension: 💡
-proxima-revision: 2026-09-24
-ultima-revision: 2026-09-10
-veces-revisado: 1
+proxima-revision: 2026-10-29
+ultima-revision: 2026-09-29
+veces-revisado: 2
 tiempo-repaso: 5min
 cards-deck: Nube::DevOps
 tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 30
+prioridad: media
 ---
 
 # AWS CodeDeploy
@@ -74,6 +74,7 @@ En despliegues sobre EC2, la aplicación y sus instrucciones de instalación se 
 ## ❓ Preguntas / Dudas pendientes
 
 - [ ] ¿Cuándo conviene blue/green frente a un despliegue in-place?
+- El despliegue blue/green conviene cuando se necesita reducir el riesgo y evitar interrupciones en producción. Se mantiene el entorno actual —blue— funcionando mientras se prepara y valida otro entorno idéntico con la nueva versión —green—. Cuando se comprueba que todo funciona correctamente, el tráfico se cambia de blue a green.
 
 ---
 

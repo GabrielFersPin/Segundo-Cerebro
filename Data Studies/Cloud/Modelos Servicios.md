@@ -2,20 +2,20 @@
 cards-deck: Nube::Modelos-Servicios
 tipo_nota: tecnica
 area: Infraestructura-Nube
-nivel-comprension: ✅
+nivel-comprension: 🎯
 dias-para-revision: 195
-ultima-revision: 2026-08-20
+ultima-revision: 2026-09-30
 tiempo-repaso: 5min
-status: 🌳 Maduro
-veces-revisado: 3
+status: 🎉 Completado / Archivado
+veces-revisado: 4
 created: 2025-11-20
-modified: 2026-08-20
+modified: 2026-09-30
 tiempo-estimado: 10min
-proxima-revision: 2026-09-19
-resultado-repaso: ""
+proxima-revision: ""
+resultado-repaso: correcto
 intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-data-studies-cloud-modelos-servicios-md-2026-09-21"
+prioridad: media
+innerlevel_card_id: obsidian-data-studies-cloud-modelos-servicios-md-2026-09-21
 innerlevel_last_sync: 2026-09-21
 ---
 
@@ -103,7 +103,7 @@ Existen diferentes tipos de servicios en la nube, vamos a ver los tres principal
 Son servicios en la nube donde cada uno tiene sus ventajas y desventajas. De los más complejos como IaaS (totalmente configurable), pasando por PaaS (con menos complejidad) hasta SaaS (los más fáciles de usar).
 
 En mi proyecto de coworkings y la app de gamificación, uso diferentes modelos:
-- **SaaS**: Notion para documentación, GitHub para código
+- **SaaS**: Obsidian para documentación y notas, GitHub para código
 - **PaaS**: Podría usar Railway o Vercel para desplegar la app React
 - **IaaS**: Si necesito entrenar modelos ML grandes, usaría EC2 con GPUs
 

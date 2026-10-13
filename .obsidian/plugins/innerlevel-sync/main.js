@@ -20801,10 +20801,23 @@ var DEFAULT_SETTINGS = {
   defaultDuration: 0.5,
   defaultEnergyCost: 15,
   dashboardPath: "Dashboard_General.md",
-  autoSyncToday: false
+  autoSyncToday: false,
+  syncMode: "area"
 };
-var DUE_TYPES = /* @__PURE__ */ new Set(["tecnica", "nota_estudio", "captura_rapida", "permanente", "problema"]);
-var ARCHIVED_STATUS = "\u{1F389} Completado / Archivado";
+var DUE_TYPES = /* @__PURE__ */ new Set([
+  // Spanish
+  "tecnica",
+  "nota_estudio",
+  "captura_rapida",
+  "permanente",
+  "problema",
+  // English
+  "technical",
+  "study_note",
+  "quick_capture",
+  "permanent",
+  "problem"
+]);
 var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
   constructor() {
     super(...arguments);
@@ -20815,24 +20828,39 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
     this.addSettingTab(new InnerLevelSettingTab(this.app, this));
     this.addCommand({ id: "capture-current-note", name: "Capture selection / current note", callback: () => this.captureCurrentNote() });
     this.addCommand({ id: "sync-due-today", name: "Sync today's due notes", callback: () => this.syncDueNotes() });
+    this.addCommand({ id: "sync-due-today-area", name: "Sync today's due notes (by area)", callback: () => this.syncDueNotes(false, "area") });
+    this.addCommand({ id: "sync-due-today-individual", name: "Sync today's due notes (individual)", callback: () => this.syncDueNotes(false, "individual") });
     this.addCommand({ id: "resync-due-today", name: "Resync today's due notes", callback: () => this.syncDueNotes(true) });
     this.addCommand({ id: "open-innerlevel", name: "Open InnerLevel", callback: () => window.open("https://inner-level-app.vercel.app/", "_blank") });
     this.app.workspace.onLayoutReady(() => {
       void this.syncAutomatically();
     });
   }
+  onunload() {
+    this.client = null;
+  }
   async loadSettings() {
     const stored = await this.loadData() || {};
     this.settings = Object.assign({}, DEFAULT_SETTINGS, stored, { password: "" });
     const currentAuthKey = authStorageKey(this.settings.supabaseUrl);
-    const cleaned = Object.fromEntries(Object.entries(stored).filter(([key]) => !key.startsWith("sb_") || key === currentAuthKey));
+    const cleaned = {};
+    for (const key of Object.keys(stored)) {
+      if (!key.startsWith("sb_") || key === currentAuthKey) {
+        cleaned[key] = stored[key];
+      }
+    }
     await this.saveData({ ...cleaned, ...this.settings });
   }
   async saveSettings() {
     this.client = null;
     const stored = await this.loadData() || {};
     const currentAuthKey = authStorageKey(this.settings.supabaseUrl);
-    const authData = Object.fromEntries(Object.entries(stored).filter(([key]) => !key.startsWith("sb_") || key === currentAuthKey));
+    const authData = {};
+    for (const key of Object.keys(stored)) {
+      if (!key.startsWith("sb_") || key === currentAuthKey) {
+        authData[key] = stored[key];
+      }
+    }
     await this.saveData({ ...authData, ...this.settings, password: "" });
   }
   async getClient() {
@@ -20840,8 +20868,9 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
     if (!this.client) {
       const storage = {
         getItem: async (key) => {
-          var _a, _b;
-          return (_b = (_a = await this.loadData()) == null ? void 0 : _a[`sb_${key}`]) != null ? _b : null;
+          const data = await this.loadData() || {};
+          const val = data[`sb_${key}`];
+          return typeof val === "string" ? val : null;
         },
         setItem: async (key, value) => {
           const data = await this.loadData() || {};
@@ -20902,29 +20931,100 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
       await this.saveSettings();
     }
   }
-  async syncDueNotes(force = false) {
+  async syncDueNotes(force = false, modeOverride) {
     var _a;
     try {
       const client = await this.ensureSession();
       const today = isoToday();
+      const mode = modeOverride || this.settings.syncMode || "area";
       const dueNotes = this.app.vault.getMarkdownFiles().filter((file) => {
         var _a2;
         const frontmatter = ((_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) || {};
         return isDue(frontmatter, today);
       });
-      let synced = 0;
+      const notesToSync = [];
       for (const file of dueNotes) {
         const frontmatter = ((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter) || {};
         if (!force && frontmatter.innerlevel_last_sync === today) continue;
         const body = await this.app.vault.read(file);
-        const card = this.makeCard(`obsidian-${stableId(file.path)}-${today}`, file.basename, dueDescription(file, frontmatter, body), frontmatter, ["obsidian", "srs", "due-today"]);
-        const { error } = await client.rpc("append_obsidian_card", { p_card: card });
-        if (error) throw error;
-        await this.markSynced(file, card.id, today);
-        synced += 1;
+        notesToSync.push({ file, frontmatter, body });
       }
-      if (synced) new import_obsidian.Notice(`Sincronizadas ${synced} notas para hoy.`);
-      else if (!force) new import_obsidian.Notice("Las notas pendientes ya estaban sincronizadas hoy.");
+      if (notesToSync.length === 0) {
+        if (!force) new import_obsidian.Notice("Las notas pendientes ya estaban sincronizadas hoy.");
+        return true;
+      }
+      let syncedCount = 0;
+      if (mode === "area") {
+        const areaGroups = /* @__PURE__ */ new Map();
+        for (const item of notesToSync) {
+          const areaName = getArea(item.frontmatter) || "Sin \xC1rea";
+          if (!areaGroups.has(areaName)) areaGroups.set(areaName, []);
+          areaGroups.get(areaName).push(item);
+        }
+        for (const [areaName, items] of areaGroups.entries()) {
+          const cardId = `obsidian-area-${slug(areaName)}-${today}`;
+          let totalDurationHours = 0;
+          let maxPriority = 3;
+          const noteListLines = [];
+          for (const item of items) {
+            const timing = timingFor(getReviewTime(item.frontmatter), this.settings);
+            totalDurationHours += timing.duration;
+            const prio = priorityFor(item.frontmatter);
+            if (prio > maxPriority) maxPriority = prio;
+            const durationFormatted = formatDuration(timing.duration);
+            const level = getComprehension(item.frontmatter) || "pendiente";
+            const link = `obsidian://open?vault=${encodeURIComponent(item.file.vault.getName())}&file=${encodeURIComponent(item.file.path)}`;
+            noteListLines.push(`\u2022 ${item.file.basename} (${durationFormatted} | Comprensi\xF3n: ${level})
+  ${link}`);
+          }
+          const totalFormatted = formatDuration(totalDurationHours);
+          const energyCost = energyCostForDuration(totalDurationHours, this.settings);
+          const cardName = `Repaso \xC1rea: ${areaName}`;
+          const cardDescription = [
+            `\u{1F4DA} \xC1rea: ${areaName}`,
+            `\u23F1\uFE0F Tiempo total acumulado: ${totalFormatted}`,
+            `\u{1F4DD} Notas a repasar (${items.length}):`,
+            "",
+            ...noteListLines
+          ].join("\n").slice(0, 3e3);
+          const card = {
+            id: cardId,
+            name: cardName,
+            description: cardDescription,
+            type: "action",
+            rarity: "common",
+            classTypes: ["strategist", "warrior", "creator", "connector", "sage"],
+            energyCost,
+            duration: Math.round(totalDurationHours * 100) / 100,
+            impact: Math.min(50, items.length * 10),
+            skillBonus: [],
+            requirements: {},
+            conditions: {},
+            tags: ["obsidian", "srs", "due-today", "area-summary", slug(areaName)],
+            createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+            forged: true,
+            usageCount: 0,
+            isOnCooldown: false,
+            priority: maxPriority
+          };
+          const { error } = await client.rpc("append_obsidian_card", { p_card: card });
+          if (error) throw error;
+          for (const item of items) {
+            await this.markSynced(item.file, cardId, today);
+            syncedCount += 1;
+          }
+        }
+        new import_obsidian.Notice(`Sincronizadas ${syncedCount} notas en ${areaGroups.size} \xE1rea(s).`);
+      } else {
+        for (const item of notesToSync) {
+          const card = this.makeCard(`obsidian-${stableId(item.file.path)}-${today}`, item.file.basename, dueDescription(item.file, item.frontmatter, item.body), item.frontmatter, ["obsidian", "srs", "due-today"]);
+          const { error } = await client.rpc("append_obsidian_card", { p_card: card });
+          if (error) throw error;
+          await this.markSynced(item.file, card.id, today);
+          syncedCount += 1;
+        }
+        new import_obsidian.Notice(`Sincronizadas ${syncedCount} notas individuales para hoy.`);
+      }
       return true;
     } catch (error) {
       this.reportError(error);
@@ -20932,8 +21032,8 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
     }
   }
   makeCard(id, name, description, frontmatter, baseTags) {
-    const timing = timingFor(String(frontmatter["tiempo-repaso"] || frontmatter["tiempo-estimado"] || ""), this.settings);
-    const area = String(frontmatter.area || "").trim();
+    const timing = timingFor(getReviewTime(frontmatter), this.settings);
+    const area = getArea(frontmatter);
     return { id, name, description, type: "action", rarity: "common", classTypes: ["strategist", "warrior", "creator", "connector", "sage"], energyCost: timing.energyCost, duration: timing.duration, impact: 10, skillBonus: [], requirements: {}, conditions: {}, tags: [...baseTags, ...area ? [slug(area)] : []], createdAt: (/* @__PURE__ */ new Date()).toISOString(), forged: true, usageCount: 0, isOnCooldown: false, priority: priorityFor(frontmatter) };
   }
   async markSynced(file, cardId, today) {
@@ -20969,13 +21069,19 @@ var InnerLevelSettingTab = class extends import_obsidian.PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "InnerLevel Sync" });
+    new import_obsidian.Setting(containerEl).setName("General Settings").setHeading();
     this.textSetting(containerEl, "Supabase URL", "supabaseUrl");
     this.textSetting(containerEl, "Supabase anon key", "supabaseAnonKey");
     this.textSetting(containerEl, "Email", "email");
     this.textSetting(containerEl, "Password", "password");
     this.textSetting(containerEl, "Dashboard path", "dashboardPath");
     new import_obsidian.Setting(containerEl).setName("Connection").setDesc("Usa tu cuenta existente de InnerLevel. No crea usuarios nuevos.").addButton((button) => button.setButtonText("Sign in / test").setCta().onClick(() => this.plugin.testConnection()));
+    new import_obsidian.Setting(containerEl).setName("Modo de sincronizaci\xF3n / Sync Mode").setDesc("Elige si deseas crear una carta por cada nota individual o agrupar por \xE1rea mostrando el tiempo total acumulado.").addDropdown(
+      (dropdown) => dropdown.addOption("area", "Por \xC1rea / By Area (cartas agrupadas con tiempo total)").addOption("individual", "Individual (una carta por nota)").setValue(this.plugin.settings.syncMode || "area").onChange(async (value) => {
+        this.plugin.settings.syncMode = value;
+        await this.plugin.saveSettings();
+      })
+    );
     new import_obsidian.Setting(containerEl).setName("Automatic daily sync").setDesc("Sincroniza una vez al abrir Obsidian, despu\xE9s de cargar el vault.").addToggle((toggle) => toggle.setValue(this.plugin.settings.autoSyncToday).onChange(async (value) => {
       this.plugin.settings.autoSyncToday = value;
       await this.plugin.saveSettings();
@@ -21018,18 +21124,65 @@ function firstMeaningfulParagraph(body) {
   var _a;
   return ((_a = body.split(/\n\s*\n/).map((part) => part.replace(/^#+\s*/, "").trim()).find(Boolean)) == null ? void 0 : _a.slice(0, 500)) || "";
 }
+function getFMValue(frontmatter, ...keys) {
+  for (const key of keys) {
+    const val = frontmatter[key];
+    if (val !== void 0 && val !== null && val !== "") {
+      return String(val).trim();
+    }
+  }
+  return "";
+}
+function getNoteType(frontmatter) {
+  return getFMValue(frontmatter, "note_type", "tipo_nota", "type", "tipo");
+}
+function getDueDate(frontmatter) {
+  return getFMValue(frontmatter, "due_date", "next_review", "due", "proxima-revision", "proxima_revision", "proxima_review");
+}
+function getArea(frontmatter) {
+  return getFMValue(frontmatter, "area", "topic", "subject");
+}
+function getStatus(frontmatter) {
+  return getFMValue(frontmatter, "status", "state", "estado");
+}
+function getComprehension(frontmatter) {
+  return getFMValue(frontmatter, "understanding_level", "comprehension_level", "understanding", "comprehension", "nivel-comprension", "nivel_comprension");
+}
+function getReviewTime(frontmatter) {
+  return getFMValue(frontmatter, "review_time", "estimated_time", "duration", "tiempo-repaso", "tiempo_repaso", "tiempo-estimado", "tiempo_estimado");
+}
+function getReviewResult(frontmatter) {
+  return getFMValue(frontmatter, "review_result", "result", "resultado-repaso", "resultado_repaso");
+}
+function getPriority(frontmatter) {
+  return getFMValue(frontmatter, "priority", "prioridad");
+}
 function isDue(frontmatter, today) {
-  const type = String(frontmatter.tipo_nota || "");
-  const due = String(frontmatter["proxima-revision"] || "");
-  const level = String(frontmatter["nivel-comprension"] || "").toUpperCase();
-  return DUE_TYPES.has(type) && Boolean(String(frontmatter.area || "").trim()) && due !== "" && due <= today && String(frontmatter.status || "") !== ARCHIVED_STATUS && level !== "COMPLETADO";
+  const type = getNoteType(frontmatter);
+  const due = getDueDate(frontmatter);
+  const level = getComprehension(frontmatter).toUpperCase();
+  const status = getStatus(frontmatter).toLowerCase();
+  const area = getArea(frontmatter);
+  const isArchived = status === "\u{1F389} completado / archivado" || status === "archived" || status === "completed" || status === "archivado";
+  const isCompleted = level === "COMPLETADO" || level === "COMPLETED";
+  return DUE_TYPES.has(type) && Boolean(area) && due !== "" && due <= today && !isArchived && !isCompleted;
 }
 function dueDescription(file, frontmatter, body) {
-  return [`Area: ${frontmatter.area || ""}`, `Comprension: ${frontmatter["nivel-comprension"] || "pendiente"}`, `Tiempo: ${frontmatter["tiempo-repaso"] || frontmatter["tiempo-estimado"] || "sin estimar"}`, `Obsidian: obsidian://open?vault=${encodeURIComponent(file.vault.getName())}&file=${encodeURIComponent(file.path)}`, "", firstMeaningfulParagraph(body)].join("\n").slice(0, 1500);
+  const area = getArea(frontmatter);
+  const level = getComprehension(frontmatter) || "pendiente";
+  const time = getReviewTime(frontmatter) || "sin estimar";
+  return [
+    `Area: ${area}`,
+    `Comprension: ${level}`,
+    `Tiempo: ${time}`,
+    `Obsidian: obsidian://open?vault=${encodeURIComponent(file.vault.getName())}&file=${encodeURIComponent(file.path)}`,
+    "",
+    firstMeaningfulParagraph(body)
+  ].join("\n").slice(0, 1500);
 }
 function timingFor(value, settings) {
   const normalized = value.trim().toLowerCase().replace(/\s+/g, "");
-  const minutes = normalized.match(/^\+?(\d+(?:\.\d+)?)min(?:utos)?$/);
+  const minutes = normalized.match(/^\+?(\d+(?:\.\d+)?)m(?:in(?:utos)?)?$/);
   const hours = normalized.match(/^\+?(\d+(?:\.\d+)?)h(?:ora?s)?$/);
   const duration = minutes ? Number(minutes[1]) / 60 : hours ? Number(hours[1]) : void 0;
   if (duration !== void 0 && Number.isFinite(duration)) {
@@ -21039,6 +21192,27 @@ function timingFor(value, settings) {
   return { duration: settings.defaultDuration, energyCost: settings.defaultEnergyCost };
 }
 function priorityFor(frontmatter) {
-  const value = `${frontmatter.prioridad || ""} ${frontmatter["nivel-comprension"] || ""} ${frontmatter["resultado-repaso"] || ""}`.toLowerCase();
-  return /❓|🤔|fallado|dificil|difícil/.test(value) ? 4 : /alta|alto/.test(value) ? 4 : /baja|bajo/.test(value) ? 2 : 3;
+  const priority = getPriority(frontmatter).toLowerCase();
+  const level = getComprehension(frontmatter).toLowerCase();
+  const result = getReviewResult(frontmatter).toLowerCase();
+  const value = `${priority} ${level} ${result}`;
+  if (/❓|🤔|fallado|failed|dificil|difícil|difficult|hard/.test(value)) return 4;
+  if (/alta|alto|high/.test(value)) return 4;
+  if (/baja|bajo|low/.test(value)) return 2;
+  return 3;
+}
+function formatDuration(hours) {
+  const totalMinutes = Math.round(hours * 60);
+  if (totalMinutes < 60) return `${totalMinutes} min`;
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
+  return m > 0 ? `${h}h ${m}min` : `${h}h`;
+}
+function energyCostForDuration(durationHours, settings) {
+  if (durationHours <= 5 / 60) return 10;
+  if (durationHours <= 15 / 60) return 15;
+  if (durationHours <= 30 / 60) return 20;
+  if (durationHours <= 60 / 60) return 25;
+  if (durationHours <= 120 / 60) return 35;
+  return 50;
 }

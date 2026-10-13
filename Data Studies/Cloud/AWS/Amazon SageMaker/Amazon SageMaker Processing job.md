@@ -1,18 +1,18 @@
 ---
 created: 2026-08-19
-modified: 2026-09-01
+modified: 2026-10-06
 area: Cloud
 tipo_nota: captura_rapida
 status: 🌿 Creciendo
 nivel-comprension: 💡
-proxima-revision: 2026-10-01
-ultima-revision: 2026-09-01
-veces-revisado: 3
+proxima-revision: 2026-11-05
+ultima-revision: 2026-10-06
+veces-revisado: 4
 tiempo-repaso: 5min
 tiempo-estimado: 5min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 30
+prioridad: media
 ---
 
 # Amazon SageMaker Processing Job
@@ -31,8 +31,6 @@ prioridad: "media"
 
 
 ### 🎯 Detalles / Contenido
-
-<!-- Captura rápida del contenido sin preocuparte por formato perfecto -->
 
 Se usa típicamente para:
 
@@ -98,7 +96,6 @@ En resumen: Processing Job = procesamiento de datos en SageMaker (a escala y rep
 
 ## 💭 Notas adicionales / Ideas rápidas
 
-<!-- Zona libre para cualquier cosa que quieras capturar rápido -->
 
 Es un servicio para ejecutar procesos de preparación, ETL y limpieza de datos para utilizar un modelo.
 

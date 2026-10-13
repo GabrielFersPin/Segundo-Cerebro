@@ -1,9 +1,10 @@
 {
   "id": "innerlevel-sync",
   "name": "InnerLevel Sync",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "minAppVersion": "1.4.0",
-  "description": "Sync Segundo_Cerebro captures and due SRS notes to InnerLevel.",
+  "description": "Sync note captures and SRS due study notes into gamified InnerLevel action cards.",
   "author": "GabrielFersPin",
+  "authorUrl": "https://github.com/GabrielFersPin",
   "isDesktopOnly": false
 }
