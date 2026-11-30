@@ -1,21 +1,16 @@
 ---
 created: 2026-09-10
-modified: 2026-09-21
+modified: 2026-11-30
 area: Big Data
 tipo_nota: tecnica
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-11-05
-ultima-revision: 2026-09-21
-veces-revisado: 1
+status: creciendo
+nivel-comprension: bien
+proxima-revision: 2027-03-10
 tiempo-repaso: 5min
 tipo-captura: concepto
 origen: Aprendizaje PySpark
-resultado-repaso: correcto
-intervalo-dias: 45
 prioridad: media
-tiempo-estimado: 20min
-innerlevel_card_id: "obsidian-area-big-data-2026-11-30"
+innerlevel_card_id: obsidian-area-big-data-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 
@@ -89,13 +84,11 @@ En notebooks normalmente se mantiene la sesión abierta mientras se trabaja. En 
 ## ❓ Preguntas / Dudas pendientes
 
 - [ ] ¿Qué diferencia hay entre SparkSession y SparkContext?
-- SparkContext es una sesión que se crea para unua comunicación de bajo nivel con executors de Spark.
+- SparkContext es una sesión que se crea para una comunicación de bajo nivel con executors de Spark. Y SparkSession es la conexión de alto nivel y proporcina accesso a DataFrames, DataSets, SQL y al `SparkContext` 
 - [ ] ¿Qué configuraciones se pueden establecer mediante `builder.config()`?
 - appName() y getOrCreate()
 
 ## 🧩 Conexiones potenciales
-
-
 
 ## ✅ Checklist procesamiento
 
@@ -111,7 +104,6 @@ En un proyecto real, la configuración de la sesión puede incluir memoria, núm
 
 Tags: #big-data #spark #pyspark #spark-session #captura-rapida
 
-
 ## 🧪 Aplicación
 
 - [ ] Explicarlo sin consultar la nota
@@ -122,7 +114,6 @@ Tags: #big-data #spark #pyspark #spark-session #captura-rapida
 ## 🔗 Conexiones explicadas
 
 - [[ ]] — Se relaciona porque...
-
 
 ---
 

@@ -21368,12 +21368,10 @@ var DUE_TYPES = /* @__PURE__ */ new Set([
   "tecnica",
   "nota_estudio",
   "captura_rapida",
-  "permanente",
   // English
   "technical",
   "study_note",
-  "quick_capture",
-  "permanent"
+  "quick_capture"
 ]);
 var InnerLevelSyncPlugin = class extends import_obsidian3.Plugin {
   constructor() {
@@ -21691,11 +21689,15 @@ var InnerLevelSyncPlugin = class extends import_obsidian3.Plugin {
       const client = await this.ensureSession();
       const today = isoToday3();
       const mode = modeOverride || this.settings.syncMode || "area";
-      const dueNotes = this.app.vault.getMarkdownFiles().filter((file) => {
+      const dueNotes = [];
+      const selectedNotes = [];
+      for (const file of this.app.vault.getMarkdownFiles()) {
         const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
-        return isDue(frontmatter, today, file, this.settings);
-      });
-      if (dueNotes.length === 0) {
+        const preference = getSyncPreference(frontmatter);
+        if (preference === true) selectedNotes.push(file);
+        else if (preference !== false && isDue(frontmatter, today, file, this.settings)) dueNotes.push(file);
+      }
+      if (dueNotes.length === 0 && selectedNotes.length === 0) {
         new import_obsidian3.Notice(this.t.noticeNoDueNotes);
         return true;
       }
@@ -21720,6 +21722,16 @@ var InnerLevelSyncPlugin = class extends import_obsidian3.Plugin {
       } catch (checkErr) {
         console.warn("[InnerLevel Sync] Could not check remote cards in Supabase:", checkErr);
       }
+      const selectedNotesToSync = [];
+      for (const file of selectedNotes) {
+        const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
+        const cardId = `obsidian-${stableId(file.path)}-${today}`;
+        if (!force && frontmatter.innerlevel_last_sync === today && existingRemoteCardIds.has(cardId)) {
+          await this.markSynced(file, cardId, today, true);
+          continue;
+        }
+        selectedNotesToSync.push({ file, frontmatter, body: await this.app.vault.read(file) });
+      }
       const notesToSync = [];
       for (const file of dueNotes) {
         const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
@@ -21732,10 +21744,27 @@ var InnerLevelSyncPlugin = class extends import_obsidian3.Plugin {
         const body = await this.app.vault.read(file);
         notesToSync.push({ file, frontmatter, body });
       }
-      if (notesToSync.length === 0) {
+      if (notesToSync.length === 0 && selectedNotesToSync.length === 0) {
         new import_obsidian3.Notice(this.t.noticeNotesAlreadySynced(dueNotes.length));
         return true;
       }
+      let selectedSyncedCount = 0;
+      for (const item of selectedNotesToSync) {
+        const card = this.makeCard(
+          `obsidian-${stableId(item.file.path)}-${today}`,
+          item.file.basename,
+          dueDescription(item.file, item.frontmatter, item.body, this.settings),
+          item.frontmatter,
+          ["obsidian", "frontmatter-selected"],
+          item.file
+        );
+        const { error } = await client.rpc("append_obsidian_card", { p_card: card });
+        if (error) throw error;
+        await this.markSynced(item.file, card.id, today, true);
+        selectedSyncedCount += 1;
+      }
+      if (selectedSyncedCount > 0) new import_obsidian3.Notice(this.t.noticeSyncSuccessIndividual(selectedSyncedCount));
+      if (notesToSync.length === 0) return true;
       let syncedCount = 0;
       if (mode === "area") {
         const areaGroups = /* @__PURE__ */ new Map();
@@ -21820,22 +21849,26 @@ var InnerLevelSyncPlugin = class extends import_obsidian3.Plugin {
     const impact = timing.duration <= 0.25 ? 20 : timing.duration <= 0.5 ? 30 : 50;
     return { id, name, description, type: "action", rarity: "common", classTypes: ["strategist", "warrior", "creator", "connector", "sage"], energyCost: timing.energyCost, duration: timing.duration, impact, skillBonus: [], requirements: {}, conditions: {}, tags: [...baseTags, ...area ? [slug(area)] : []], createdAt: (/* @__PURE__ */ new Date()).toISOString(), forged: true, usageCount: 0, isOnCooldown: false, priority: priorityFor(frontmatter) };
   }
-  async markSynced(file, cardId, today) {
+  async markSynced(file, cardId, today, consumeSelection = false) {
     const content = await this.app.vault.read(file);
     if (content.startsWith("---\n")) {
       const end = content.indexOf("\n---", 4);
       if (end >= 0) {
-        const yaml = content.slice(4, end).split("\n").filter((line) => !/^innerlevel_(card_id|last_sync):/.test(line));
+        const yaml = content.slice(4, end).split("\n").filter(
+          (line) => !/^innerlevel_(card_id|last_sync):/.test(line) && !(consumeSelection && /^innerlevel_sync:/.test(line))
+        );
         yaml.push(`innerlevel_card_id: ${JSON.stringify(cardId)}`, `innerlevel_last_sync: ${today}`);
+        if (consumeSelection) yaml.push("innerlevel_sync: false");
         await this.app.vault.modify(file, `---
 ${yaml.join("\n")}${content.slice(end)}`);
         return;
       }
     }
+    const selectionMarker = consumeSelection ? "innerlevel_sync: false\n" : "";
     await this.app.vault.modify(file, `---
 innerlevel_card_id: ${JSON.stringify(cardId)}
 innerlevel_last_sync: ${today}
----
+${selectionMarker}---
 ${content}`);
   }
   reportError(error) {
@@ -22112,11 +22145,23 @@ function firstMeaningfulParagraph(body) {
 function getFMValue(frontmatter, ...keys) {
   for (const key of keys) {
     const val = frontmatter[key];
+    if (val instanceof Date && !Number.isNaN(val.getTime())) {
+      return val.toISOString().slice(0, 10);
+    }
     if (typeof val === "string" || typeof val === "number") {
       return String(val).trim();
     }
   }
   return "";
+}
+function getSyncPreference(frontmatter) {
+  const value = frontmatter.innerlevel_sync;
+  if (typeof value === "boolean") return value;
+  if (typeof value !== "string") return void 0;
+  const normalized = value.trim().toLowerCase();
+  if (["true", "yes", "si", "s\xED", "1"].includes(normalized)) return true;
+  if (["false", "no", "0"].includes(normalized)) return false;
+  return void 0;
 }
 function getNoteType(frontmatter) {
   return getFMValue(frontmatter, "note_type", "tipo_nota", "type", "tipo");
@@ -22157,7 +22202,7 @@ function matchesDueType(rawType) {
   if (!rawType) return false;
   const normalized = normalizeType(rawType);
   if (DUE_TYPES.has(normalized)) return true;
-  return /^(tecnica|nota_estudio|captura_rapida|permanente|technical|study_note|quick_capture|permanent)$/.test(normalized);
+  return /^(tecnica|nota_estudio|captura_rapida|technical|study_note|quick_capture)$/.test(normalized);
 }
 function isDue(frontmatter, today, file, settings) {
   const type = getNoteType(frontmatter);
@@ -22167,12 +22212,12 @@ function isDue(frontmatter, today, file, settings) {
   const isArchived = status === "\u{1F389} completado / archivado" || status === "archived" || status === "completed" || status === "archivado";
   const isCompleted = level === "COMPLETADO" || level === "COMPLETED";
   if (isArchived || isCompleted) return false;
-  const hasValidDueDate = Boolean(due && due <= today && !due.includes("<%"));
+  const hasValidDueDate = Boolean(due && due.slice(0, 10) <= today && !due.includes("<%"));
   if (!hasValidDueDate) return false;
   const hasType = matchesDueType(type);
   if (!hasType) return false;
   const explicitArea = getExplicitArea(frontmatter);
-  const hasArea = Boolean(explicitArea || settings?.folderFallbackAsArea && file?.parent?.name && file.parent.name !== "/");
+  const hasArea = Boolean(explicitArea);
   return hasArea;
 }
 function dueDescription(file, frontmatter, body, settings) {
@@ -22224,5 +22269,3 @@ function energyCostForDuration(durationHours, settings) {
   if (durationHours <= 120 / 60) return 35;
   return 50;
 }
-
-/* nosourcemap */

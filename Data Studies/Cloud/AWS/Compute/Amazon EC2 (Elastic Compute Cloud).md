@@ -1,21 +1,15 @@
 ---
 area: Infraestructura-Nube
-cards-deck: Nube
 created: 2025-11-20
-modified: 2026-08-20
-nivel-comprension: ✅
+modified: 2026-11-30
+nivel-comprension: dominado
 dias-para-revision: 2
-status: 🌳 Maduro
-tiempo-estimado: 10m
+status: archivado
 tiempo-repaso: 30min
 tipo_nota: tecnica
-ultima-revision: 2026-08-20
-veces-revisado: 4
-proxima-revision: 2026-11-28
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-area-infraestructura-nube-2026-11-30"
+proxima-revision: ""
+prioridad: media
+innerlevel_card_id: obsidian-area-infraestructura-nube-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 
@@ -156,12 +150,6 @@ jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser
 EC2 es el corazón de la infraestructura cloud y entenderlo bien es fundamental para cualquier proyecto de Data Science en producción. Me doy cuenta de que la flexibilidad de poder lanzar instancias potentes solo cuando las necesito puede cambiar completamente mi workflow: podría entrenar modelos pesados en p3 con GPU durante la noche usando Spot Instances (ahorrando 90%) y luego usar una t3.small para servir el modelo entrenado.
 
 La conexión con Docker es interesante: puedo crear una imagen Docker con todo mi stack de Data Science (pandas, scikit-learn, TensorFlow) y ejecutarla en cualquier instancia EC2, garantizando reproducibilidad. Esto se conecta perfectamente con mi proyecto del sistema de recomendación de coworkings: podría tener una instancia ejecutando el backend de la API y otra procesando las actualizaciones del modelo en batch.
-
-Veo una analogía con el existencialismo de Camus: EC2 te da libertad total pero también responsabilidad total. Tú decides qué instalar, cómo configurar, cuándo escalar. No hay un "camino predefinido" como en PaaS. Es como el concepto del "hombre absurdo" que debe crear su propio significado: tú construyes tu infraestructura desde cero, con todas las posibilidades y todos los riesgos.
-
-Para mi app de RPG con React, la arquitectura ideal sería: una t3.small para el frontend con Nginx, otra t3.small para el backend Node.js, y usar Lambda + una instancia Spot ocasional para la generación de cartas con IA. Total control, pago solo lo que uso.
-
-
 
 ## 🎴 Flashcards
 

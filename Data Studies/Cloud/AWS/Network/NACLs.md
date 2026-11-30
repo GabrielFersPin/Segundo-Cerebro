@@ -1,13 +1,13 @@
 ---
-area: "AWS / Redes"
-tipo_nota: "captura_rapida"
-status: "creciendo"
-nivel-comprension: "dominado"
-proxima-revision: 2026-11-10
-tiempo-repaso: "5min"
+area: AWS / Redes
+tipo_nota: captura_rapida
+status: creciendo
+nivel-comprension: bien
+proxima-revision: 2026-12-14
+tiempo-repaso: 5min
 created: 2026-10-13
-modified: 2026-11-03
-innerlevel_card_id: "obsidian-area-aws-redes-2026-11-30"
+modified: 2026-11-30
+innerlevel_card_id: obsidian-area-aws-redes-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 
@@ -139,7 +139,7 @@ Una NACL controla el tráfico a nivel de ==subred==, mientras que un Security Gr
 
 - [x] Revisar y expandir contenido
 - [x] Crear flashcards si es necesario
-- [ ] Hacer un ejercicio comparando NACL y Security Group
+- [x] Hacer un ejercicio comparando NACL y Security Group ✅ 2026-11-30
 - [x] Conectar con otras notas
 - [x] Actualizar nivel de comprensión
 

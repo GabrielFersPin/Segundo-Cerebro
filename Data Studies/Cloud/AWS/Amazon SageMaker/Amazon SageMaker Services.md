@@ -1,18 +1,18 @@
 ---
 created: 2026-05-20 11:25
-modified: 2026-11-08
+modified: 2026-11-30
 area: Machine Learning
 tipo_nota: captura_rapida
-status: semilla
-nivel-comprension: parcial
+status: creciendo
+nivel-comprension: bien
 dias-para-revision: 2
 tiempo-repaso: 20min
 tags:
   - captura_rapida
   - 2026-05-20
-proxima-revision: 2026-11-11
+proxima-revision: 2026-12-14
 prioridad: media
-innerlevel_card_id: "obsidian-area-machine-learning-2026-11-30"
+innerlevel_card_id: obsidian-area-machine-learning-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 

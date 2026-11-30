@@ -1,19 +1,14 @@
 ---
 created: 2026-08-26
-modified: 2026-09-01
+modified: 2026-11-30
 area: Data Studies/Cloud/AWS
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-01
-ultima-revision: 2026-09-01
-veces-revisado: 1
+status: maduro
+nivel-comprension: experto
+proxima-revision: 2027-03-15
 tiempo-repaso: 5min
-tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-area-data-studies-cloud-aws-2026-11-30"
+prioridad: media
+innerlevel_card_id: obsidian-area-data-studies-cloud-aws-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 
@@ -78,6 +73,7 @@ El mayor beneficio es la reducción de ops, aunque hay que tener en cuenta lími
 - [ ] ¿Qué diferencia hay entre Lambda y EC2 para ejecutar código?
 - Una Lambda ejecuta una tarea cuando es activada, ya EC2 mantiene un proceso rodando aunque no estés ejecutando la tarea.
 - [ ] ¿Cuándo conviene Lambda frente a contenedores o servicios gestionados?
+- Lambda conviene para cargas cortas y basadas en eventos con tráfico variable, cuando se quiere delegar la gestión de servidores y pagar por ejecución. Los contenedores convienen cuando se necesita mayor control del entorno, ejecutar procesos de larga duración o empaquetar una aplicación completa. Los servicios gestionados convienen para cargas más especializadas, como bases de datos o colas, incluso cuando la lógica que procesa sus datos se ejecuta en Lambda.
 - [ ] ¿Cómo afecta el cold start a la latencia de una API?
 
 ---

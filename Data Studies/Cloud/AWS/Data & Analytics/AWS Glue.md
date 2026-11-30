@@ -81,7 +81,9 @@ Un Crawler descubre archivos en S3 y registra sus metadatos en el Data Catalog. 
 ## ❓ Preguntas / Dudas pendientes
 
 - [ ] ¿Qué diferencia hay entre Glue ETL y un SageMaker Processing Job?
+- Glue ETL y SageMaker Processing Jobs trabajan con datos, pero tienen objetivos distintos. Glue ETL es un servicio especializado en preparar, transformar y mover datos para análisis: descubre esquemas, aplica transformaciones y carga los resultados en destinos como S3 o bases de datos. SageMaker Processing se utiliza para ejecutar procesamiento destinado a machine learning, por ejemplo limpieza de datos, preprocesado de características, validación de modelos o evaluación de entrenamiento. SageMaker está orientado al ciclo de vida de modelos; Glue está orientado al pipeline de datos.
 - [ ] ¿Cómo se conecta Glue con Athena y S3?
+- S3 suele actuar como fuente o destino de los datos de un trabajo Glue. Un Crawler puede descubrir los archivos almacenados en S3 y registrar su esquema en el Data Catalog. Los trabajos ETL leen o escriben esos datos y Athena consulta posteriormente las tablas de ese catálogo, sin mover los datos fuera de S3. Athena usa el esquema registrado para interpretar los archivos y ejecutar consultas SQL. Glue también puede conectarse a API REST mediante código personalizado en un trabajo, por ejemplo usando una biblioteca HTTP como `requests` dentro de Python. El trabajo obtiene o envía datos a través de la API y después los transforma, valida y almacena en un destino como S3.
 
 ---
 

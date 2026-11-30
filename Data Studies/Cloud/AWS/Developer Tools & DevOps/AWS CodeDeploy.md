@@ -1,20 +1,14 @@
 ---
 created: 2026-09-07
-modified: 2026-09-29
+modified: 2026-11-30
 area: Cloud
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-29
-ultima-revision: 2026-09-29
-veces-revisado: 2
+status: maduro
+nivel-comprension: dominado
+proxima-revision: 2027-03-10
 tiempo-repaso: 5min
-cards-deck: Nube::DevOps
-tiempo-estimado: 10min
-resultado-repaso: correcto
-intervalo-dias: 30
 prioridad: media
-innerlevel_card_id: "obsidian-area-cloud-2026-11-30"
+innerlevel_card_id: obsidian-area-cloud-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 
@@ -50,9 +44,32 @@ En despliegues sobre EC2, la aplicación y sus instrucciones de instalación se 
 
 ---
 
+## 🔄 Comparación con Vercel
+
+CodeDeploy y Vercel se parecen en que ambos pueden publicar una nueva versión de una aplicación, pero resuelven problemas distintos y ofrecen niveles de control diferentes.
+
+| Aspecto | AWS CodeDeploy | Vercel |
+|---------|----------------|--------|
+| Propósito principal | Automatizar el despliegue sobre infraestructuras y destinos AWS concretos | Construir y desplegar aplicaciones web, especialmente frontend y frameworks compatibles |
+| Destinos típicos | EC2, Lambda y ECS | Entornos gestionados de Vercel, funciones serverless y edge |
+| Control de infraestructura | Alto; permite configurar el proceso de despliegue y las estrategias de tráfico | Bajo o medio; la plataforma abstrae gran parte de la infraestructura |
+| Estrategias de despliegue | In-place, blue/green y canary, según el destino | Preview deployments, producción y promociones gestionadas por la plataforma |
+| Integración | Suele combinarse con CodePipeline, CodeBuild y servicios AWS | Puede integrarse directamente desde GitHub, GitLab o Bitbucket |
+| Modelo de uso | Servicio de despliegue dentro de una arquitectura AWS más amplia | Plataforma PaaS orientada a una experiencia de despliegue rápida |
+
+La analogía útil es: **Vercel ofrece una experiencia de despliegue muy integrada y automatizada para aplicaciones web, mientras que CodeDeploy proporciona un mecanismo de publicación más configurable dentro de AWS**.
+
+No son sustitutos directos en todos los casos:
+
+- Vercel suele ser una opción más sencilla para desplegar un frontend o una aplicación web compatible.
+- CodeDeploy es más adecuado cuando ya existe infraestructura AWS y se necesita controlar dónde, cómo y con qué estrategia se publica una versión.
+- Si una aplicación se despliega en EC2, CodeDeploy puede gestionar el cambio entre instancias o el tráfico. Vercel no exige administrar esa infraestructura, pero tampoco ofrece el mismo nivel de control sobre servidores EC2 o ECS.
+
+---
+
 ## 🔑 Keywords / Conceptos clave
 
-`AWS`, `CodeDeploy`, `CI/CD`, `despliegue`, `blue-green`
+`AWS`, `CodeDeploy`, `CI/CD`, `despliegue`, `blue-green`, `Vercel`, `PaaS`
 
 > [!note] Para RAG
 > Estos keywords ayudarán a encontrar esta nota después
@@ -70,6 +87,10 @@ En despliegues sobre EC2, la aplicación y sus instrucciones de instalación se 
 ¿Qué es un despliegue blue/green?::Es una estrategia que mantiene un entorno activo y prepara otro con la nueva versión para cambiar el tráfico de forma controlada. #aws #codedeploy #deployment
 
 ¿Para qué sirve `appspec.yml` en CodeDeploy?::Para describir instrucciones y hooks del despliegue, especialmente cuando se despliega una aplicación en instancias EC2. #aws #codedeploy
+
+¿En qué se parece CodeDeploy a Vercel?::Ambos pueden publicar nuevas versiones de una aplicación, pero CodeDeploy controla despliegues sobre recursos AWS y Vercel ofrece una plataforma gestionada orientada a aplicaciones web. #aws #codedeploy #vercel #comparacion
+
+¿Cuándo conviene elegir CodeDeploy frente a Vercel?::Cuando ya existe infraestructura AWS y se necesita controlar el destino, el proceso de publicación o estrategias como blue/green y canary. #aws #codedeploy #vercel
 
 ---
 

@@ -1,21 +1,16 @@
 ---
 created: 2026-09-10
-modified: 2026-09-17
+modified: 2026-11-30
 area: Big Data
 tipo_nota: tecnica
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-17
-ultima-revision: 2026-09-17
-veces-revisado: 2
+status: creciendo
+nivel-comprension: bien
+proxima-revision: 2027-03-10
 tiempo-repaso: 5min
 tipo-captura: referencia
 origen: Aprendizaje PySpark
-tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-area-big-data-2026-11-30"
+prioridad: media
+innerlevel_card_id: obsidian-area-big-data-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 
@@ -216,19 +211,20 @@ Para DataFrames se suelen preferir `select()`, `withColumn()` y las funciones na
 
 ¿Qué diferencia hay entre `filter()` y `where()`?::Ninguna relevante en este contexto; ambos métodos filtran filas de un DataFrame. #card 
 
-¿Qué diferencia hay entre `sort()` y `orderBy()`?::Son alias para ordenar un DataFrame. #card 
+¿Qué diferencia hay entre `sort()` y `orderBy()`?::Son alias para ordenar un DataFrame. #card
 
-¿Por qué hay que tener cuidado con `collect()`?::Porque trae todas las filas al driver y puede provocar problemas de memoria. #card 
+¿Por qué hay que tener cuidado con `collect()`?::Porque trae todas las filas al driver y puede provocar problemas de memoria. #card
 
-¿Dónde se utiliza principalmente `map()`?::En RDDs, para aplicar una función a cada elemento; en DataFrames suelen preferirse las funciones nativas de PySpark. #card 
+¿Dónde se utiliza principalmente `map()`?::En RDDs, para aplicar una función a cada elemento; en DataFrames suelen preferirse las funciones nativas de PySpark. #card
 
-¿Qué operación puede provocar un shuffle?::Operaciones como `orderBy`, `groupBy` y algunos `join`, porque pueden redistribuir datos entre particiones. #card 
+¿Qué operación puede provocar un shuffle?::Operaciones como `orderBy`, `groupBy` y algunos `join`, porque pueden redistribuir datos entre particiones. #card
 
 ## ❓ Preguntas / Dudas pendientes
 
 - [ ] ¿Qué diferencia existe entre `join` y `union`?
+- join() combina columnas de dos Dataframes usando una clave relacionada. union() apila filas verticalmente. Ambos DataFrames tiene que tener el mismo esquema.
 - [ ] ¿Cómo se manejan los valores nulos con `na.drop()` y `na.fill()`?
-- [ ] ¿Cuándo conviene usar funciones nativas en lugar de una UDF?
+- na.drop() elimina filas que contienen valores nulos. na.fill() reemplaza los valores nulos por otro valor.
 
 ## 🧩 Conexiones potenciales
 
@@ -251,7 +247,6 @@ Esta nota es una referencia rápida. Cada método que se convierta en un tema de
 
 Tags: #big-data #spark #pyspark #dataframe #rdd #captura-rapida
 
-
 ---
 
 ## 🚧 Plan de Mejora / Tareas Pendientes
@@ -262,7 +257,6 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 - [ ] Tarea para implementar un ejercicio práctico. Usa #mejora-practica
 - [ ] Tarea para crear una analogía o diagrama. Usa #mejora-analogia
 
-
 ## 🧪 Aplicación
 
 - [ ] Explicarlo sin consultar la nota
@@ -272,4 +266,4 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 
 ## 🔗 Conexiones explicadas
 
-- [[ ]] — Se relaciona porque...
+- [[Data Processing]] — Se relaciona porque se utiliza de la misma sintaxis.

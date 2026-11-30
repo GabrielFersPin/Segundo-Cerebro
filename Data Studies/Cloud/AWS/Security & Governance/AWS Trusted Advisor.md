@@ -1,26 +1,20 @@
 ---
 created: 2026-08-11 14:47
-modified: 2026-11-03
+modified: 2026-11-30
 area: AWS Trusted Advisor
 tipo_nota: captura_rapida
-status: 🌳 Maduro
-nivel-comprension: ✅
+status: creciendo
+nivel-comprension: bien
 dias-para-revision: 0
-ultima-revision: 2026-11-03
-veces-revisado: 3
-tiempo-repaso: ""
-cards-deck: AWS
+tiempo-repaso: 1min
 procesamiento: CAPTURA-RAPIDA
 prioridad: EXAMEN-MEDIO
 tipo-captura: concepto
 complejidad: ⭐
 origen: Skillbuilder
 urgente: false
-tiempo-estimado: 1min
-proxima-revision: 2026-11-18
-resultado-repaso: correcto
-intervalo-dias: 15
-innerlevel_card_id: "obsidian-area-aws-trusted-advisor-2026-11-30"
+proxima-revision: 2027-01-29
+innerlevel_card_id: obsidian-area-aws-trusted-advisor-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 

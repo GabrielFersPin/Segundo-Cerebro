@@ -1,21 +1,16 @@
 ---
 created: 2026-09-10
-modified: 2026-09-21
+modified: 2026-11-30
 area: Big Data
 tipo_nota: tecnica
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-11-10
-ultima-revision: 2026-09-21
-veces-revisado: 1
+status: creciendo
+nivel-comprension: bien
+proxima-revision: 2027-03-10
 tiempo-repaso: 5min
 tipo-captura: concepto
 origen: Aprendizaje PySpark
-resultado-repaso: correcto
-intervalo-dias: 50
 prioridad: media
-tiempo-estimado: 20min
-innerlevel_card_id: "obsidian-area-big-data-2026-11-30"
+innerlevel_card_id: obsidian-area-big-data-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 
@@ -89,8 +84,8 @@ Para trabajar con DataFrames, SQL y las funciones habituales de PySpark, se debe
 - [x] Revisar y expandir contenido
 - [x] Crear flashcards si es necesario
 - [ ] Hacer un ejercicio accediendo a `spark.sparkContext`
-- [ ] Conectar con otras notas
-- [ ] Actualizar nivel de comprensión
+- [x] Conectar con otras notas ✅ 2026-11-30
+- [x] Actualizar nivel de comprensión ✅ 2026-11-30
 
 ## 💭 Notas adicionales / Ideas rápidas
 

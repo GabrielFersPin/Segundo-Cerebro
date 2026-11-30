@@ -1,21 +1,16 @@
 ---
 created: 2026-09-10
-modified: 2026-09-29
+modified: 2026-11-30
 area: Big Data
 tipo_nota: tecnica
-status: 🌱 Semilla
-nivel-comprension: 🤔
-proxima-revision: 2026-10-29
-ultima-revision: 2026-09-29
-veces-revisado: 2
+status: maduro
+nivel-comprension: dominado
+proxima-revision: 2027-03-10
 tiempo-repaso: 5min
 tipo-captura: concepto
 origen: Clase
-tiempo-estimado: 20min
-resultado-repaso: correcto
-intervalo-dias: 30
 prioridad: media
-innerlevel_card_id: "obsidian-area-big-data-2026-11-30"
+innerlevel_card_id: obsidian-area-big-data-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
 

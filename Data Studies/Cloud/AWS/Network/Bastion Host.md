@@ -155,8 +155,6 @@ servidores privados.
 - [[Security Groups]]
 - [[Amazon EC2 (Elastic Compute Cloud)]]
 - [[SSH Keys]]
-- [[02 - Subredes y tablas de ruteo]]
-- [[05 - Bastion Host y ProxyJump]]
 
 ## ✅ Checklist procesamiento
 
@@ -180,5 +178,3 @@ servidores privados.
   bastión y los servidores privados.
 - [[Security Groups]] — controla qué conexiones SSH puede recibir cada recurso.
 - [[SSH Keys]] — permite autenticar al administrador sin compartir contraseñas.
-- [[05 - Bastion Host y ProxyJump]] — aplica el concepto directamente en el
-  simulador Docker del laboratorio.
