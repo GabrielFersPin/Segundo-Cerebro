@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Obsidian Dashboard Interface Stylesheet
+   Compatible with AnuPpuccin, default Obsidian themes, and dark/light modes.
+   ========================================================================== */
+
+.dashboard-view {
+  --dash-radius: 12px;
+  --dash-radius-sm: 8px;
+  --dash-card-bg: var(--background-secondary);
+  --dash-card-border: var(--background-modifier-border);
+  --dash-accent: var(--interactive-accent, #ba6617);
+  --dash-urgent: #ef4444;
+  --dash-urgent-bg: rgba(239, 68, 68, 0.12);
+  --dash-warning: #f59e0b;
+  --dash-warning-bg: rgba(245, 158, 11, 0.12);
+  --dash-success: #10b981;
+  --dash-success-bg: rgba(16, 185, 129, 0.12);
+  --dash-info: #3b82f6;
+  --dash-info-bg: rgba(59, 130, 246, 0.12);
+  --dash-purple: #8b5cf6;
+  --dash-purple-bg: rgba(139, 92, 246, 0.12);
+}
+
+/* Header Banner */
+.dashboard-view .dash-header-banner {
+  background: linear-gradient(135deg, rgba(186, 102, 23, 0.15) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border: 1px solid var(--dash-card-border);
+  border-radius: var(--dash-radius);
+  padding: 18px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-view .dash-header-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-normal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-view .dash-header-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.dashboard-view .dash-date-badge {
+  background: var(--background-primary);
+  border: 1px solid var(--dash-card-border);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-normal);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* KPI Cards Grid */
+.dashboard-view .dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.dashboard-view .dash-kpi-card {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: var(--dash-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-view .dash-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border-color: var(--dash-accent);
+}
+
+.dashboard-view .dash-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-color, var(--dash-accent));
+}
+
+.dashboard-view .dash-kpi-card.kpi-urgent { --card-color: var(--dash-urgent); }
+.dashboard-view .dash-kpi-card.kpi-warning { --card-color: var(--dash-warning); }
+.dashboard-view .dash-kpi-card.kpi-success { --card-color: var(--dash-success); }
+.dashboard-view .dash-kpi-card.kpi-info { --card-color: var(--dash-info); }
+.dashboard-view .dash-kpi-card.kpi-purple { --card-color: var(--dash-purple); }
+
+.dashboard-view .dash-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.dashboard-view .dash-kpi-icon {
+  font-size: 1.25rem;
+}
+
+.dashboard-view .dash-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dashboard-view .dash-kpi-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-normal);
+  margin-bottom: 4px;
+}
+
+.dashboard-view .dash-kpi-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Sections & Cards */
+.dashboard-view .dash-section {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--dash-card-border);
+  border-radius: var(--dash-radius);
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.dashboard-view .dash-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dash-card-border);
+}
+
+.dashboard-view .dash-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-normal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.dashboard-view .dash-count-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--background-modifier-active-hover);
+  color: var(--text-normal);
+}
+
+.dashboard-view .dash-count-badge.badge-urgent {
+  background: var(--dash-urgent-bg);
+  color: var(--dash-urgent);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Area Cards Grid */
+.dashboard-view .dash-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.dashboard-view .dash-area-card {
+  background: var(--background-primary);
+  border: 1px solid var(--dash-card-border);
+  border-radius: var(--dash-radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.dashboard-view .dash-area-card:hover {
+  border-color: var(--dash-accent);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.dashboard-view .dash-area-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.dashboard-view .dash-area-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-normal);
+}
+
+.dashboard-view .dash-area-stats-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.dashboard-view .dash-area-milestone {
+  font-size: 0.8rem;
+  background: var(--background-secondary);
+  border: 1px dashed var(--dash-card-border);
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--text-normal);
+  margin-top: 10px;
+}
+
+/* Progress Bars */
+.dashboard-view .dash-progress-track {
+  width: 100%;
+  height: 7px;
+  background: var(--background-modifier-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.dashboard-view .dash-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--dash-accent), var(--dash-success));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Modern Dataview Table Polish */
+.dashboard-view table.dataview {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 8px 0;
+  border-radius: var(--dash-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--dash-card-border);
+}
+
+.dashboard-view table.dataview thead th {
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--dash-card-border);
+}
+
+.dashboard-view table.dataview tbody td {
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--dash-card-border);
+  color: var(--text-normal);
+}
+
+.dashboard-view table.dataview tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-view table.dataview tbody tr:hover td {
+  background: var(--background-modifier-hover);
+}
+
+/* Badges for tables */
+.dashboard-view .pill-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dashboard-view .pill-urgent {
+  background: var(--dash-urgent-bg);
+  color: var(--dash-urgent);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.dashboard-view .pill-warning {
+  background: var(--dash-warning-bg);
+  color: var(--dash-warning);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.dashboard-view .pill-success {
+  background: var(--dash-success-bg);
+  color: var(--dash-success);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.dashboard-view .pill-neutral {
+  background: var(--background-modifier-active-hover);
+  color: var(--text-muted);
+}

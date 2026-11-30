@@ -1,23 +1,19 @@
 ---
 created: 2026-05-20 00:34
-modified: 2026-08-19
+modified: 2026-11-08
 area: Machine Learning
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
+status: creciendo
+nivel-comprension: bien
 dias-para-revision: -84
-ultima-revision: 2026-08-19
-veces-revisado: 1
-tiempo-repaso: ""
-cards-deck: ""
+tiempo-repaso: 10min
 tags:
   - captura_rapida
   - 2026-05-20
-proxima-revision: 2026-10-18
-tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+proxima-revision: 2026-12-28
+prioridad: media
+innerlevel_card_id: obsidian-area-machine-learning-2026-11-04
+innerlevel_last_sync: 2026-11-04
 ---
 
 # Model Evaluation
@@ -186,4 +182,4 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 
 ## 🔗 Conexiones explicadas
 
-- [[ ]] — Se relaciona porque...
+-  **[[Amazon SageMaker Processing job]] are commonly used to perform model evaluation, while [[Amazon SageMaker Pipelines]] orchestrates the evaluation process.**

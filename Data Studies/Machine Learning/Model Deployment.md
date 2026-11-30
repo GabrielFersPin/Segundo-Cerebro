@@ -1,23 +1,19 @@
 ---
 created: 2026-05-20 00:56
-modified: 2026-08-19
+modified: 2026-11-08
 area: Machine Learning
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
+status: archivado
+nivel-comprension: dominado
 dias-para-revision: -84
-ultima-revision: 2026-08-19
-veces-revisado: 3
 tiempo-repaso: 5min
-cards-deck: ""
 tags:
   - captura_rapida
   - 2026-05-20
-proxima-revision: 2026-10-18
-tiempo-estimado: 5min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+proxima-revision: ""
+prioridad: media
+innerlevel_card_id: obsidian-area-machine-learning-2026-11-04
+innerlevel_last_sync: 2026-11-04
 ---
 
 # Model Deployment
@@ -62,4 +58,4 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 
 ## 🔗 Conexiones explicadas
 
-- [[ ]] — Se relaciona porque...
+- [[Amazon SageMaker Services]] Es un servicio de AWS que tiene en una de sus funciones el Model Deployment.

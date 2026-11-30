@@ -1,13 +1,13 @@
 ---
 created: 2026-08-11 14:47
-modified: 2026-08-20
+modified: 2026-11-03
 area: AWS Trusted Advisor
 tipo_nota: captura_rapida
 status: 🌳 Maduro
 nivel-comprension: ✅
 dias-para-revision: 0
-ultima-revision: 2026-08-20
-veces-revisado: 2
+ultima-revision: 2026-11-03
+veces-revisado: 3
 tiempo-repaso: ""
 cards-deck: AWS
 procesamiento: CAPTURA-RAPIDA
@@ -17,9 +17,11 @@ complejidad: ⭐
 origen: Skillbuilder
 urgente: false
 tiempo-estimado: 1min
-proxima-revision: 2026-10-19
-resultado-repaso: ""
-intervalo-dias: 7
+proxima-revision: 2026-11-18
+resultado-repaso: correcto
+intervalo-dias: 15
+innerlevel_card_id: "obsidian-area-aws-trusted-advisor-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # AWS Trusted Advisor
@@ -64,7 +66,7 @@ intervalo-dias: 7
 
 ## ❓ Preguntas / Dudas pendientes
 
-- [x] ¿Qué diferencia hay entre la versión gratuita y la de soporte Business/Enterprise? ✅ 2026-08-20
+- [ ] ¿Qué diferencia hay entre la versión gratuita y la de soporte Business/Enterprise?
 la versión gratuita no da soporte a muchos checks, ya el plan business te hace más checks de los servicios.
 ---
 

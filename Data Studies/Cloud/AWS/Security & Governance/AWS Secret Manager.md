@@ -12,6 +12,8 @@ veces-revisado: 0
 intervalo-dias: 2
 tiempo-repaso: 5min
 prioridad: media
+innerlevel_card_id: "obsidian-area-security-governance-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # AWS Secret Manager

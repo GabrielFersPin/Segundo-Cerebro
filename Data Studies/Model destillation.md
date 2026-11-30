@@ -1,25 +1,21 @@
 ---
 created: 2026-06-09 12:09
-modified: 2026-08-22
+modified: 2026-11-06
 area: Model Destillation
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
+status: maduro
+nivel-comprension: dominado
 dias-para-revision: -64
-ultima-revision: 2026-08-22
-veces-revisado: 1
-tiempo-repaso: ""
-cards-deck: Data Distillation
+tiempo-repaso: 20min
 procesamiento: CAPTURA-RAPIDA
 prioridad: EXAMEN-PROXIMO
 tipo-captura: concepto
 complejidad: ⭐
 origen: curso
 urgente: false
-proxima-revision: 2026-10-21
-tiempo-estimado: 20min
-resultado-repaso: ""
-intervalo-dias: 7
+proxima-revision: 2027-01-20
+innerlevel_card_id: obsidian-area-model-destillation-2026-11-04
+innerlevel_last_sync: 2026-11-04
 ---
 
 # Model Destillation
@@ -66,8 +62,8 @@ Puede ser utilizado en Amazon Bedrock
 
 ## 🧩 Conexiones potenciales
 
-<!-- ¿Con qué otros temas se relaciona? Escribe rápido, ya harás los links después -->
-[[Machine Learning]]
+
+Es una técnica de [[Machine Learning]] para reducir los costes y cantidad de inferencias.
 -
 -
 

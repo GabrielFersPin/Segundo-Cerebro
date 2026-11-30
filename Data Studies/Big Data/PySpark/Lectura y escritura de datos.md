@@ -1,20 +1,15 @@
 ---
-created: 2026-09-10
-modified: 2026-09-25
+created: 2025-27-11
+modified: 2026-11-03
 area: Big Data
 tipo_nota: tecnica
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-25
-ultima-revision: 2026-09-25
-veces-revisado: 2
-tiempo-repaso: 5min
-tipo-captura: concepto
-origen: Aprendizaje PySpark
-tiempo-estimado: 10min
-resultado-repaso: correcto
-intervalo-dias: 30
+status: creciendo
+nivel-comprension: bien
+proxima-revision: 2026-12-03
+tiempo-repaso: 10min
 prioridad: media
+innerlevel_card_id: obsidian-area-big-data-2026-10-29
+innerlevel_last_sync: 2026-10-29
 ---
 
 # PySpark - Lectura y escritura de datos

@@ -1,18 +1,56 @@
 ---
 created: 2026-10-13
-modified: 2026-10-13
-area: "AWS / Desarrollo"
-tipo_nota: "captura_rapida"
-status: "🌱"
-nivel-comprension: "❓"
-proxima-revision: 2026-10-15
-ultima-revision: 2026-10-13
-veces-revisado: 0
-tiempo-repaso: "5min"
-tipo-captura: "concepto"
-origen: "Aprendizaje AWS"
+modified: 2026-11-03
+area: AWS / Desarrollo
+tipo_nota: captura_rapida
+status: 🌿 Creciendo
+nivel-comprension: 💡
+proxima-revision: 2027-01-12
+ultima-revision: 2026-11-03
+veces-revisado: 2
+tiempo-repaso: 5min
+tipo-captura: concepto
+origen: Aprendizaje AWS
+flashcards:
+  q-29kb:
+    nid: 1791888089028
+    hash: 6mu2m9iy
+    sync: 3q93w46f
+  q-4hb3:
+    nid: 1791888089074
+    hash: 32fmxmcf
+    sync: z9x7jyk4
+  q-8kyt:
+    nid: 1791888089094
+    hash: kp2h487k
+    sync: bnqsn7xc
+  q-aets:
+    nid: 1791888089125
+    hash: fpkiczp5
+    sync: bnkzipdt
+  q-nnd4:
+    nid: 1791888089143
+    hash: msbxzirj
+    sync: ug3dmgc3
+  q-2xux:
+    nid: 1791888089174
+    hash: xtti8trz
+    sync: q7kfdhgk
+  q-kkxm:
+    nid: 1791888089193
+    hash: aeua7r2x
+    sync: rs5gswcg
+  q-6xhu:
+    nid: 1791888089224
+    hash: gm52nyed
+    sync: afgvsia8
+intervalo-dias: 70
+resultado-repaso: correcto
+tiempo-estimado: 20min
+innerlevel_card_id: obsidian-area-aws-desarrollo-2026-10-29
+innerlevel_last_sync: 2026-10-29
 ---
-
+****
 # SSH Keys
 
 > [!info] Contexto captura
@@ -101,20 +139,28 @@ El agente no sustituye la protección de la clave privada. Debe utilizarse con c
 ## 🎴 Flashcards
 
 ¿Cuál es la diferencia entre una clave SSH pública y una privada?::La clave pública se comparte con el servidor; la clave privada permanece protegida en el equipo del usuario y demuestra su identidad.
+^q-29kb
 
 ¿Qué archivo no debe compartirse ni subirse a Git?::La clave privada SSH, por ejemplo `~/.ssh/id_ed25519` o un archivo `.pem` de EC2.
+^q-4hb3
 
 ¿Para qué sirve `ssh-keygen`?::Para generar un par de claves SSH, normalmente una clave privada y su clave pública asociada.
+^q-8kyt
 
 ¿Qué permite el parámetro `-i` en el comando `ssh`?::Indicar el archivo de identidad, es decir, la clave privada que se utilizará para autenticarse.
+^q-aets
 
 ¿Qué relación existe entre un key pair de EC2 y SSH?::EC2 instala o registra la clave pública del key pair en la instancia y el usuario utiliza la clave privada correspondiente para conectarse por SSH.
+^q-nnd4
 
 ¿Qué debe permitir un Security Group para una conexión SSH?::Tráfico TCP entrante en el puerto 22 desde una fuente restringida y necesaria.
+^q-2xux
 
 ¿Para qué sirve `ssh-agent`?::Para mantener temporalmente una clave desbloqueada y evitar introducir su passphrase en cada conexión.
+^q-kkxm
 
 SSH utiliza criptografía ==asimétrica== con una clave pública y una clave privada. #ssh #seguridad
+^q-6xhu
 
 ## ❓ Preguntas / Dudas pendientes
 
@@ -144,3 +190,14 @@ SSH utiliza criptografía ==asimétrica== con una clave pública y una clave pri
 No se deben incluir claves privadas reales en esta nota. Los ejemplos usan nombres y rutas ficticias.
 
 Tags: #aws #ssh #seguridad #ec2 #redes #desarrollo #captura-rapida
+
+
+---
+
+## 🚧 Plan de Mejora / Tareas Pendientes
+
+Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima revisión. Usa los tags: `#mejora-concepto`, `#mejora-practica`, `#mejora-analogia`.
+
+- [ ] Tarea para aclarar una duda de concepto. Usa #mejora-concepto
+- [ ] Tarea para implementar un ejercicio práctico. Usa #mejora-practica
+- [ ] Tarea para crear una analogía o diagrama. Usa #mejora-analogia

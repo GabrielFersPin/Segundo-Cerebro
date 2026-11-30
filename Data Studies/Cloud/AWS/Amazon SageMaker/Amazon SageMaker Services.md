@@ -1,25 +1,19 @@
 ---
 created: 2026-05-20 11:25
-modified: 2026-09-10
+modified: 2026-11-08
 area: Machine Learning
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
+status: semilla
+nivel-comprension: parcial
 dias-para-revision: 2
-ultima-revision: 2026-09-10
-veces-revisado: 5
-tiempo-repaso: ""
-cards-deck: ""
+tiempo-repaso: 20min
 tags:
   - captura_rapida
   - 2026-05-20
-proxima-revision: 2026-09-17
-tiempo-estimado: 20min
-resultado-repaso: correcto
-intervalo-dias: 7
+proxima-revision: 2026-11-11
 prioridad: media
-innerlevel_card_id: obsidian-data-studies-cloud-aws-amazon-sagemaker-amazon-sagemaker-services-md-2026-09-21
-innerlevel_last_sync: 2026-09-21
+innerlevel_card_id: "obsidian-area-machine-learning-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # AWS Services for MLOps

@@ -1,18 +1,15 @@
 ---
 created: 2026-09-07
-modified: 2026-09-30
+modified: 2026-11-08
 area: Machine Learning
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-30
-ultima-revision: 2026-09-30
-veces-revisado: 2
+status: creciendo
+nivel-comprension: bien
+proxima-revision: 2027-01-17
 tiempo-repaso: 5min
-tiempo-estimado: 10min
-resultado-repaso: correcto
-intervalo-dias: 30
 prioridad: media
+innerlevel_card_id: obsidian-area-machine-learning-2026-11-04
+innerlevel_last_sync: 2026-11-04
 ---
 
 # Amazon SageMaker Model Registry
@@ -89,6 +86,7 @@ Cloze: El Model Registry permite registrar, ==versionar== y gestionar modelos de
 
 ## ❓ Preguntas / Dudas pendientes
 
+- [x] ¿Se puede decir que SageMaker Model Registry es como GitHub para ML? Sí, como analogía parcial: permite versionar, describir y controlar modelos, pero no sustituye a GitHub para almacenar y revisar código fuente.
 - [ ]
 - [ ]
 

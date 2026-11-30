@@ -14,6 +14,8 @@ tiempo-estimado: 10min
 resultado-repaso: correcto
 intervalo-dias: 30
 prioridad: media
+innerlevel_card_id: "obsidian-area-cloud-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # AWS CodeDeploy

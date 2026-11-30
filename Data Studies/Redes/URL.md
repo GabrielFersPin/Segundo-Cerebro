@@ -1,20 +1,20 @@
 ---
 created: 2026-09-02
-modified: 2026-09-21
+modified: 2026-10-29
 area: Redes
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-21
-ultima-revision: 2026-09-21
-veces-revisado: 2
+status: 🌳 Maduro
+nivel-comprension: ✅
+proxima-revision: 2027-01-07
+ultima-revision: 2026-10-29
+veces-revisado: 3
 tiempo-repaso: 5min
 tiempo-estimado: 10min
-resultado-repaso: dificil
-intervalo-dias: 30
+resultado-repaso: correcto
+intervalo-dias: 70
 prioridad: media
-innerlevel_card_id: obsidian-data-studies-redes-url-md-2026-09-21
-innerlevel_last_sync: 2026-09-21
+innerlevel_card_id: obsidian-area-redes-2026-10-29
+innerlevel_last_sync: 2026-10-29
 ---
 
 # URL (Uniform Resource Locator)
@@ -39,7 +39,7 @@ http://350.5th-ave.com:80/unit/243?floor=77
 ```
 >Protocol: The means of transportation 
 http: //
->Domai: The street address of the office building 
+>Domain: The street address of the office building 
 350.5th-ave.com 
 >Port: The gate or door to use when entering the building 
 :80

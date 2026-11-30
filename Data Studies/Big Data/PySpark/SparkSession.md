@@ -14,9 +14,9 @@ origen: Aprendizaje PySpark
 resultado-repaso: correcto
 intervalo-dias: 45
 prioridad: media
-innerlevel_card_id: obsidian-data-studies-big-data-pyspark-sparksession-md-2026-09-21
-innerlevel_last_sync: 2026-09-21
 tiempo-estimado: 20min
+innerlevel_card_id: "obsidian-area-big-data-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # SparkSession

@@ -1,18 +1,20 @@
 ---
 created: 2026-08-20
-modified: 2026-09-07
+modified: 2026-10-29
 area: Redes
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-07
-ultima-revision: 2026-09-07
-veces-revisado: 1
+status: 🌳 Maduro
+nivel-comprension: ✅
+proxima-revision: 2027-01-07
+ultima-revision: 2026-10-29
+veces-revisado: 2
 tiempo-repaso: 5min
 tiempo-estimado: 10min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+resultado-repaso: correcto
+intervalo-dias: 70
+prioridad: media
+innerlevel_card_id: obsidian-area-redes-2026-10-29
+innerlevel_last_sync: 2026-10-29
 ---
 
 # Firewall
@@ -31,8 +33,6 @@ prioridad: "media"
 
 
 ### 🎯 Detalles / Contenido
-
-<!-- Captura rápida del contenido sin preocuparte por formato perfecto -->
 
 - Revisa origen/destino, puertos y protocolo.
 - Puede ser stateful (recuerda el estado de las conexiones) o stateless (no recuerda; filtra cada paquete).

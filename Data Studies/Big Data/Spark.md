@@ -15,6 +15,8 @@ tiempo-estimado: 20min
 resultado-repaso: correcto
 intervalo-dias: 30
 prioridad: media
+innerlevel_card_id: "obsidian-area-big-data-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # Spark

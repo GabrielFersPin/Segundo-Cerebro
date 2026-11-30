@@ -19,10 +19,12 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // src/main.ts
 var main_exports = {};
 __export(main_exports, {
+  OFFICIAL_INNERLEVEL_SUPABASE_ANON_KEY: () => OFFICIAL_INNERLEVEL_SUPABASE_ANON_KEY,
+  OFFICIAL_INNERLEVEL_SUPABASE_URL: () => OFFICIAL_INNERLEVEL_SUPABASE_URL,
   default: () => InnerLevelSyncPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian = require("obsidian");
+var import_obsidian3 = require("obsidian");
 
 // node_modules/@supabase/supabase-js/dist/tracingRegistry.mjs
 var EXTRACTOR_KEY = Symbol.for("@supabase/supabase-js.traceContextExtractor");
@@ -42,7 +44,7 @@ function __rest(s, e) {
     }
   return t;
 }
-function __awaiter(thisArg, _arguments, P, generator) {
+function __asyncHelper(thisArg, _arguments, P, generator) {
   function adopt(value) {
     return value instanceof P ? value : new P(function(resolve) {
       resolve(value);
@@ -300,7 +302,7 @@ var FunctionsClient = class {
    * ```
    */
   invoke(functionName_1) {
-    return __awaiter(this, arguments, void 0, function* (functionName, options = {}) {
+    return __asyncHelper(this, arguments, void 0, function* (functionName, options = {}) {
       var _a, _b;
       let timeoutId;
       let timeoutController;
@@ -5341,7 +5343,7 @@ var Ajax = class {
     }
     try {
       return JSON.parse(resp);
-    } catch (e) {
+    } catch {
       console && console.log("failed to parse JSON response", resp);
       return null;
     }
@@ -5904,7 +5906,6 @@ var Socket = class {
    * @param {SocketOptions} [opts] - Optional configuration
    */
   constructor(endPoint, opts = {}) {
-    var _a, _b;
     this.stateChangeCallbacks = { open: [], close: [], error: [], message: [] };
     this.channels = [];
     this.sendBuffer = [];
@@ -5918,10 +5919,10 @@ var Socket = class {
     this.fallbackTimer = null;
     let envSessionStorage = null;
     try {
-      envSessionStorage = global2 && global2.sessionStorage;
-    } catch (e) {
+      envSessionStorage = global2 && global2.inMemorySessionStore;
+    } catch {
     }
-    this.sessionStore = opts.sessionStorage || envSessionStorage;
+    this.sessionStore = opts.inMemorySessionStore || envSessionStorage;
     this.establishedConnections = 0;
     this.defaultEncoder = serializer_default.encode.bind(serializer_default);
     this.defaultDecoder = serializer_default.decode.bind(serializer_default);
@@ -5965,9 +5966,9 @@ var Socket = class {
       });
     }
     this.heartbeatIntervalMs = opts.heartbeatIntervalMs || 3e4;
-    this.autoSendHeartbeat = (_a = opts.autoSendHeartbeat) != null ? _a : true;
-    this.heartbeatCallback = (_b = opts.heartbeatCallback) != null ? _b : () => {
-    };
+    this.autoSendHeartbeat = opts.autoSendHeartbeat ?? true;
+    this.heartbeatCallback = opts.heartbeatCallback ?? (() => {
+    });
     this.rejoinAfterMs = (tries) => {
       if (opts.rejoinAfterMs) {
         return opts.rejoinAfterMs(tries);
@@ -7802,8 +7803,8 @@ function createMemorySessionStorage() {
 }
 function resolveSessionStorage() {
   try {
-    if (typeof globalThis !== "undefined" && globalThis.sessionStorage) {
-      return globalThis.sessionStorage;
+    if (typeof globalThis !== "undefined" && void 0) {
+      return void 0;
     }
   } catch (_a) {
   }
@@ -8381,7 +8382,7 @@ var RealtimeClient = class {
     result.params = options === null || options === void 0 ? void 0 : options.params;
     result.logger = options === null || options === void 0 ? void 0 : options.logger;
     result.heartbeatCallback = this._wrapHeartbeatCallback(options === null || options === void 0 ? void 0 : options.heartbeatCallback);
-    result.sessionStorage = (_h = options === null || options === void 0 ? void 0 : options.sessionStorage) !== null && _h !== void 0 ? _h : resolveSessionStorage();
+    result.inMemorySessionStore = (_h = options === null || options === void 0 ? void 0 : options.inMemorySessionStore) !== null && _h !== void 0 ? _h : resolveSessionStorage();
     result.reconnectAfterMs = (_j = options === null || options === void 0 ? void 0 : options.reconnectAfterMs) !== null && _j !== void 0 ? _j : (tries) => {
       return RECONNECT_INTERVALS[tries - 1] || DEFAULT_RECONNECT_FALLBACK;
     };
@@ -8433,14 +8434,13 @@ var RealtimeClient = class {
 // node_modules/iceberg-js/dist/index.mjs
 var IcebergError = class extends Error {
   constructor(message, opts) {
-    var _a;
     super(message);
     this.name = "IcebergError";
     this.status = opts.status;
     this.icebergType = opts.icebergType;
     this.icebergCode = opts.icebergCode;
     this.details = opts.details;
-    this.isCommitStateUnknown = opts.icebergType === "CommitStateUnknownException" || [500, 502, 504].includes(opts.status) && ((_a = opts.icebergType) == null ? void 0 : _a.includes("CommitState")) === true;
+    this.isCommitStateUnknown = opts.icebergType === "CommitStateUnknownException" || [500, 502, 504].includes(opts.status) && opts.icebergType?.includes("CommitState") === true;
   }
   /**
    * Returns true if the error is a 404 Not Found error.
@@ -8488,8 +8488,7 @@ async function buildAuthHeaders(auth) {
   return {};
 }
 function createFetchClient(options) {
-  var _a;
-  const fetchFn = (_a = options.fetchImpl) != null ? _a : globalThis.fetch;
+  const fetchFn = options.fetchImpl ?? globalThis.fetch;
   return {
     async request({
       method,
@@ -8498,7 +8497,6 @@ function createFetchClient(options) {
       body,
       headers
     }) {
-      var _a2;
       const url = buildUrl(options.baseUrl, path, query);
       const authHeaders = await buildAuthHeaders(options.auth);
       const res = await fetchFn(url, {
@@ -8515,13 +8513,13 @@ function createFetchClient(options) {
       const data = isJson && text ? JSON.parse(text) : text;
       if (!res.ok) {
         const errBody = isJson ? data : void 0;
-        const errorDetail = errBody == null ? void 0 : errBody.error;
+        const errorDetail = errBody?.error;
         throw new IcebergError(
-          (_a2 = errorDetail == null ? void 0 : errorDetail.message) != null ? _a2 : `Request failed with status ${res.status}`,
+          errorDetail?.message ?? `Request failed with status ${res.status}`,
           {
             status: res.status,
-            icebergType: errorDetail == null ? void 0 : errorDetail.type,
-            icebergCode: errorDetail == null ? void 0 : errorDetail.code,
+            icebergType: errorDetail?.type,
+            icebergCode: errorDetail?.code,
             details: errBody
           }
         );
@@ -8550,7 +8548,7 @@ var NamespaceOperations = class {
   async createNamespace(id, metadata) {
     const request = {
       namespace: id.namespace,
-      properties: metadata == null ? void 0 : metadata.properties
+      properties: metadata?.properties
     };
     const response = await this.client.request({
       method: "POST",
@@ -8640,11 +8638,10 @@ var TableOperations = class {
     };
   }
   async dropTable(id, options) {
-    var _a;
     await this.client.request({
       method: "DELETE",
       path: `${this.prefix}/namespaces/${namespaceToPath2(id.namespace)}/tables/${id.name}`,
-      query: { purgeRequested: String((_a = options == null ? void 0 : options.purge) != null ? _a : false) }
+      query: { purgeRequested: String(options?.purge ?? false) }
     });
   }
   async loadTable(id) {
@@ -8696,7 +8693,6 @@ var IcebergRestCatalog = class {
    * @param options - Configuration options for the catalog client
    */
   constructor(options) {
-    var _a;
     let prefix = "v1";
     if (options.catalogName) {
       prefix += `/${options.catalogName}`;
@@ -8707,7 +8703,7 @@ var IcebergRestCatalog = class {
       auth: options.auth,
       fetchImpl: options.fetch
     });
-    this.accessDelegation = (_a = options.accessDelegation) == null ? void 0 : _a.join(",");
+    this.accessDelegation = options.accessDelegation?.join(",");
     this.namespaceOps = new NamespaceOperations(this.client, prefix);
     this.tableOps = new TableOperations(this.client, prefix, this.accessDelegation);
   }
@@ -12256,7 +12252,7 @@ function generateCallbackId() {
   return Symbol("auth-callback");
 }
 var isBrowser = () => typeof window !== "undefined" && typeof document !== "undefined";
-var localStorageWriteTests = {
+var inMemoryStorageStoreWriteTests = {
   tested: false,
   writable: false
 };
@@ -12265,26 +12261,26 @@ var supportsLocalStorage = () => {
     return false;
   }
   try {
-    if (typeof globalThis.localStorage !== "object") {
+    if (true) {
       return false;
     }
   } catch (e) {
     return false;
   }
-  if (localStorageWriteTests.tested) {
-    return localStorageWriteTests.writable;
+  if (inMemoryStorageStoreWriteTests.tested) {
+    return inMemoryStorageStoreWriteTests.writable;
   }
   const randomKey = `lswt-${Math.random()}${Math.random()}`;
   try {
-    globalThis.localStorage.setItem(randomKey, randomKey);
-    globalThis.localStorage.removeItem(randomKey);
-    localStorageWriteTests.tested = true;
-    localStorageWriteTests.writable = true;
+    (void 0).setItem(randomKey, randomKey);
+    (void 0).removeItem(randomKey);
+    inMemoryStorageStoreWriteTests.tested = true;
+    inMemoryStorageStoreWriteTests.writable = true;
   } catch (e) {
-    localStorageWriteTests.tested = true;
-    localStorageWriteTests.writable = false;
+    inMemoryStorageStoreWriteTests.tested = true;
+    inMemoryStorageStoreWriteTests.writable = false;
   }
-  return localStorageWriteTests.writable;
+  return inMemoryStorageStoreWriteTests.writable;
 };
 function parseParametersFromURL(href) {
   const result = {};
@@ -13891,7 +13887,7 @@ var internals = {
   /**
    * @experimental
    */
-  debug: !!(globalThis && supportsLocalStorage() && globalThis.localStorage && globalThis.localStorage.getItem("supabase.gotrue-js.locks.debug") === "true")
+  debug: !!(globalThis && supportsLocalStorage() && void 0)
 };
 var LockAcquireTimeoutError = class extends Error {
   constructor(message) {
@@ -14848,7 +14844,7 @@ var GoTrueClient = class _GoTrueClient {
         this.storage = settings.storage;
       } else {
         if (supportsLocalStorage()) {
-          this.storage = globalThis.localStorage;
+          this.storage = void 0;
         } else {
           this.memoryStorage = {};
           this.storage = memoryLocalStorageAdapter(this.memoryStorage);
@@ -15588,16 +15584,16 @@ var GoTrueClient = class _GoTrueClient {
    * // provider tokens from the callback.
    * supabase.auth.onAuthStateChange((event, session) => {
    *   if (session && session.provider_token) {
-   *     window.localStorage.setItem('oauth_provider_token', session.provider_token)
+   *     window.inMemoryStorageStore.setItem('oauth_provider_token', session.provider_token)
    *   }
    *
    *   if (session && session.provider_refresh_token) {
-   *     window.localStorage.setItem('oauth_provider_refresh_token', session.provider_refresh_token)
+   *     window.inMemoryStorageStore.setItem('oauth_provider_refresh_token', session.provider_refresh_token)
    *   }
    *
    *   if (event === 'SIGNED_OUT') {
-   *     window.localStorage.removeItem('oauth_provider_token')
-   *     window.localStorage.removeItem('oauth_provider_refresh_token')
+   *     window.inMemoryStorageStore.removeItem('oauth_provider_token')
+   *     window.inMemoryStorageStore.removeItem('oauth_provider_refresh_token')
    *   }
    * })
    *
@@ -17929,8 +17925,8 @@ var GoTrueClient = class _GoTrueClient {
    *
    *     // clear local and session storage
    *     [
-   *       window.localStorage,
-   *       window.sessionStorage,
+   *       window.inMemoryStorageStore,
+   *       window.inMemorySessionStore,
    *     ].forEach((storage) => {
    *       Object.entries(storage)
    *         .forEach(([key]) => {
@@ -17955,16 +17951,16 @@ var GoTrueClient = class _GoTrueClient {
    * // provider tokens from the callback.
    * supabase.auth.onAuthStateChange((event, session) => {
    *   if (session && session.provider_token) {
-   *     window.localStorage.setItem('oauth_provider_token', session.provider_token)
+   *     window.inMemoryStorageStore.setItem('oauth_provider_token', session.provider_token)
    *   }
    *
    *   if (session && session.provider_refresh_token) {
-   *     window.localStorage.setItem('oauth_provider_refresh_token', session.provider_refresh_token)
+   *     window.inMemoryStorageStore.setItem('oauth_provider_refresh_token', session.provider_refresh_token)
    *   }
    *
    *   if (event === 'SIGNED_OUT') {
-   *     window.localStorage.removeItem('oauth_provider_token')
-   *     window.localStorage.removeItem('oauth_provider_refresh_token')
+   *     window.inMemoryStorageStore.removeItem('oauth_provider_token')
+   *     window.inMemoryStorageStore.removeItem('oauth_provider_refresh_token')
    *   }
    * })
    * ```
@@ -20792,17 +20788,580 @@ function shouldShowDeprecationWarning() {
 }
 if (shouldShowDeprecationWarning()) console.warn("\u26A0\uFE0F  Node.js 20 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 22 or later. For more information, visit: https://github.com/orgs/supabase/discussions/45715");
 
+// src/i18n.ts
+var en = {
+  ribbonTooltip: "InnerLevel: Sync due notes",
+  ribbonSyncDue: "Sync today's due notes",
+  ribbonSyncDueArea: "Sync today's due notes (by area)",
+  ribbonSyncDueIndividual: "Sync today's due notes (individual)",
+  ribbonResyncDue: "Resync today's due notes (force)",
+  ribbonCaptureCurrent: "Capture selection / current note",
+  ribbonOpenInnerLevel: "Open InnerLevel",
+  cmdScheduleReview: "Schedule review for current note",
+  cmdEnableReviewToday: "Enable review for today (1-click)",
+  cmdCaptureCurrent: "Capture selection / current note",
+  cmdSyncDue: "Sync today's due notes",
+  cmdSyncDueArea: "Sync today's due notes (by area)",
+  cmdSyncDueIndividual: "Sync today's due notes (individual)",
+  cmdResyncDue: "Resync today's due notes (force)",
+  cmdOpenInnerLevel: "Open InnerLevel",
+  menuScheduleReview: "InnerLevel: Schedule review...",
+  menuAddReviewToday: "InnerLevel: Enable review for today",
+  menuBatchReview: (count) => `InnerLevel: Schedule review for ${count} notes...`,
+  modalTitle: "Schedule Review in InnerLevel",
+  modalDesc: (filename) => `Configure spaced repetition review for "${filename}"`,
+  modalTargetDate: "Review Date",
+  modalTargetDateDesc: "When this note should be reviewed in InnerLevel",
+  modalQuickToday: "Today",
+  modalQuickTomorrow: "Tomorrow",
+  modalQuick3d: "+3 Days",
+  modalQuick1w: "+1 Week",
+  modalQuick2w: "+2 Weeks",
+  modalArea: "Area / Deck",
+  modalAreaDesc: "Topic grouping (defaults to parent folder)",
+  modalDuration: "Estimated Duration",
+  modalDurationDesc: "Time needed to review this note (e.g. 15m, 30m, 1h)",
+  modalNoteType: "Note Type",
+  modalNoteTypeDesc: "Classification for InnerLevel rune forging",
+  modalLevel: "Comprehension Level",
+  modalLevelDesc: "Current understanding of this topic",
+  modalSaveAndSync: "Save & Sync to InnerLevel",
+  modalSaveOnly: "Save to Note",
+  modalCancel: "Cancel",
+  batchModalTitle: (count) => `Schedule ${count} notes in InnerLevel`,
+  batchModalDesc: (count) => `Apply review schedule to ${count} selected Markdown notes`,
+  batchModalAreaDesc: "Leave empty to preserve each note's folder name",
+  batchApplyToAll: (count) => `Apply to all ${count} notes`,
+  batchApplyAndSync: (count) => `Apply & Sync to InnerLevel`,
+  typeTechnical: "Technical Note",
+  typeStudyNote: "Study Note",
+  typeQuickCapture: "Quick Capture",
+  typeClass: "Class / Lecture",
+  typeProblem: "Problem / Exercise",
+  typePermanent: "Permanent Note",
+  levelPending: "Pending / New",
+  levelDifficult: "Needs Review (Difficult)",
+  levelGood: "Good Understanding",
+  levelMastered: "Mastered",
+  noticeReviewScheduled: (filename, date) => `InnerLevel: Review scheduled for "${filename}" on ${date}`,
+  noticeBatchScheduled: (count) => `InnerLevel: Configured review for ${count} notes`,
+  noticeNoMarkdownOpen: "Open a Markdown note to schedule review",
+  noticeNoDueNotes: "InnerLevel: No due notes found for review today",
+  noticeNotesAlreadySynced: (count) => `InnerLevel: All ${count} due notes are already in InnerLevel. Use 'Resync (force)' to re-send.`,
+  noticeSyncSuccess: (count, areas) => `InnerLevel: Synced ${count} note(s) across ${areas} area(s)`,
+  noticeSyncSuccessIndividual: (count) => `InnerLevel: Synced ${count} individual note(s)`,
+  noticeCaptured: (filename) => `InnerLevel: Captured "${filename}"`,
+  noticeConnectionOk: "InnerLevel: Connection successful",
+  settingHeadingConfig: "Configuration",
+  settingHeadingAccount: "InnerLevel Account",
+  settingHeadingSync: "Sync & Automation",
+  settingHeadingDefaults: "Review Defaults",
+  settingEmail: "Email",
+  settingEmailDesc: "Your registered InnerLevel account email",
+  settingPassword: "Password",
+  settingPasswordDesc: "Your InnerLevel account password used to authenticate",
+  settingPasswordToggle: "Toggle password visibility",
+  settingLanguage: "Plugin Language",
+  settingLanguageDesc: "Choose UI language or follow Obsidian's language",
+  settingLanguageAuto: "Auto (Follow Obsidian)",
+  settingSyncMode: "Sync Mode",
+  settingSyncModeDesc: "Group notes into area summary cards or create individual cards",
+  settingSyncModeArea: "By Area (Grouped with total time)",
+  settingSyncModeIndividual: "Individual (One card per note)",
+  settingAutoSync: "Automatic daily sync",
+  settingAutoSyncDesc: "Sync once on vault startup",
+  settingDefaultDuration: "Default duration (hours)",
+  settingDefaultDurationDesc: "Fallback duration when not specified in note",
+  settingDefaultEnergy: "Default energy cost",
+  settingDefaultEnergyDesc: "Fallback energy cost in InnerLevel",
+  settingDefaultType: "Default note type",
+  settingDefaultTypeDesc: "Used when quickly enabling review for a note",
+  settingFolderFallback: "Folder fallback as area",
+  settingFolderFallbackDesc: "Use parent folder name if 'area' is missing in note frontmatter. Disabled by default to keep unclassified drafts out of study review.",
+  settingConnectionBtn: "Test Connection",
+  settingConnectionDesc: "Use your existing InnerLevel account. Does not create new users."
+};
+var es = {
+  ribbonTooltip: "InnerLevel: Sincronizar notas pendientes",
+  ribbonSyncDue: "Sincronizar notas para hoy",
+  ribbonSyncDueArea: "Sincronizar notas para hoy (por \xE1rea)",
+  ribbonSyncDueIndividual: "Sincronizar notas para hoy (individual)",
+  ribbonResyncDue: "Resincronizar notas para hoy (forzar)",
+  ribbonCaptureCurrent: "Capturar selecci\xF3n / nota actual",
+  ribbonOpenInnerLevel: "Abrir InnerLevel",
+  cmdScheduleReview: "Programar repaso para la nota actual",
+  cmdEnableReviewToday: "Habilitar repaso para hoy (1-clic)",
+  cmdCaptureCurrent: "Capturar selecci\xF3n / nota actual",
+  cmdSyncDue: "Sincronizar notas para hoy",
+  cmdSyncDueArea: "Sincronizar notas para hoy (por \xE1rea)",
+  cmdSyncDueIndividual: "Sincronizar notas para hoy (individual)",
+  cmdResyncDue: "Resincronizar notas para hoy (forzar)",
+  cmdOpenInnerLevel: "Abrir InnerLevel",
+  menuScheduleReview: "InnerLevel: Programar repaso...",
+  menuAddReviewToday: "InnerLevel: Habilitar repaso para hoy",
+  menuBatchReview: (count) => `InnerLevel: Programar repaso para ${count} notas...`,
+  modalTitle: "Programar Repaso en InnerLevel",
+  modalDesc: (filename) => `Configurar repaso espaciado para "${filename}"`,
+  modalTargetDate: "Fecha de Repaso",
+  modalTargetDateDesc: "Cu\xE1ndo debe aparecer esta nota para repasar en InnerLevel",
+  modalQuickToday: "Hoy",
+  modalQuickTomorrow: "Ma\xF1ana",
+  modalQuick3d: "+3 D\xEDas",
+  modalQuick1w: "+1 Semana",
+  modalQuick2w: "+2 Semanas",
+  modalArea: "\xC1rea / Baraja",
+  modalAreaDesc: "Agrupaci\xF3n tem\xE1tica (por defecto toma la carpeta)",
+  modalDuration: "Tiempo Estimado",
+  modalDurationDesc: "Tiempo necesario para repasar esta nota (ej. 15m, 30m, 1h)",
+  modalNoteType: "Tipo de Nota",
+  modalNoteTypeDesc: "Clasificaci\xF3n para el forjado del fragmento en InnerLevel",
+  modalLevel: "Nivel de Comprensi\xF3n",
+  modalLevelDesc: "Dominio actual sobre este tema",
+  modalSaveAndSync: "Guardar y Sincronizar a InnerLevel",
+  modalSaveOnly: "Guardar en la Nota",
+  modalCancel: "Cancelar",
+  batchModalTitle: (count) => `Programar ${count} notas en InnerLevel`,
+  batchModalDesc: (count) => `Aplicar programaci\xF3n de repaso a las ${count} notas seleccionadas`,
+  batchModalAreaDesc: "Deja en blanco para conservar el nombre de carpeta de cada nota",
+  batchApplyToAll: (count) => `Aplicar a las ${count} notas`,
+  batchApplyAndSync: (count) => `Aplicar y Sincronizar a InnerLevel`,
+  typeTechnical: "Nota T\xE9cnica",
+  typeStudyNote: "Nota de Estudio",
+  typeQuickCapture: "Captura R\xE1pida",
+  typeClass: "Clase / Lecci\xF3n",
+  typeProblem: "Problema / Ejercicio",
+  typePermanent: "Nota Permanente",
+  levelPending: "Pendiente / Nueva",
+  levelDifficult: "Requiere Repaso (Dif\xEDcil)",
+  levelGood: "Buena Comprensi\xF3n",
+  levelMastered: "Dominada",
+  noticeReviewScheduled: (filename, date) => `InnerLevel: Repaso programado para "${filename}" el ${date}`,
+  noticeBatchScheduled: (count) => `InnerLevel: Se configur\xF3 el repaso para ${count} notas`,
+  noticeNoMarkdownOpen: "Abre una nota Markdown para programar el repaso",
+  noticeNoDueNotes: "InnerLevel: No hay notas con repaso pendiente para hoy",
+  noticeNotesAlreadySynced: (count) => `InnerLevel: Las ${count} notas pendientes ya est\xE1n en InnerLevel. Usa 'Resync (force)' para reenviarlas.`,
+  noticeSyncSuccess: (count, areas) => `InnerLevel: Sincronizadas ${count} nota(s) en ${areas} \xE1rea(s)`,
+  noticeSyncSuccessIndividual: (count) => `InnerLevel: Sincronizadas ${count} nota(s) individuales`,
+  noticeCaptured: (filename) => `InnerLevel: Capturada "${filename}"`,
+  noticeConnectionOk: "InnerLevel: Conexi\xF3n correcta",
+  settingHeadingConfig: "Configuraci\xF3n",
+  settingHeadingAccount: "Cuenta de InnerLevel",
+  settingHeadingSync: "Sincronizaci\xF3n y Automatizaci\xF3n",
+  settingHeadingDefaults: "Valores por Defecto de Repaso",
+  settingEmail: "Correo Electr\xF3nico",
+  settingEmailDesc: "El correo electr\xF3nico de tu cuenta registrada en InnerLevel",
+  settingPassword: "Contrase\xF1a",
+  settingPasswordDesc: "Contrase\xF1a de tu cuenta para autenticar la sincronizaci\xF3n",
+  settingPasswordToggle: "Mostrar u ocultar contrase\xF1a",
+  settingLanguage: "Idioma del Plugin",
+  settingLanguageDesc: "Elige el idioma de la interfaz o sigue el idioma de Obsidian",
+  settingLanguageAuto: "Autom\xE1tico (Idioma de Obsidian)",
+  settingSyncMode: "Modo de Sincronizaci\xF3n",
+  settingSyncModeDesc: "Agrupar notas en cartas resumen por \xE1rea o crear cartas individuales",
+  settingSyncModeArea: "Por \xC1rea (Agrupadas con tiempo acumulado)",
+  settingSyncModeIndividual: "Individual (Una carta por nota)",
+  settingAutoSync: "Sincronizaci\xF3n diaria autom\xE1tica",
+  settingAutoSyncDesc: "Sincroniza una vez al abrir Obsidian",
+  settingDefaultDuration: "Duraci\xF3n por defecto (horas)",
+  settingDefaultDurationDesc: "Duraci\xF3n de respaldo si no se especifica en la nota",
+  settingDefaultEnergy: "Coste de energ\xEDa por defecto",
+  settingDefaultEnergyDesc: "Coste de energ\xEDa en InnerLevel",
+  settingDefaultType: "Tipo de nota por defecto",
+  settingDefaultTypeDesc: "Usado al habilitar r\xE1pidamente el repaso de una nota",
+  settingFolderFallback: "Usar carpeta si falta el \xE1rea",
+  settingFolderFallbackDesc: "Usa el nombre de la carpeta si la nota no tiene 'area'. Desactivado por defecto para no sincronizar notas pendientes de clasificar.",
+  settingConnectionBtn: "Probar Conexi\xF3n",
+  settingConnectionDesc: "Usa tu cuenta existente de InnerLevel. No crea usuarios nuevos."
+};
+function detectLanguage(setting = "auto") {
+  if (setting === "en") return "en";
+  if (setting === "es") return "es";
+  try {
+    const momentLocale = window.moment?.locale?.() || "";
+    if (momentLocale.toLowerCase().startsWith("es")) return "es";
+    const docLang = document.documentElement.lang || "";
+    if (docLang.toLowerCase().startsWith("es")) return "es";
+    const nav = navigator.language || "";
+    if (nav.toLowerCase().startsWith("es")) return "es";
+  } catch {
+  }
+  return "en";
+}
+function getTranslations(lang) {
+  return lang === "es" ? es : en;
+}
+
+// src/modals/ScheduleReviewModal.ts
+var import_obsidian = require("obsidian");
+function isoToday() {
+  return (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+}
+function addDays(days) {
+  const d = /* @__PURE__ */ new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+function getFrontmatterString(fm, ...keys) {
+  for (const k of keys) {
+    const val = fm[k];
+    if (typeof val === "string" || typeof val === "number") {
+      return String(val).trim();
+    }
+  }
+  return "";
+}
+var ScheduleReviewModal = class extends import_obsidian.Modal {
+  constructor(app, plugin, file) {
+    super(app);
+    this.selectedDate = isoToday();
+    this.selectedDuration = "15m";
+    this.selectedArea = "";
+    this.selectedType = "tecnica";
+    this.selectedLevel = "pendiente";
+    this.plugin = plugin;
+    this.file = file;
+  }
+  onOpen() {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.addClass("innerlevel-schedule-modal");
+    const lang = detectLanguage(this.plugin.settings.language);
+    const t = getTranslations(lang);
+    const fm = this.app.metadataCache.getFileCache(this.file)?.frontmatter || {};
+    const existingDate = getFrontmatterString(fm, "due_date", "proxima-revision", "proxima_revision", "due");
+    if (existingDate && !existingDate.includes("<%")) {
+      this.selectedDate = existingDate;
+    }
+    const existingDuration = getFrontmatterString(fm, "tiempo-repaso", "review_time", "duration");
+    if (existingDuration) {
+      this.selectedDuration = existingDuration;
+    } else {
+      const mins = Math.round((this.plugin.settings.defaultDuration || 0.5) * 60);
+      this.selectedDuration = `${mins}m`;
+    }
+    const existingArea = getFrontmatterString(fm, "area", "cards-deck", "deck", "topic");
+    if (existingArea) {
+      this.selectedArea = existingArea;
+    } else if (this.file.parent && this.file.parent.name && this.file.parent.name !== "/") {
+      this.selectedArea = this.file.parent.name;
+    } else {
+      this.selectedArea = "General";
+    }
+    const existingType = getFrontmatterString(fm, "tipo_nota", "note_type", "type", "tipo");
+    if (existingType) {
+      this.selectedType = existingType;
+    } else {
+      this.selectedType = this.plugin.settings.defaultNoteType || (lang === "es" ? "tecnica" : "technical");
+    }
+    const existingLevel = getFrontmatterString(fm, "nivel-comprension", "understanding_level", "comprehension");
+    if (existingLevel) {
+      this.selectedLevel = existingLevel;
+    }
+    this.titleEl.setText(t.modalTitle);
+    contentEl.createEl("p", {
+      text: t.modalDesc(this.file.basename),
+      cls: "setting-item-description innerlevel-modal-desc"
+    });
+    let dateInputEl;
+    new import_obsidian.Setting(contentEl).setName(t.modalTargetDate).setDesc(t.modalTargetDateDesc).addText((text) => {
+      dateInputEl = text.inputEl;
+      dateInputEl.type = "date";
+      dateInputEl.value = this.selectedDate;
+      dateInputEl.addClass("innerlevel-date-input");
+      text.onChange((val) => {
+        this.selectedDate = val;
+      });
+    });
+    const quickDateContainer = contentEl.createDiv({ cls: "innerlevel-quick-pills" });
+    const quickDateOptions = [
+      { label: t.modalQuickToday, days: 0 },
+      { label: t.modalQuickTomorrow, days: 1 },
+      { label: t.modalQuick3d, days: 3 },
+      { label: t.modalQuick1w, days: 7 },
+      { label: t.modalQuick2w, days: 14 }
+    ];
+    quickDateOptions.forEach((opt) => {
+      const btn = quickDateContainer.createEl("button", {
+        text: opt.label,
+        cls: "innerlevel-pill-btn"
+      });
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.selectedDate = addDays(opt.days);
+        dateInputEl.value = this.selectedDate;
+        quickDateContainer.querySelectorAll("button").forEach((b) => b.removeClass("mod-cta"));
+        btn.addClass("mod-cta");
+      });
+      if (opt.days === 0 && this.selectedDate === isoToday()) {
+        btn.addClass("mod-cta");
+      }
+    });
+    new import_obsidian.Setting(contentEl).setName(t.modalArea).setDesc(t.modalAreaDesc).addText((text) => {
+      text.setValue(this.selectedArea);
+      text.onChange((val) => {
+        this.selectedArea = val.trim();
+      });
+    });
+    let durationInputEl;
+    new import_obsidian.Setting(contentEl).setName(t.modalDuration).setDesc(t.modalDurationDesc).addText((text) => {
+      durationInputEl = text.inputEl;
+      text.setValue(this.selectedDuration);
+      text.onChange((val) => {
+        this.selectedDuration = val.trim();
+      });
+    });
+    const quickDurationContainer = contentEl.createDiv({ cls: "innerlevel-quick-pills" });
+    const quickDurations = ["5m", "15m", "30m", "45m", "1h"];
+    quickDurations.forEach((d) => {
+      const btn = quickDurationContainer.createEl("button", {
+        text: d,
+        cls: "innerlevel-pill-btn"
+      });
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.selectedDuration = d;
+        durationInputEl.value = d;
+        quickDurationContainer.querySelectorAll("button").forEach((b) => b.removeClass("mod-cta"));
+        btn.addClass("mod-cta");
+      });
+      if (this.selectedDuration === d) {
+        btn.addClass("mod-cta");
+      }
+    });
+    new import_obsidian.Setting(contentEl).setName(t.modalNoteType).setDesc(t.modalNoteTypeDesc).addDropdown((dropdown) => {
+      dropdown.addOption(lang === "es" ? "tecnica" : "technical", t.typeTechnical).addOption(lang === "es" ? "nota_estudio" : "study_note", t.typeStudyNote).addOption(lang === "es" ? "captura_rapida" : "quick_capture", t.typeQuickCapture).addOption(lang === "es" ? "clase" : "class", t.typeClass).addOption(lang === "es" ? "problema" : "problem", t.typeProblem).addOption(lang === "es" ? "permanente" : "permanent", t.typePermanent).setValue(this.selectedType).onChange((val) => {
+        this.selectedType = val;
+      });
+    });
+    new import_obsidian.Setting(contentEl).setName(t.modalLevel).setDesc(t.modalLevelDesc).addDropdown((dropdown) => {
+      dropdown.addOption(lang === "es" ? "pendiente" : "pending", t.levelPending).addOption(lang === "es" ? "dificil" : "difficult", t.levelDifficult).addOption(lang === "es" ? "bien" : "good", t.levelGood).addOption(lang === "es" ? "completado" : "mastered", t.levelMastered).setValue(this.selectedLevel).onChange((val) => {
+        this.selectedLevel = val;
+      });
+    });
+    const actionsContainer = contentEl.createDiv({ cls: "innerlevel-modal-actions" });
+    const cancelBtn = actionsContainer.createEl("button", { text: t.modalCancel });
+    cancelBtn.addEventListener("click", () => this.close());
+    const saveOnlyBtn = actionsContainer.createEl("button", { text: t.modalSaveOnly });
+    saveOnlyBtn.addEventListener("click", () => {
+      void (async () => {
+        await this.saveMetadata(lang);
+        this.close();
+      })();
+    });
+    const saveAndSyncBtn = actionsContainer.createEl("button", {
+      text: t.modalSaveAndSync,
+      cls: "mod-cta"
+    });
+    saveAndSyncBtn.addEventListener("click", () => {
+      void (async () => {
+        await this.saveMetadata(lang);
+        this.close();
+        await this.plugin.syncDueNotes(true);
+      })();
+    });
+  }
+  async saveMetadata(lang) {
+    await this.plugin.applyReviewMetadata(
+      this.file,
+      {
+        date: this.selectedDate,
+        duration: this.selectedDuration,
+        area: this.selectedArea || "General",
+        noteType: this.selectedType,
+        level: this.selectedLevel
+      },
+      lang
+    );
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+
+// src/modals/BatchScheduleModal.ts
+var import_obsidian2 = require("obsidian");
+function isoToday2() {
+  return (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+}
+function addDays2(days) {
+  const d = /* @__PURE__ */ new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+var BatchScheduleModal = class extends import_obsidian2.Modal {
+  constructor(app, plugin, files) {
+    super(app);
+    this.selectedDate = isoToday2();
+    this.selectedDuration = "15m";
+    this.overrideArea = "";
+    this.selectedType = "tecnica";
+    this.selectedLevel = "pendiente";
+    this.plugin = plugin;
+    this.files = files;
+  }
+  onOpen() {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.addClass("innerlevel-batch-modal");
+    const lang = detectLanguage(this.plugin.settings.language);
+    const t = getTranslations(lang);
+    this.selectedType = this.plugin.settings.defaultNoteType || (lang === "es" ? "tecnica" : "technical");
+    const mins = Math.round((this.plugin.settings.defaultDuration || 0.5) * 60);
+    this.selectedDuration = `${mins}m`;
+    this.titleEl.setText(t.batchModalTitle(this.files.length));
+    contentEl.createEl("p", {
+      text: t.batchModalDesc(this.files.length),
+      cls: "setting-item-description innerlevel-modal-desc"
+    });
+    let dateInputEl;
+    new import_obsidian2.Setting(contentEl).setName(t.modalTargetDate).setDesc(t.modalTargetDateDesc).addText((text) => {
+      dateInputEl = text.inputEl;
+      dateInputEl.type = "date";
+      dateInputEl.value = this.selectedDate;
+      dateInputEl.addClass("innerlevel-date-input");
+      text.onChange((val) => {
+        this.selectedDate = val;
+      });
+    });
+    const quickDateContainer = contentEl.createDiv({ cls: "innerlevel-quick-pills" });
+    const quickDateOptions = [
+      { label: t.modalQuickToday, days: 0 },
+      { label: t.modalQuickTomorrow, days: 1 },
+      { label: t.modalQuick3d, days: 3 },
+      { label: t.modalQuick1w, days: 7 },
+      { label: t.modalQuick2w, days: 14 }
+    ];
+    quickDateOptions.forEach((opt) => {
+      const btn = quickDateContainer.createEl("button", {
+        text: opt.label,
+        cls: "innerlevel-pill-btn"
+      });
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.selectedDate = addDays2(opt.days);
+        dateInputEl.value = this.selectedDate;
+        quickDateContainer.querySelectorAll("button").forEach((b) => b.removeClass("mod-cta"));
+        btn.addClass("mod-cta");
+      });
+      if (opt.days === 0 && this.selectedDate === isoToday2()) {
+        btn.addClass("mod-cta");
+      }
+    });
+    new import_obsidian2.Setting(contentEl).setName(t.modalArea).setDesc(t.batchModalAreaDesc).addText((text) => {
+      text.setPlaceholder("(Folder name / nombre de carpeta)");
+      text.onChange((val) => {
+        this.overrideArea = val.trim();
+      });
+    });
+    let durationInputEl;
+    new import_obsidian2.Setting(contentEl).setName(t.modalDuration).setDesc(t.modalDurationDesc).addText((text) => {
+      durationInputEl = text.inputEl;
+      text.setValue(this.selectedDuration);
+      text.onChange((val) => {
+        this.selectedDuration = val.trim();
+      });
+    });
+    const quickDurationContainer = contentEl.createDiv({ cls: "innerlevel-quick-pills" });
+    const quickDurations = ["5m", "15m", "30m", "45m", "1h"];
+    quickDurations.forEach((d) => {
+      const btn = quickDurationContainer.createEl("button", {
+        text: d,
+        cls: "innerlevel-pill-btn"
+      });
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.selectedDuration = d;
+        durationInputEl.value = d;
+        quickDurationContainer.querySelectorAll("button").forEach((b) => b.removeClass("mod-cta"));
+        btn.addClass("mod-cta");
+      });
+      if (this.selectedDuration === d) {
+        btn.addClass("mod-cta");
+      }
+    });
+    new import_obsidian2.Setting(contentEl).setName(t.modalNoteType).setDesc(t.modalNoteTypeDesc).addDropdown((dropdown) => {
+      dropdown.addOption(lang === "es" ? "tecnica" : "technical", t.typeTechnical).addOption(lang === "es" ? "nota_estudio" : "study_note", t.typeStudyNote).addOption(lang === "es" ? "captura_rapida" : "quick_capture", t.typeQuickCapture).addOption(lang === "es" ? "clase" : "class", t.typeClass).addOption(lang === "es" ? "problema" : "problem", t.typeProblem).addOption(lang === "es" ? "permanente" : "permanent", t.typePermanent).setValue(this.selectedType).onChange((val) => {
+        this.selectedType = val;
+      });
+    });
+    const actionsContainer = contentEl.createDiv({ cls: "innerlevel-modal-actions" });
+    const cancelBtn = actionsContainer.createEl("button", { text: t.modalCancel });
+    cancelBtn.addEventListener("click", () => this.close());
+    const saveOnlyBtn = actionsContainer.createEl("button", { text: t.batchApplyToAll(this.files.length) });
+    saveOnlyBtn.addEventListener("click", () => {
+      void (async () => {
+        await this.applyBatch(lang);
+        this.close();
+      })();
+    });
+    const saveAndSyncBtn = actionsContainer.createEl("button", {
+      text: t.batchApplyAndSync(this.files.length),
+      cls: "mod-cta"
+    });
+    saveAndSyncBtn.addEventListener("click", () => {
+      void (async () => {
+        await this.applyBatch(lang);
+        this.close();
+        await this.plugin.syncDueNotes(true);
+      })();
+    });
+  }
+  async applyBatch(lang) {
+    for (const file of this.files) {
+      const area = this.overrideArea || (file.parent && file.parent.name && file.parent.name !== "/" ? file.parent.name : "General");
+      await this.plugin.applyReviewMetadata(
+        file,
+        {
+          date: this.selectedDate,
+          duration: this.selectedDuration,
+          area,
+          noteType: this.selectedType,
+          level: this.selectedLevel
+        },
+        lang
+      );
+    }
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+
 // src/main.ts
+var INNERLEVEL_ICON_SVG = `
+<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <g style="stroke: none; shape-rendering: crispEdges;" stroke="none">
+    <!-- Peak Silhouette & Base Outline -->
+    <path fill="#0F172A" stroke="none" d="M4 1h4v1h-4Z M9 1h2v1h-2Z M3 2h1v1h-1Z M11 2h1v1h-1Z M3 3h1v1h-1Z M12 3h1v1h-1Z M3 4h1v1h-1Z M13 4h1v1h-1Z M3 5h1v1h-1Z M13 5h1v1h-1Z M3 6h1v1h-1Z M14 6h1v1h-1Z M3 7h1v1h-1Z M14 7h1v1h-1Z M2 8h1v1h-1Z M14 8h1v1h-1Z M2 9h1v1h-1Z M14 9h1v1h-1Z M1 10h1v1h-1Z M15 10h1v1h-1Z M1 11h1v1h-1Z M15 11h1v1h-1Z M0 12h1v1h-1Z M15 12h1v1h-1Z M0 13h1v1h-1Z M15 13h1v1h-1Z M0 14h16v1h-16Z" />
+    <!-- Summit Ar\xEAte & Lit Limestone (Picu Urriellu / Naranjo de Bulnes) -->
+    <path fill="#F1F5F9" stroke="none" d="M4 2h1v1h-1Z M4 3h1v1h-1Z M4 4h1v1h-1Z M4 5h1v1h-1Z M4 6h1v1h-1Z M4 7h1v1h-1Z M3 8h2v1h-2Z M3 9h2v1h-2Z M2 10h3v1h-3Z M2 11h2v1h-2Z M1 12h2v1h-2Z" />
+    <!-- Silver Mountain Limestone (Picos de Europa) -->
+    <path fill="#CBD5E1" stroke="none" d="M5 2h2v1h-2Z M5 3h2v1h-2Z M5 4h2v1h-2Z M5 5h2v1h-2Z M5 6h2v1h-2Z M5 7h2v1h-2Z M5 8h2v1h-2Z M5 9h2v1h-2Z M5 10h2v1h-2Z M4 11h3v1h-3Z M3 12h4v1h-4Z" />
+    <!-- Natural Warm Ochre Patina (Weathered Limestone) -->
+    <path fill="#D4AF87" stroke="none" d="M7 2h1v1h-1Z M7 3h1v1h-1Z M7 4h1v1h-1Z M7 5h1v1h-1Z M7 6h2v1h-2Z M7 7h2v1h-2Z M7 8h2v1h-2Z M7 9h2v1h-2Z M7 10h3v1h-3Z M7 11h3v1h-3Z M7 12h3v1h-3Z" />
+    <!-- Limestone Shadow -->
+    <path fill="#64748B" stroke="none" d="M8 2h1v1h-1Z M8 3h1v1h-1Z M8 4h2v1h-2Z M8 5h2v1h-2Z M9 6h2v1h-2Z M9 7h2v1h-2Z M9 8h3v1h-3Z M9 9h3v1h-3Z M10 10h3v1h-3Z M10 11h3v1h-3Z M10 12h3v1h-3Z" />
+    <!-- Deep Shadow & East Face Gullies -->
+    <path fill="#475569" stroke="none" d="M9 2h2v1h-2Z M9 3h3v1h-3Z M10 4h3v1h-3Z M10 5h3v1h-3Z M11 6h3v1h-3Z M11 7h3v1h-3Z M12 8h2v1h-2Z M12 9h2v1h-2Z M13 10h2v1h-2Z M13 11h2v1h-2Z M13 12h2v1h-2Z M12 13h3v1h-3Z" />
+    <!-- Alpine Meadow (Vega de Urriellu) -->
+    <path fill="#4D7C0F" stroke="none" d="M1 13h7v1h-7Z" />
+    <!-- Limestone Scree (Pedriza de base) -->
+    <path fill="#94A3B8" stroke="none" d="M8 13h4v1h-4Z" />
+  </g>
+</svg>
+`;
+var OFFICIAL_INNERLEVEL_SUPABASE_URL = "https://gmhrfgxiylwyxodeawrt.supabase.co";
+var OFFICIAL_INNERLEVEL_SUPABASE_ANON_KEY = "sb_publishable_4EhRo3C87utDeeq9eZFFPA_kA5bd0jz";
 var DEFAULT_SETTINGS = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
   email: "",
   password: "",
   defaultDuration: 0.5,
   defaultEnergyCost: 15,
-  dashboardPath: "Dashboard_General.md",
   autoSyncToday: false,
-  syncMode: "area"
+  syncMode: "area",
+  language: "auto",
+  defaultNoteType: "tecnica",
+  folderFallbackAsArea: false
 };
 var DUE_TYPES = /* @__PURE__ */ new Set([
   // Spanish
@@ -20810,28 +21369,149 @@ var DUE_TYPES = /* @__PURE__ */ new Set([
   "nota_estudio",
   "captura_rapida",
   "permanente",
-  "problema",
   // English
   "technical",
   "study_note",
   "quick_capture",
-  "permanent",
-  "problem"
+  "permanent"
 ]);
-var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
+var InnerLevelSyncPlugin = class extends import_obsidian3.Plugin {
   constructor() {
     super(...arguments);
     this.client = null;
   }
+  getLang() {
+    return detectLanguage(this.settings?.language || "auto");
+  }
+  get t() {
+    return getTranslations(this.getLang());
+  }
   async onload() {
     await this.loadSettings();
     this.addSettingTab(new InnerLevelSettingTab(this.app, this));
-    this.addCommand({ id: "capture-current-note", name: "Capture selection / current note", callback: () => this.captureCurrentNote() });
-    this.addCommand({ id: "sync-due-today", name: "Sync today's due notes", callback: () => this.syncDueNotes() });
-    this.addCommand({ id: "sync-due-today-area", name: "Sync today's due notes (by area)", callback: () => this.syncDueNotes(false, "area") });
-    this.addCommand({ id: "sync-due-today-individual", name: "Sync today's due notes (individual)", callback: () => this.syncDueNotes(false, "individual") });
-    this.addCommand({ id: "resync-due-today", name: "Resync today's due notes", callback: () => this.syncDueNotes(true) });
-    this.addCommand({ id: "open-innerlevel", name: "Open InnerLevel", callback: () => window.open("https://inner-level-app.vercel.app/", "_blank") });
+    (0, import_obsidian3.addIcon)("innerlevel-peak", INNERLEVEL_ICON_SVG);
+    (0, import_obsidian3.addIcon)("innerlevel-crystal", INNERLEVEL_ICON_SVG);
+    const t = this.t;
+    const ribbonIconEl = this.addRibbonIcon("innerlevel-peak", t.ribbonTooltip, (_evt) => {
+      void this.syncDueNotes();
+    });
+    ribbonIconEl.addClass("innerlevel-sync-ribbon-icon");
+    ribbonIconEl.addEventListener("contextmenu", (evt) => {
+      evt.preventDefault();
+      const menu = new import_obsidian3.Menu();
+      const currentT = this.t;
+      menu.addItem(
+        (item) => item.setTitle(currentT.ribbonSyncDue).setIcon("refresh-cw").onClick(() => {
+          void this.syncDueNotes();
+        })
+      );
+      menu.addItem(
+        (item) => item.setTitle(currentT.ribbonSyncDueArea).setIcon("folder").onClick(() => {
+          void this.syncDueNotes(false, "area");
+        })
+      );
+      menu.addItem(
+        (item) => item.setTitle(currentT.ribbonSyncDueIndividual).setIcon("file-text").onClick(() => {
+          void this.syncDueNotes(false, "individual");
+        })
+      );
+      menu.addItem(
+        (item) => item.setTitle(currentT.ribbonResyncDue).setIcon("rotate-ccw").onClick(() => {
+          void this.syncDueNotes(true);
+        })
+      );
+      menu.addSeparator();
+      menu.addItem(
+        (item) => item.setTitle(currentT.ribbonCaptureCurrent).setIcon("file-plus").onClick(() => {
+          void this.captureCurrentNote();
+        })
+      );
+      menu.addItem(
+        (item) => item.setTitle(currentT.ribbonOpenInnerLevel).setIcon("external-link").onClick(() => {
+          window.open("https://inner-level-app.vercel.app/", "_blank");
+        })
+      );
+      menu.showAtMouseEvent(evt);
+    });
+    this.addCommand({
+      id: "schedule-review-current",
+      name: t.cmdScheduleReview,
+      checkCallback: (checking) => {
+        const view = this.app.workspace.getActiveViewOfType(import_obsidian3.MarkdownView);
+        if (view && view.file) {
+          if (!checking) {
+            this.openScheduleModal(view.file);
+          }
+          return true;
+        }
+        return false;
+      }
+    });
+    this.addCommand({
+      id: "enable-review-today-current",
+      name: t.cmdEnableReviewToday,
+      checkCallback: (checking) => {
+        const view = this.app.workspace.getActiveViewOfType(import_obsidian3.MarkdownView);
+        if (view && view.file) {
+          if (!checking) {
+            void this.addDefaultReviewMetadata(view.file);
+          }
+          return true;
+        }
+        return false;
+      }
+    });
+    this.addCommand({ id: "capture-current-note", name: t.cmdCaptureCurrent, callback: () => this.captureCurrentNote() });
+    this.addCommand({ id: "sync-due-today", name: t.cmdSyncDue, callback: () => this.syncDueNotes() });
+    this.addCommand({ id: "sync-due-today-area", name: t.cmdSyncDueArea, callback: () => this.syncDueNotes(false, "area") });
+    this.addCommand({ id: "sync-due-today-individual", name: t.cmdSyncDueIndividual, callback: () => this.syncDueNotes(false, "individual") });
+    this.addCommand({ id: "resync-due-today", name: t.cmdResyncDue, callback: () => this.syncDueNotes(true) });
+    this.addCommand({ id: "open-innerlevel", name: t.cmdOpenInnerLevel, callback: () => window.open("https://inner-level-app.vercel.app/", "_blank") });
+    this.registerEvent(
+      this.app.workspace.on("file-menu", (menu, file) => {
+        if (file instanceof import_obsidian3.TFile && file.extension === "md") {
+          const currentT = this.t;
+          menu.addSeparator();
+          menu.addItem((item) => {
+            item.setTitle(currentT.menuScheduleReview).setIcon("calendar-plus").onClick(() => this.openScheduleModal(file));
+          });
+          menu.addItem((item) => {
+            item.setTitle(currentT.menuAddReviewToday).setIcon("innerlevel-peak").onClick(() => {
+              void this.addDefaultReviewMetadata(file);
+            });
+          });
+        }
+      })
+    );
+    this.registerEvent(
+      this.app.workspace.on("files-menu", (menu, files) => {
+        const mdFiles = files.filter((f) => f instanceof import_obsidian3.TFile && f.extension === "md");
+        if (mdFiles.length > 1) {
+          const currentT = this.t;
+          menu.addSeparator();
+          menu.addItem((item) => {
+            item.setTitle(currentT.menuBatchReview(mdFiles.length)).setIcon("calendar-plus").onClick(() => this.openBatchScheduleModal(mdFiles));
+          });
+        }
+      })
+    );
+    this.registerEvent(
+      this.app.workspace.on("editor-menu", (menu, _editor, view) => {
+        if (view.file) {
+          const file = view.file;
+          const currentT = this.t;
+          menu.addSeparator();
+          menu.addItem((item) => {
+            item.setTitle(currentT.menuScheduleReview).setIcon("calendar-plus").onClick(() => this.openScheduleModal(file));
+          });
+          menu.addItem((item) => {
+            item.setTitle(currentT.menuAddReviewToday).setIcon("innerlevel-peak").onClick(() => {
+              void this.addDefaultReviewMetadata(file);
+            });
+          });
+        }
+      })
+    );
     this.app.workspace.onLayoutReady(() => {
       void this.syncAutomatically();
     });
@@ -20839,10 +21519,79 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
   onunload() {
     this.client = null;
   }
+  openScheduleModal(file) {
+    new ScheduleReviewModal(this.app, this, file).open();
+  }
+  openBatchScheduleModal(files) {
+    new BatchScheduleModal(this.app, this, files).open();
+  }
+  async applyReviewMetadata(file, metadata, lang) {
+    await this.app.fileManager.processFrontMatter(file, (rawFm) => {
+      const fm = rawFm;
+      if ("due_date" in fm) fm["due_date"] = metadata.date;
+      else if ("proxima-revision" in fm) fm["proxima-revision"] = metadata.date;
+      else if ("proxima_revision" in fm) fm["proxima_revision"] = metadata.date;
+      else if ("due" in fm) fm["due"] = metadata.date;
+      else {
+        const key = lang === "es" ? "proxima-revision" : "due_date";
+        fm[key] = metadata.date;
+      }
+      if ("note_type" in fm) fm["note_type"] = metadata.noteType;
+      else if ("tipo_nota" in fm) fm["tipo_nota"] = metadata.noteType;
+      else if ("type" in fm) fm["type"] = metadata.noteType;
+      else if ("tipo" in fm) fm["tipo"] = metadata.noteType;
+      else {
+        const key = lang === "es" ? "tipo_nota" : "note_type";
+        fm[key] = metadata.noteType;
+      }
+      if ("area" in fm) fm["area"] = metadata.area;
+      else if ("cards-deck" in fm) fm["cards-deck"] = metadata.area;
+      else if ("deck" in fm) fm["deck"] = metadata.area;
+      else if ("topic" in fm) fm["topic"] = metadata.area;
+      else {
+        fm["area"] = metadata.area;
+      }
+      if ("review_time" in fm) fm["review_time"] = metadata.duration;
+      else if ("tiempo-repaso" in fm) fm["tiempo-repaso"] = metadata.duration;
+      else if ("duration" in fm) fm["duration"] = metadata.duration;
+      else {
+        const key = lang === "es" ? "tiempo-repaso" : "review_time";
+        fm[key] = metadata.duration;
+      }
+      if ("understanding_level" in fm) fm["understanding_level"] = metadata.level;
+      else if ("nivel-comprension" in fm) fm["nivel-comprension"] = metadata.level;
+      else if ("comprehension" in fm) fm["comprehension"] = metadata.level;
+      else {
+        const key = lang === "es" ? "nivel-comprension" : "understanding_level";
+        fm[key] = metadata.level;
+      }
+    });
+    new import_obsidian3.Notice(this.t.noticeReviewScheduled(file.basename, metadata.date));
+  }
+  async addDefaultReviewMetadata(file) {
+    const lang = this.getLang();
+    const fm = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
+    const area = getArea(fm, file) || "General";
+    const mins = Math.round((this.settings.defaultDuration || 0.5) * 60);
+    const duration = `${mins}m`;
+    const defaultType = this.settings.defaultNoteType || (lang === "es" ? "tecnica" : "technical");
+    const today = isoToday3();
+    await this.applyReviewMetadata(
+      file,
+      {
+        date: today,
+        duration,
+        area,
+        noteType: defaultType,
+        level: "pendiente"
+      },
+      lang
+    );
+  }
   async loadSettings() {
     const stored = await this.loadData() || {};
     this.settings = Object.assign({}, DEFAULT_SETTINGS, stored, { password: "" });
-    const currentAuthKey = authStorageKey(this.settings.supabaseUrl);
+    const currentAuthKey = authStorageKey(OFFICIAL_INNERLEVEL_SUPABASE_URL);
     const cleaned = {};
     for (const key of Object.keys(stored)) {
       if (!key.startsWith("sb_") || key === currentAuthKey) {
@@ -20854,7 +21603,7 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
   async saveSettings() {
     this.client = null;
     const stored = await this.loadData() || {};
-    const currentAuthKey = authStorageKey(this.settings.supabaseUrl);
+    const currentAuthKey = authStorageKey(OFFICIAL_INNERLEVEL_SUPABASE_URL);
     const authData = {};
     for (const key of Object.keys(stored)) {
       if (!key.startsWith("sb_") || key === currentAuthKey) {
@@ -20864,7 +21613,6 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
     await this.saveData({ ...authData, ...this.settings, password: "" });
   }
   async getClient() {
-    if (!this.settings.supabaseUrl || !this.settings.supabaseAnonKey) throw new Error("Configura Supabase URL y anon key en los ajustes del plugin.");
     if (!this.client) {
       const storage = {
         getItem: async (key) => {
@@ -20883,7 +21631,15 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
           await this.saveData(data);
         }
       };
-      this.client = createClient(this.settings.supabaseUrl, this.settings.supabaseAnonKey, { auth: { storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+      this.client = createClient(OFFICIAL_INNERLEVEL_SUPABASE_URL, OFFICIAL_INNERLEVEL_SUPABASE_ANON_KEY, {
+        auth: {
+          storage,
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+          lock: async (_name, _acquireTimeout, fn) => await fn(null)
+        }
+      });
     }
     return this.client;
   }
@@ -20900,64 +21656,91 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
   async testConnection() {
     try {
       await this.ensureSession();
-      new import_obsidian.Notice("InnerLevel Sync: conexi\xF3n correcta.");
+      new import_obsidian3.Notice(this.t.noticeConnectionOk);
     } catch (error) {
       this.reportError(error);
     }
   }
   async captureCurrentNote() {
-    var _a;
     try {
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian.MarkdownView);
-      if (!view) throw new Error("Abre una nota Markdown para capturarla.");
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian3.MarkdownView);
+      if (!view) throw new Error(this.t.noticeNoMarkdownOpen);
       const file = view.file;
-      if (!file) throw new Error("La vista activa no tiene un archivo Markdown.");
-      const frontmatter = ((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter) || {};
+      if (!file) throw new Error(this.t.noticeNoMarkdownOpen);
+      const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
       const selection = view.editor.getSelection().trim();
       const description = selection || firstMeaningfulParagraph(view.editor.getValue()) || file.basename;
-      const card = this.makeCard(`obsidian-capture-${stableId(file.path)}-${Date.now()}`, file.basename, description, frontmatter, ["obsidian", "quick-seed"]);
+      const card = this.makeCard(`obsidian-capture-${stableId(file.path)}-${Date.now()}`, file.basename, description, frontmatter, ["obsidian", "quick-seed"], file);
       const { error } = await (await this.ensureSession()).rpc("append_obsidian_card", { p_card: card });
       if (error) throw error;
-      new import_obsidian.Notice(`Capturada: ${file.basename}`);
+      new import_obsidian3.Notice(this.t.noticeCaptured(file.basename));
     } catch (error) {
       this.reportError(error);
     }
   }
   async syncAutomatically() {
-    if (!this.settings.autoSyncToday || this.settings.autoSyncLastRun === isoToday()) return;
+    if (!this.settings.autoSyncToday || this.settings.autoSyncLastRun === isoToday3()) return;
     const synced = await this.syncDueNotes();
     if (synced) {
-      this.settings.autoSyncLastRun = isoToday();
+      this.settings.autoSyncLastRun = isoToday3();
       await this.saveSettings();
     }
   }
   async syncDueNotes(force = false, modeOverride) {
-    var _a;
     try {
       const client = await this.ensureSession();
-      const today = isoToday();
+      const today = isoToday3();
       const mode = modeOverride || this.settings.syncMode || "area";
       const dueNotes = this.app.vault.getMarkdownFiles().filter((file) => {
-        var _a2;
-        const frontmatter = ((_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) || {};
-        return isDue(frontmatter, today);
+        const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
+        return isDue(frontmatter, today, file, this.settings);
       });
+      if (dueNotes.length === 0) {
+        new import_obsidian3.Notice(this.t.noticeNoDueNotes);
+        return true;
+      }
+      let existingRemoteCardIds = /* @__PURE__ */ new Set();
+      try {
+        const { data: { session } } = await client.auth.getSession();
+        const user = session?.user;
+        if (user) {
+          const { data } = await client.from("user_data").select("cards").eq("user_id", user.id).maybeSingle();
+          const userData = data;
+          const inventory = userData?.cards?.inventory;
+          if (Array.isArray(inventory)) {
+            const ids = [];
+            for (const item of inventory) {
+              if (item && typeof item.id === "string") {
+                ids.push(item.id);
+              }
+            }
+            existingRemoteCardIds = new Set(ids);
+          }
+        }
+      } catch (checkErr) {
+        console.warn("[InnerLevel Sync] Could not check remote cards in Supabase:", checkErr);
+      }
       const notesToSync = [];
       for (const file of dueNotes) {
-        const frontmatter = ((_a = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a.frontmatter) || {};
-        if (!force && frontmatter.innerlevel_last_sync === today) continue;
+        const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
+        const areaName = getArea(frontmatter, file, this.settings) || "General";
+        const expectedCardId = mode === "area" ? `obsidian-area-${slug(areaName)}-${today}` : `obsidian-${stableId(file.path)}-${today}`;
+        const isPresentInRemote = existingRemoteCardIds.has(expectedCardId);
+        if (!force && frontmatter.innerlevel_last_sync === today && isPresentInRemote) {
+          continue;
+        }
         const body = await this.app.vault.read(file);
         notesToSync.push({ file, frontmatter, body });
       }
       if (notesToSync.length === 0) {
-        if (!force) new import_obsidian.Notice("Las notas pendientes ya estaban sincronizadas hoy.");
+        new import_obsidian3.Notice(this.t.noticeNotesAlreadySynced(dueNotes.length));
         return true;
       }
       let syncedCount = 0;
       if (mode === "area") {
         const areaGroups = /* @__PURE__ */ new Map();
         for (const item of notesToSync) {
-          const areaName = getArea(item.frontmatter) || "Sin \xC1rea";
+          const areaName = getArea(item.frontmatter, item.file, this.settings) || "Sin \xC1rea";
           if (!areaGroups.has(areaName)) areaGroups.set(areaName, []);
           areaGroups.get(areaName).push(item);
         }
@@ -20996,7 +21779,7 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
             classTypes: ["strategist", "warrior", "creator", "connector", "sage"],
             energyCost,
             duration: Math.round(totalDurationHours * 100) / 100,
-            impact: Math.min(50, items.length * 10),
+            impact: Math.min(100, Math.max(40, items.length * 20)),
             skillBonus: [],
             requirements: {},
             conditions: {},
@@ -21014,16 +21797,16 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
             syncedCount += 1;
           }
         }
-        new import_obsidian.Notice(`Sincronizadas ${syncedCount} notas en ${areaGroups.size} \xE1rea(s).`);
+        new import_obsidian3.Notice(this.t.noticeSyncSuccess(syncedCount, areaGroups.size));
       } else {
         for (const item of notesToSync) {
-          const card = this.makeCard(`obsidian-${stableId(item.file.path)}-${today}`, item.file.basename, dueDescription(item.file, item.frontmatter, item.body), item.frontmatter, ["obsidian", "srs", "due-today"]);
+          const card = this.makeCard(`obsidian-${stableId(item.file.path)}-${today}`, item.file.basename, dueDescription(item.file, item.frontmatter, item.body, this.settings), item.frontmatter, ["obsidian", "srs", "due-today"], item.file);
           const { error } = await client.rpc("append_obsidian_card", { p_card: card });
           if (error) throw error;
           await this.markSynced(item.file, card.id, today);
           syncedCount += 1;
         }
-        new import_obsidian.Notice(`Sincronizadas ${syncedCount} notas individuales para hoy.`);
+        new import_obsidian3.Notice(this.t.noticeSyncSuccessIndividual(syncedCount));
       }
       return true;
     } catch (error) {
@@ -21031,10 +21814,11 @@ var InnerLevelSyncPlugin = class extends import_obsidian.Plugin {
       return false;
     }
   }
-  makeCard(id, name, description, frontmatter, baseTags) {
+  makeCard(id, name, description, frontmatter, baseTags, file) {
     const timing = timingFor(getReviewTime(frontmatter), this.settings);
-    const area = getArea(frontmatter);
-    return { id, name, description, type: "action", rarity: "common", classTypes: ["strategist", "warrior", "creator", "connector", "sage"], energyCost: timing.energyCost, duration: timing.duration, impact: 10, skillBonus: [], requirements: {}, conditions: {}, tags: [...baseTags, ...area ? [slug(area)] : []], createdAt: (/* @__PURE__ */ new Date()).toISOString(), forged: true, usageCount: 0, isOnCooldown: false, priority: priorityFor(frontmatter) };
+    const area = getArea(frontmatter, file, this.settings);
+    const impact = timing.duration <= 0.25 ? 20 : timing.duration <= 0.5 ? 30 : 50;
+    return { id, name, description, type: "action", rarity: "common", classTypes: ["strategist", "warrior", "creator", "connector", "sage"], energyCost: timing.energyCost, duration: timing.duration, impact, skillBonus: [], requirements: {}, conditions: {}, tags: [...baseTags, ...area ? [slug(area)] : []], createdAt: (/* @__PURE__ */ new Date()).toISOString(), forged: true, usageCount: 0, isOnCooldown: false, priority: priorityFor(frontmatter) };
   }
   async markSynced(file, cardId, today) {
     const content = await this.app.vault.read(file);
@@ -21057,61 +21841,263 @@ ${content}`);
   reportError(error) {
     const details = error && typeof error === "object" ? error : {};
     const message = [details.message, details.code && `code: ${details.code}`, details.details, details.hint].filter(Boolean).join(" | ") || (error instanceof Error ? error.message : "Error desconocido");
-    new import_obsidian.Notice(`InnerLevel Sync: ${message}`, 1e4);
+    new import_obsidian3.Notice(`InnerLevel Sync: ${message}`, 1e4);
     console.error("[InnerLevel Sync]", error);
   }
 };
-var InnerLevelSettingTab = class extends import_obsidian.PluginSettingTab {
+var InnerLevelSettingTab = class extends import_obsidian3.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
   }
+  getSettingDefinitions() {
+    const t = this.plugin.t;
+    return [
+      {
+        type: "group",
+        heading: t.settingHeadingAccount,
+        items: [
+          {
+            name: t.settingLanguage,
+            desc: t.settingLanguageDesc,
+            control: {
+              type: "dropdown",
+              key: "language",
+              options: {
+                auto: t.settingLanguageAuto,
+                en: "English",
+                es: "Espa\xF1ol"
+              }
+            }
+          },
+          {
+            name: t.settingEmail,
+            desc: t.settingEmailDesc,
+            control: {
+              type: "text",
+              key: "email",
+              placeholder: "ejemplo@correo.com"
+            }
+          },
+          {
+            name: t.settingPassword,
+            desc: t.settingPasswordDesc,
+            render: (setting) => {
+              this.renderPasswordField(setting, t);
+            }
+          },
+          {
+            name: t.settingConnectionBtn,
+            desc: t.settingConnectionDesc,
+            action: () => {
+              void this.plugin.testConnection();
+            }
+          }
+        ]
+      },
+      {
+        type: "group",
+        heading: t.settingHeadingSync,
+        items: [
+          {
+            name: t.settingSyncMode,
+            desc: t.settingSyncModeDesc,
+            control: {
+              type: "dropdown",
+              key: "syncMode",
+              options: {
+                area: t.settingSyncModeArea,
+                individual: t.settingSyncModeIndividual
+              }
+            }
+          },
+          {
+            name: t.settingAutoSync,
+            desc: t.settingAutoSyncDesc,
+            control: { type: "toggle", key: "autoSyncToday" }
+          },
+          {
+            name: t.settingFolderFallback,
+            desc: t.settingFolderFallbackDesc,
+            control: { type: "toggle", key: "folderFallbackAsArea" }
+          }
+        ]
+      },
+      {
+        type: "group",
+        heading: t.settingHeadingDefaults,
+        items: [
+          {
+            name: t.settingDefaultType,
+            desc: t.settingDefaultTypeDesc,
+            control: {
+              type: "dropdown",
+              key: "defaultNoteType",
+              options: {
+                tecnica: t.typeTechnical,
+                nota_estudio: t.typeStudyNote,
+                captura_rapida: t.typeQuickCapture,
+                clase: t.typeClass,
+                problema: t.typeProblem,
+                permanente: t.typePermanent
+              }
+            }
+          },
+          {
+            name: t.settingDefaultDuration,
+            desc: t.settingDefaultDurationDesc,
+            control: { type: "number", key: "defaultDuration", min: 0, step: 0.25 }
+          },
+          {
+            name: t.settingDefaultEnergy,
+            desc: t.settingDefaultEnergyDesc,
+            control: { type: "number", key: "defaultEnergyCost", min: 0, step: 1 }
+          }
+        ]
+      }
+    ];
+  }
+  getControlValue(key) {
+    if (!isSettingKey(key)) throw new Error(`Unknown setting key: ${key}`);
+    return this.plugin.settings[key];
+  }
+  async setControlValue(key, value) {
+    if (!isSettingKey(key)) throw new Error(`Unknown setting key: ${key}`);
+    switch (key) {
+      case "email":
+      case "password":
+      case "defaultNoteType":
+        if (typeof value !== "string") throw new TypeError(`Invalid value for ${key}`);
+        this.plugin.settings[key] = value;
+        break;
+      case "language":
+        if (value !== "auto" && value !== "en" && value !== "es") throw new TypeError(`Invalid value for ${key}`);
+        this.plugin.settings.language = value;
+        if ("refreshDomState" in this && typeof this.refreshDomState === "function") {
+          this.refreshDomState();
+        }
+        break;
+      case "syncMode":
+        if (value !== "area" && value !== "individual") throw new TypeError(`Invalid value for ${key}`);
+        this.plugin.settings.syncMode = value;
+        break;
+      case "autoSyncToday":
+      case "folderFallbackAsArea":
+        if (typeof value !== "boolean") throw new TypeError(`Invalid value for ${key}`);
+        this.plugin.settings[key] = value;
+        break;
+      case "defaultDuration":
+      case "defaultEnergyCost":
+        if (typeof value !== "number" || !Number.isFinite(value)) throw new TypeError(`Invalid value for ${key}`);
+        this.plugin.settings[key] = value;
+        break;
+    }
+    await this.plugin.saveSettings();
+  }
+  renderPasswordField(setting, t) {
+    let passwordInputEl = null;
+    setting.addText((text) => {
+      passwordInputEl = text.inputEl;
+      text.inputEl.type = "password";
+      text.setPlaceholder("\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022");
+      text.setValue(this.plugin.settings.password || "");
+      text.onChange(async (value) => {
+        this.plugin.settings.password = value;
+        await this.plugin.saveSettings();
+      });
+    });
+    setting.addExtraButton((btn) => {
+      btn.setIcon("eye").setTooltip(t.settingPasswordToggle).onClick(() => {
+        if (!passwordInputEl) return;
+        const isPassword = passwordInputEl.type === "password";
+        passwordInputEl.type = isPassword ? "text" : "password";
+        btn.setIcon(isPassword ? "eye-off" : "eye");
+      });
+    });
+  }
   display() {
+    this.renderSettings();
+  }
+  renderSettings() {
     const { containerEl } = this;
     containerEl.empty();
-    new import_obsidian.Setting(containerEl).setName("General Settings").setHeading();
-    this.textSetting(containerEl, "Supabase URL", "supabaseUrl");
-    this.textSetting(containerEl, "Supabase anon key", "supabaseAnonKey");
-    this.textSetting(containerEl, "Email", "email");
-    this.textSetting(containerEl, "Password", "password");
-    this.textSetting(containerEl, "Dashboard path", "dashboardPath");
-    new import_obsidian.Setting(containerEl).setName("Connection").setDesc("Usa tu cuenta existente de InnerLevel. No crea usuarios nuevos.").addButton((button) => button.setButtonText("Sign in / test").setCta().onClick(() => this.plugin.testConnection()));
-    new import_obsidian.Setting(containerEl).setName("Modo de sincronizaci\xF3n / Sync Mode").setDesc("Elige si deseas crear una carta por cada nota individual o agrupar por \xE1rea mostrando el tiempo total acumulado.").addDropdown(
-      (dropdown) => dropdown.addOption("area", "Por \xC1rea / By Area (cartas agrupadas con tiempo total)").addOption("individual", "Individual (una carta por nota)").setValue(this.plugin.settings.syncMode || "area").onChange(async (value) => {
+    const t = this.plugin.t;
+    new import_obsidian3.Setting(containerEl).setName(t.settingHeadingAccount).setHeading();
+    new import_obsidian3.Setting(containerEl).setName(t.settingLanguage).setDesc(t.settingLanguageDesc).addDropdown(
+      (dropdown) => dropdown.addOption("auto", t.settingLanguageAuto).addOption("en", "English").addOption("es", "Espa\xF1ol").setValue(this.plugin.settings.language || "auto").onChange(async (val) => {
+        this.plugin.settings.language = val;
+        await this.plugin.saveSettings();
+        this.renderSettings();
+      })
+    );
+    new import_obsidian3.Setting(containerEl).setName(t.settingEmail).setDesc(t.settingEmailDesc).addText((text) => {
+      text.setPlaceholder("ejemplo@correo.com");
+      text.setValue(this.plugin.settings.email || "");
+      text.onChange(async (value) => {
+        this.plugin.settings.email = value.trim();
+        await this.plugin.saveSettings();
+      });
+    });
+    const passwordSetting = new import_obsidian3.Setting(containerEl).setName(t.settingPassword).setDesc(t.settingPasswordDesc);
+    this.renderPasswordField(passwordSetting, t);
+    new import_obsidian3.Setting(containerEl).setName(t.settingConnectionBtn).setDesc(t.settingConnectionDesc).addButton(
+      (button) => button.setButtonText(t.settingConnectionBtn).setCta().onClick(() => this.plugin.testConnection())
+    );
+    new import_obsidian3.Setting(containerEl).setName(t.settingHeadingSync).setHeading();
+    new import_obsidian3.Setting(containerEl).setName(t.settingSyncMode).setDesc(t.settingSyncModeDesc).addDropdown(
+      (dropdown) => dropdown.addOption("area", t.settingSyncModeArea).addOption("individual", t.settingSyncModeIndividual).setValue(this.plugin.settings.syncMode || "area").onChange(async (value) => {
         this.plugin.settings.syncMode = value;
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian.Setting(containerEl).setName("Automatic daily sync").setDesc("Sincroniza una vez al abrir Obsidian, despu\xE9s de cargar el vault.").addToggle((toggle) => toggle.setValue(this.plugin.settings.autoSyncToday).onChange(async (value) => {
+    new import_obsidian3.Setting(containerEl).setName(t.settingAutoSync).setDesc(t.settingAutoSyncDesc).addToggle((toggle) => toggle.setValue(this.plugin.settings.autoSyncToday).onChange(async (value) => {
       this.plugin.settings.autoSyncToday = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian.Setting(containerEl).setName("Default duration (hours)").addText((text) => text.setValue(String(this.plugin.settings.defaultDuration)).onChange(async (value) => {
-      this.plugin.settings.defaultDuration = Number(value) || DEFAULT_SETTINGS.defaultDuration;
+    new import_obsidian3.Setting(containerEl).setName(t.settingFolderFallback).setDesc(t.settingFolderFallbackDesc).addToggle((toggle) => toggle.setValue(Boolean(this.plugin.settings.folderFallbackAsArea)).onChange(async (value) => {
+      this.plugin.settings.folderFallbackAsArea = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian.Setting(containerEl).setName("Default energy cost").addText((text) => text.setValue(String(this.plugin.settings.defaultEnergyCost)).onChange(async (value) => {
-      this.plugin.settings.defaultEnergyCost = Number(value) || DEFAULT_SETTINGS.defaultEnergyCost;
-      await this.plugin.saveSettings();
-    }));
-  }
-  textSetting(containerEl, name, key) {
-    new import_obsidian.Setting(containerEl).setName(name).addText((text) => {
-      text.setValue(this.plugin.settings[key]);
-      if (key === "password") text.inputEl.type = "password";
-      text.onChange(async (value) => {
-        this.plugin.settings[key] = value;
+    new import_obsidian3.Setting(containerEl).setName(t.settingHeadingDefaults).setHeading();
+    new import_obsidian3.Setting(containerEl).setName(t.settingDefaultType).setDesc(t.settingDefaultTypeDesc).addDropdown(
+      (dropdown) => dropdown.addOption("tecnica", t.typeTechnical).addOption("nota_estudio", t.typeStudyNote).addOption("captura_rapida", t.typeQuickCapture).addOption("clase", t.typeClass).addOption("problema", t.typeProblem).addOption("permanente", t.typePermanent).setValue(this.plugin.settings.defaultNoteType || "tecnica").onChange(async (value) => {
+        this.plugin.settings.defaultNoteType = value;
         await this.plugin.saveSettings();
-      });
-    });
+      })
+    );
+    new import_obsidian3.Setting(containerEl).setName(t.settingDefaultDuration).setDesc(t.settingDefaultDurationDesc).addText(
+      (text) => text.setValue(String(this.plugin.settings.defaultDuration)).onChange(async (value) => {
+        this.plugin.settings.defaultDuration = Number(value) || DEFAULT_SETTINGS.defaultDuration;
+        await this.plugin.saveSettings();
+      })
+    );
+    new import_obsidian3.Setting(containerEl).setName(t.settingDefaultEnergy).setDesc(t.settingDefaultEnergyDesc).addText(
+      (text) => text.setValue(String(this.plugin.settings.defaultEnergyCost)).onChange(async (value) => {
+        this.plugin.settings.defaultEnergyCost = Number(value) || DEFAULT_SETTINGS.defaultEnergyCost;
+        await this.plugin.saveSettings();
+      })
+    );
   }
 };
-function isoToday() {
+var SETTING_KEYS = [
+  "email",
+  "password",
+  "defaultDuration",
+  "defaultEnergyCost",
+  "autoSyncToday",
+  "syncMode",
+  "language",
+  "defaultNoteType",
+  "folderFallbackAsArea"
+];
+function isSettingKey(key) {
+  return SETTING_KEYS.includes(key);
+}
+function isoToday3() {
   return (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
 }
 function authStorageKey(url) {
-  var _a;
-  const ref = ((_a = url.match(/^https:\/\/([^.]+)\.supabase\.co/)) == null ? void 0 : _a[1]) || "";
+  const ref = url.match(/^https:\/\/([^.]+)\.supabase\.co/)?.[1] || "";
   return `sb_sb-${ref}-auth-token`;
 }
 function stableId(path) {
@@ -21121,13 +22107,12 @@ function slug(value) {
   return stableId(value);
 }
 function firstMeaningfulParagraph(body) {
-  var _a;
-  return ((_a = body.split(/\n\s*\n/).map((part) => part.replace(/^#+\s*/, "").trim()).find(Boolean)) == null ? void 0 : _a.slice(0, 500)) || "";
+  return body.split(/\n\s*\n/).map((part) => part.replace(/^#+\s*/, "").trim()).find(Boolean)?.slice(0, 500) || "";
 }
 function getFMValue(frontmatter, ...keys) {
   for (const key of keys) {
     const val = frontmatter[key];
-    if (val !== void 0 && val !== null && val !== "") {
+    if (typeof val === "string" || typeof val === "number") {
       return String(val).trim();
     }
   }
@@ -21139,8 +22124,16 @@ function getNoteType(frontmatter) {
 function getDueDate(frontmatter) {
   return getFMValue(frontmatter, "due_date", "next_review", "due", "proxima-revision", "proxima_revision", "proxima_review");
 }
-function getArea(frontmatter) {
+function getExplicitArea(frontmatter) {
   return getFMValue(frontmatter, "area", "topic", "subject");
+}
+function getArea(frontmatter, file, settings) {
+  const explicit = getExplicitArea(frontmatter) || getFMValue(frontmatter, "cards-deck", "cards_deck", "deck", "category", "categoria");
+  if (explicit) return explicit;
+  if (settings?.folderFallbackAsArea && file && file.parent && file.parent.name && file.parent.name !== "/") {
+    return file.parent.name;
+  }
+  return explicit || "General";
 }
 function getStatus(frontmatter) {
   return getFMValue(frontmatter, "status", "state", "estado");
@@ -21157,18 +22150,33 @@ function getReviewResult(frontmatter) {
 function getPriority(frontmatter) {
   return getFMValue(frontmatter, "priority", "prioridad");
 }
-function isDue(frontmatter, today) {
+function normalizeType(raw) {
+  return raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w\s_-]/g, "").trim().replace(/\s+/g, "_");
+}
+function matchesDueType(rawType) {
+  if (!rawType) return false;
+  const normalized = normalizeType(rawType);
+  if (DUE_TYPES.has(normalized)) return true;
+  return /^(tecnica|nota_estudio|captura_rapida|permanente|technical|study_note|quick_capture|permanent)$/.test(normalized);
+}
+function isDue(frontmatter, today, file, settings) {
   const type = getNoteType(frontmatter);
   const due = getDueDate(frontmatter);
   const level = getComprehension(frontmatter).toUpperCase();
   const status = getStatus(frontmatter).toLowerCase();
-  const area = getArea(frontmatter);
   const isArchived = status === "\u{1F389} completado / archivado" || status === "archived" || status === "completed" || status === "archivado";
   const isCompleted = level === "COMPLETADO" || level === "COMPLETED";
-  return DUE_TYPES.has(type) && Boolean(area) && due !== "" && due <= today && !isArchived && !isCompleted;
+  if (isArchived || isCompleted) return false;
+  const hasValidDueDate = Boolean(due && due <= today && !due.includes("<%"));
+  if (!hasValidDueDate) return false;
+  const hasType = matchesDueType(type);
+  if (!hasType) return false;
+  const explicitArea = getExplicitArea(frontmatter);
+  const hasArea = Boolean(explicitArea || settings?.folderFallbackAsArea && file?.parent?.name && file.parent.name !== "/");
+  return hasArea;
 }
-function dueDescription(file, frontmatter, body) {
-  const area = getArea(frontmatter);
+function dueDescription(file, frontmatter, body, settings) {
+  const area = getArea(frontmatter, file, settings);
   const level = getComprehension(frontmatter) || "pendiente";
   const time = getReviewTime(frontmatter) || "sin estimar";
   return [
@@ -21216,3 +22224,5 @@ function energyCostForDuration(durationHours, settings) {
   if (durationHours <= 120 / 60) return 35;
   return 50;
 }
+
+/* nosourcemap */

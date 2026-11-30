@@ -20,6 +20,8 @@ proxima_revision: 2026-05-13
 tiempo-estimado: 20min
 resultado-repaso: ""
 intervalo-dias: 7
+innerlevel_card_id: "obsidian-area-ia-agentes-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # A2A - Agent-to-Agent

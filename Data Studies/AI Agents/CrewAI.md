@@ -19,6 +19,8 @@ urgente: false
 proxima-revision: 2026-04-29
 resultado-repaso: ""
 intervalo-dias: 7
+innerlevel_card_id: "obsidian-area-ai-agents-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # CrewAI

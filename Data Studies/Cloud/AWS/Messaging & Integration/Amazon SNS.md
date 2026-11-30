@@ -20,6 +20,8 @@ tiempo-estimado: 2min
 proxima-revision: 2026-08-22
 resultado-repaso: ""
 intervalo-dias: 7
+innerlevel_card_id: "obsidian-area-nube-2026-11-30"
+innerlevel_last_sync: 2026-11-30
 ---
 
 # Amaon SNS (Simple Notification Service)

@@ -2,5 +2,10 @@
   "theme": "system",
   "cssTheme": "AnuPpuccin",
   "accentColor": "#ba6617",
-  "baseFontSize": 17
+  "baseFontSize": 17,
+  "enabledCssSnippets": [
+    "inlineAdmonitionsPluginReadOnly",
+    "dashboard"
+  ],
+  "showRibbon": true
 }

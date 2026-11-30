@@ -1,25 +1,19 @@
 ---
 created: 2026-05-20 01:09
-modified: 2026-08-19
+modified: 2026-11-08
 area: Machine Learning
 tipo_nota: captura_rapida
-status: 🌿 Creciendo
-nivel-comprension: 💡
+status: creciendo
+nivel-comprension: bien
 dias-para-revision:
-ultima-revision: 2026-08-19
-veces-revisado: 1
-tiempo-repaso: ""
-cards-deck: Machine_Learning::MLOps
+tiempo-repaso: 5min
 tags:
   - captura_rapida
   - 2026-05-20
-proxima-revision: 2026-09-18
-tiempo-estimado: 5min
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
-innerlevel_card_id: "obsidian-data-studies-machine-learning-mlops-md-2026-09-21"
-innerlevel_last_sync: 2026-09-21
+proxima-revision: 2027-02-06
+prioridad: media
+innerlevel_card_id: obsidian-area-machine-learning-2026-11-04
+innerlevel_last_sync: 2026-11-04
 ---
 
 # MLOps
@@ -79,4 +73,4 @@ Define las tareas que te ayudarán a subir tu `nivel-comprension` en la próxima
 
 ## 🔗 Conexiones explicadas
 
-- [[ ]] — Se relaciona porque...
+- [[Amazon SageMaker Model Registry]] > **“SageMaker Model Registry is an AWS service that supports the model-management and governance stages of an MLOps lifecycle.”**
