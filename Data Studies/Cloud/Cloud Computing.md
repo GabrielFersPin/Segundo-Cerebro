@@ -1,7 +1,7 @@
 ---
 cards-deck: Nube:Cloud-Computing
 tipo_nota: tecnica
-area: Infraestructura-Nube
+area: Cloud
 nivel-comprension: 🎯
 proxima-revision: ""
 ultima-revision: 2026-08-14

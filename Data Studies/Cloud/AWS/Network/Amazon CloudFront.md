@@ -1,19 +1,19 @@
 ---
 created: 2026-08-14
-modified: 2026-09-01
-area: ""
-tipo_nota: ""
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-01
+modified: 2026-12-17
+area: Cloud
+tipo_nota: tecnica
+status: creciendo
+nivel-comprension: parcial
+proxima-revision: 2026-12-24
 ultima-revision: 2026-09-01
 veces-revisado: 1
-tiempo-repaso: ""
+tiempo-repaso: 10min
 estado: pendiente
 tiempo-estimado: 10min
 resultado-repaso: ""
 intervalo-dias: 7
-prioridad: "media"
+prioridad: alta
 ---
 
 # Amazon CloudFront
@@ -33,7 +33,24 @@ prioridad: "media"
 
 ### 🎯 Detalles / Contenido
 
-<!-- Captura rápida del contenido sin preocuparte por formato perfecto -->
+- **Servicio CDN (Content Delivery Network) global** de AWS: entrega datos, vídeo, aplicaciones y APIs a usuarios de todo el mundo con **baja latencia y altas velocidades** usando **Edge Locations**.
+- Se integra de forma nativa con **[[AWS Shield]]** (protección DDoS) y **[[AWS WAF]]** (protección contra SQLi/XSS).
+
+> [!warning] No confundir en el examen (Fallo Q44)
+> - **Amazon CloudFront** = **CDN global** que entrega contenido/vídeo/apps desde Edge Locations a usuarios finales con baja latencia.
+> - **[[AWS Direct Connect]]** = **conexión física privada dedicada** entre tu centro de datos on-premises y AWS (NO es una CDN).
+> - **[[AWS Global Accelerator]]** = **2 IPs Anycast estáticas** sobre la red privada de AWS para tráfico TCP/UDP sin caché.
+
+## 🧪 Autoevaluación rápida (CLF-C02)
+
+1. **¿Qué servicio de AWS es una CDN que entrega de forma segura datos, vídeo y aplicaciones a usuarios globalmente con baja latencia y alta velocidad?**
+   - A) AWS CloudFormation
+   - B) Amazon CloudFront
+   - C) Amazon Pinpoint
+   - D) AWS Direct Connect
+
+> [!success]- Ver respuesta
+> **B.** **Amazon CloudFront** es la CDN global de AWS basada en Edge Locations. (Direct Connect es enlace privado físico on-prem → AWS).
 
 
 

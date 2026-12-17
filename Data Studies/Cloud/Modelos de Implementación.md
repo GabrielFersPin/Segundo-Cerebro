@@ -1,5 +1,5 @@
 ---
-area: Infraestructura-Nube
+area: Cloud
 cards-deck: Nube::Modelos-Implementacion
 created: 2025-11-20
 modified: 2026-09-30

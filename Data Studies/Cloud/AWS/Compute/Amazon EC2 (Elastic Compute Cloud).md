@@ -1,14 +1,14 @@
 ---
-area: Infraestructura-Nube
+area: Cloud
 created: 2025-11-20
-modified: 2026-11-30
-nivel-comprension: dominado
+modified: 2026-12-17
+nivel-comprension: parcial
 dias-para-revision: 2
-status: archivado
-tiempo-repaso: 30min
+status: creciendo
+tiempo-repaso: 10min
 tipo_nota: tecnica
-proxima-revision: ""
-prioridad: media
+proxima-revision: 2026-12-21
+prioridad: alta
 innerlevel_card_id: obsidian-area-infraestructura-nube-2026-11-30
 innerlevel_last_sync: 2026-11-30
 ---
@@ -107,13 +107,19 @@ El concepto de "elasticidad" es fundamental: puedes escalar verticalmente (cambi
 **Tipo**: Técnica
 
 **Características**:
-- **On-Demand**: Pago por hora/segundo sin compromiso, máxima flexibilidad
-- **Reserved Instances**: Compromiso 1-3 años, ahorro hasta 70%
+- **On-Demand**: Pago por hora/segundo sin compromiso, máxima flexibilidad (infraestructura compartida)
+- **Reserved Instances**: Compromiso 1-3 años, ahorro hasta 72% (infraestructura compartida)
 - **Spot Instances**: Hasta 90% descuento usando capacidad no utilizada, interruptible
 - **Savings Plans**: Compromiso de gasto por hora, más flexible que Reserved
+- **Dedicated Instances**: Instancias en hardware dedicado a un solo cliente, pero **SIN visibilidad ni control del servidor físico (sockets/cores)**
+- **Dedicated Hosts**: **Servidor físico entero dedicado exclusivamente a ti CON visibilidad de sockets y cores** → la opción obligatoria para casi todos los escenarios **BYOL (Bring Your Own License)** por socket o core (Windows Server, SQL Server, Oracle)
 - Factores de precio: tipo de instancia, región, sistema operativo
 
-**Relacionado**: [[Cloud Cost Optimization]] • [[AWS Pricing]]
+> [!warning] Trampas de examen CLF-C02 en EC2 (Q2 y Q45)
+> 1. **BYOL (Bring Your Own License) por socket/core** → **Dedicated Hosts** (NO Dedicated Instances, porque Dedicated Instances no muestran sockets ni cores físicos).
+> 2. **Responsabilidad Compartida en EC2:** el **parcheo del Sistema Operativo (Guest OS)** y del software instalado dentro de EC2 es **responsabilidad del CLIENTE**, no de AWS.
+
+**Relacionado**: [[AWS Billing, Pricing, Organizations y Support]] • [[Modelo de Responsabilidad Compartida y Compliance]]
 
 
 
@@ -189,7 +195,29 @@ Security Group:::Firewall virtual a nivel de instancia que controla tráfico inb
 
 
 
-**📊 Total de flashcards**: 10
+**📊 Total de flashcards**: 12
+
+¿Qué diferencia hay entre EC2 Dedicated Hosts y Dedicated Instances para licencias BYOL?::Dedicated Hosts entrega un servidor físico dedicado con visibilidad de sockets y cores (soporta casi cualquier BYOL); Dedicated Instances usa hardware dedicado pero sin visibilidad de sockets/cores. #aws #ec2 #clf-c02 #card
+
+En el Modelo de Responsabilidad Compartida, ¿quién parchea el sistema operativo de las instancias Amazon EC2?::El cliente (Seguridad EN la nube). AWS parchea solo el hardware físico, la red subyacente y el hipervisor. #aws #ec2 #clf-c02 #card
+
+## 🧪 Autoevaluación rápida (CLF-C02)
+
+1. **¿Qué opción de compra de EC2 soporta el modelo Bring Your Own License (BYOL) para casi cualquier licencia por socket o core?**
+   - A) Reserved Instances
+   - B) Dedicated Instances
+   - C) Dedicated Hosts
+   - D) On-Demand Instances
+
+> [!success]- Ver respuesta
+> **C.** Solo **Dedicated Hosts** da visibilidad física de sockets y cores.
+
+2. **Al usar EC2, ¿quién es responsable de aplicar parches al sistema operativo invitado (Guest OS)?**
+   - A) AWS
+   - B) El cliente
+
+> [!success]- Ver respuesta
+> **B.** En EC2 (IaaS), parchear el SO invitado es siempre responsabilidad del **cliente** (en cambio, en AWS Lambda lo hace AWS).
 
 > 🎯 **Para revisar**: Cmd/Ctrl+P → "Flashcards: Review flashcards"
 

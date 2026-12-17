@@ -6,8 +6,9 @@ tags:
   - gobernanza
   - IAM
 deck: Obsidian::AWS
+area: Cloud
 created: 2026-05-14 10:00
-modified: 2026-05-14 10:00
+modified: 2026-12-17
 status: 🟡
 tipo_nota: clase
 profesor: No especificado
@@ -388,9 +389,12 @@ Es un servicio enfocado en la gestión y gobernanza de datos
 
 ### 🔗 Conexiones
 
+- [[Modelo de Responsabilidad Compartida y Compliance]]
+- [[Auditoría y Monitorización (CloudTrail, Config, CloudWatch, Health)]]
+- [[Identidad y Cifrado (IAM, MFA, Cognito, KMS, CloudHSM)]]
+- [[AWS WAF]]
 - [[Amazon EC2 (Elastic Compute Cloud)]]
-- [[Azure]]
-- [[Infraestructuras y Servicios en la Nube]]
+- [[Cheatsheet y Hoja de Ruta CLF-C02]]
 
 ---
 

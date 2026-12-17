@@ -1,20 +1,20 @@
 ---
 cards-deck: Nube::Ventajas-Desventajas
 tipo_nota: tecnica
-area: Infraestructura-Nube
-nivel-comprension: 🎯
+area: Cloud
+nivel-comprension: parcial
 dias-para-revision: 9
 ultima-revision: 2026-08-22
-tiempo-repaso: 5min
-status: 🎉 Completado / Archivado
+tiempo-repaso: 10min
+status: creciendo
 veces-revisado: 2
 created: 2025-11-20
-modified: 2026-08-22
+modified: 2026-12-17
 tiempo-estimado: 10min
-proxima-revision: ""
+proxima-revision: 2026-12-18
 resultado-repaso: ""
 intervalo-dias: 7
-prioridad: "media"
+prioridad: alta
 ---
 
 # Ventajas y Desventajas de Adoptar la Computación en la Nube
@@ -39,6 +39,21 @@ La adopción de la computación en la nube representa un cambio pragmático en l
 ---
 
 ## ⚙️ Conceptos Clave
+
+### 📌 Las 6 Ventajas Oficiales de AWS Cloud (Clave Examen CLF-C02)
+
+> [!important] Examen CLF-C02 (Q10, Q49, Q59)
+> Memoriza exactamente la redacción oficial de AWS para no caer en distractores:
+> 1. **Cambiar gasto de capital (CapEx) por gasto variable/operativo (OpEx):** reemplaza grandes inversiones iniciales en hardware por costes variables menores según consumo real.
+> 2. **Beneficiarse de economías de escala masivas:** AWS compra a escala global y traslada precios más bajos.
+> 3. **Dejar de adivinar la capacidad (Stop guessing capacity):** escalas arriba o abajo bajo demanda sin sobreaprovisionar ni quedarte corto.
+> 4. **Aumentar la velocidad y la agilidad:** nuevos recursos en minutos en vez de semanas.
+> 5. **Dejar de gastar dinero en operar y mantener centros de datos:** foco en clientes y negocio, no en servidores.
+> 6. **Alcance global en minutos (Go global in minutes):** desplegar en múltiples Regiones con pocos clics.
+
+> [!warning] Concepto clave: ¿Cómo resolver recursos on-prem infrautilizados? → **Elasticidad (Elasticity)**
+> - **Elasticidad:** capacidad de escalar recursos automáticamente **hacia arriba y hacia abajo** según la demanda real, pagando solo por lo que usas y eliminando capacidad ociosa *(no confundir con High Availability, que trata de seguir funcionando ante fallos)*.
+> - **Trampas que AWS NUNCA promete:** ❌ *"hardware a medida para cualquier especificación"*, ❌ *"elimina la necesidad de monitorizar servidores/apps"*, ❌ *"gestiona todas las tareas de compliance/auditoría"*.
 
 ### 📌 Ventajas de la Computación en la Nube
 
@@ -153,7 +168,33 @@ Dependencia de Conectividad en Cloud:::Riesgo operacional donde los servicios cl
 
 ¿Por qué la nube democratiza la tecnología para PYMEs?::Permite acceso a infraestructura y servicios empresariales sin grandes inversiones iniciales, nivelando el campo de juego con empresas grandes #cloud #pymes #economia
 
-CAPEX vs OPEX en cloud::CAPEX (gastos de capital): inversiones iniciales en hardware/software. OPEX (gastos operativos): pagos recurrentes por servicios. Cloud convierte CAPEX en OPEX #cloud #finanzas
+CAPEX vs OPEX en cloud::CAPEX (gastos de capital): inversiones iniciales en hardware/software. OPEX (gastos operativos): pagos recurrentes por servicios. Cloud convierte CAPEX en OPEX #cloud #finanzas #card
+
+¿Qué concepto de AWS Cloud resuelve mejor el problema de tener recursos on-premises infrautilizados?::La Elasticidad (Elasticity), porque permite escalar recursos arriba y abajo según la demanda real y pagar solo por lo usado (no High Availability). #aws #clf-c02 #card
+
+¿Cómo reduce AWS los costes iniciales (upfront costs)?::Reemplazando grandes inversiones de capital (CapEx) por costes variables/operativos (OpEx) más bajos según consumo. #aws #clf-c02 #card
+
+---
+
+## 🧪 Autoevaluación rápida (CLF-C02)
+
+1. **Un usuario tiene servidores on-premises muy infrautilizados. ¿Qué concepto de AWS Cloud resuelve MEJOR este problema?**
+   - A) High availability
+   - B) Elasticity
+   - C) Loose coupling
+   - D) Security
+
+> [!success]- Ver respuesta
+> **B.** **Elasticity** ajusta la capacidad arriba y abajo según demanda real, evitando pagar por capacidad ociosa.
+
+2. **¿Cuáles DOS son ventajas reales de usar AWS?**
+   - A) Cambiar CapEx por OpEx (costes variables)
+   - B) Proveer hardware personalizado para cualquier especificación
+   - C) Eliminar la necesidad de adivinar capacidad de infraestructura
+   - D) Eliminar la necesidad de monitorizar servidores y apps
+
+> [!success]- Ver respuesta
+> **A y C.** B y D son falsas: AWS usa infraestructura estandarizada y el cliente sigue monitorizando sus apps/EC2.
 
 ¿Qué ventajas ofrece cloud para trabajo remoto?::Acceso desde cualquier dispositivo con internet, sincronización automática, colaboración en tiempo real, y no depende de estar en la oficina #cloud #trabajo-remoto
 

@@ -1,7 +1,7 @@
 ---
 created: 2026-08-11 14:47
 modified: 2026-11-30
-area: AWS Trusted Advisor
+area: Cloud
 tipo_nota: captura_rapida
 status: creciendo
 nivel-comprension: bien
@@ -40,6 +40,10 @@ innerlevel_last_sync: 2026-11-30
 - **Seguridad**: Detecta brechas de seguridad y permisos abiertos o desconfigurados.
 - **Tolerancia a Fallos**: Evalúa la redundancia y disponibilidad de la arquitectura.
 - **Límites de Servicio**: Notifica cuando el uso de un servicio se acerca a las cuotas o límites de la cuenta.
+
+> [!warning] No confundir con AWS Config *(Fallo Q16)*
+> - **AWS Trusted Advisor** da **recomendaciones de buenas prácticas** (coste, seguridad, rendimiento, tolerancia a fallos, cuotas).
+> - **[[Auditoría y Monitorización (CloudTrail, Config, CloudWatch, Health)|AWS Config]]** audita y evalúa la **configuración de tus recursos**, detecta recursos *non-compliant* contra reglas y **notifica cuando cambia la configuración de un recurso**.
 
 ---
 

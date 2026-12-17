@@ -1,18 +1,18 @@
 ---
 created: 2026-08-14
-modified: 2026-08-14
-area: ""
-tipo_nota: ""
-status: 🌱
-nivel-comprension: ""
-proxima-revision: 2026-09-13
+modified: 2026-12-17
+area: Cloud
+tipo_nota: tecnica
+status: semilla
+nivel-comprension: duda
+proxima-revision: 2026-12-24
 ultima-revision: ""
 veces-revisado: 0
-tiempo-repaso: ""
+tiempo-repaso: 10min
 estado: "pendiente"
 resultado-repaso: ""
 intervalo-dias: 7
-prioridad: "media"
+prioridad: alta
 ---
 
 # AWS Site-to-Site VPN
@@ -32,7 +32,20 @@ prioridad: "media"
 
 ### 🎯 Detalles / Contenido
 
-<!-- Captura rápida del contenido sin preocuparte por formato perfecto -->
+- **AWS Site-to-Site VPN** crea túneles **IPsec cifrados sobre el Internet público** para conectar tu centro de datos on-premises con tu [[Amazon VPC (Virtual Private Cloud)|VPC]] en AWS.
+- **Rápido de configurar** (minutos/horas) y más económico que un enlace físico dedicado, aunque su ancho de banda y latencia dependen de Internet.
+
+#### Los DOS servicios gestionados de AWS para extender un data center on-premises a la red de AWS *(Fallo Q55)*
+
+| Servicio | Medio de conexión | Ventaja principal |
+| :--- | :--- | :--- |
+| **AWS VPN (Site-to-Site VPN)** | Túnel **cifrado sobre Internet público** | Rápido de aprovisionar, bajo coste, cifrado nativo |
+| **[[AWS Direct Connect]]** | **Conexión física privada dedicada** (sin pasar por Internet) | Baja latencia consistente, gran ancho de banda, tráfico privado |
+
+> [!warning] Trampa de examen (Q55)
+> Para **extender un data center on-premises a la red de AWS**, los dos servicios son **AWS VPN** y **AWS Direct Connect**.
+> - ❌ **Amazon Route 53** es un servicio **DNS** (no conecta redes on-prem con tu VPC).
+> - ❌ **NAT Gateway** permite a instancias en subredes privadas salir a Internet (no extiende un data center on-prem).
 
 
 
@@ -50,7 +63,20 @@ prioridad: "media"
 
 ## 🎴 Flashcards
 
-_Flashcards pendientes de crear_
+¿Qué DOS servicios gestionados de AWS permiten extender un centro de datos on-premises hacia la red de AWS?::AWS VPN (túnel cifrado por Internet) y AWS Direct Connect (conexión física privada dedicada). #aws #vpn #clf-c02 #card
+
+¿Qué diferencia principal existe entre AWS Site-to-Site VPN y AWS Direct Connect?::Site-to-Site VPN usa túneles cifrados sobre Internet público (rápido y barato); Direct Connect usa una conexión física privada dedicada (menor latencia y rendimiento más consistente). #aws #vpn #clf-c02 #card
+
+## 🧪 Autoevaluación rápida (CLF-C02)
+
+1. **¿Qué DOS servicios gestionados de AWS pueden usarse para extender un centro de datos on-premises a la red de AWS?**
+   - A) NAT Gateway
+   - B) AWS VPN
+   - C) Amazon Route 53
+   - D) AWS Direct Connect
+
+> [!success]- Ver respuesta
+> **B y D.** **AWS VPN** (túnel cifrado por Internet) y **AWS Direct Connect** (enlace físico dedicado). Route 53 es DNS.
 
 > 💡 **Formato recomendado**:
 > - Inline: `¿Pregunta?::Respuesta #tags`

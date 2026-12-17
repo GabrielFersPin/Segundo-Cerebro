@@ -1,19 +1,19 @@
 ---
 created: 2026-08-17
-modified: 2026-09-01
-area: ""
-tipo_nota: ""
-status: 🌿 Creciendo
-nivel-comprension: 💡
-proxima-revision: 2026-10-31
+modified: 2026-12-17
+area: Cloud
+tipo_nota: tecnica
+status: creciendo
+nivel-comprension: parcial
+proxima-revision: 2026-12-23
 ultima-revision: 2026-09-01
 veces-revisado: 1
-tiempo-repaso: ""
+tiempo-repaso: 10min
 estado: pendiente
 tiempo-estimado: 10min
 resultado-repaso: ""
 intervalo-dias: 7
-prioridad: "media"
+prioridad: alta
 ---
 
 # Amazon VPC (Virtual Private Cloud) 
@@ -41,7 +41,8 @@ prioridad: "media"
    * **Subredes:** Divisiones de la VPC (públicas o privadas) asignadas a una AZ específica.
    * **Route Tables (Tablas de Ruteo):** Reglas que determinan a dónde se dirige el tráfico de red.
    * **Internet Gateway (IGW):** Permite la comunicación entre los recursos de la VPC e Internet.
-   * **Security Groups & NACLs:** Capas de seguridad y cortafuegos.
+   * **Security Groups & NACLs:** Capas de seguridad y cortafuegos (permiten o bloquean tráfico, **no** capturan logs).
+   * **VPC Flow Logs (¡Clave examen Q8!):** Característica de Amazon VPC que **captura información/metadatos sobre el tráfico IP** que entra y sale de las interfaces de red (ENIs) en una VPC, subred o instancia EC2. Sirve para análisis de seguridad, auditoría de compliance y troubleshooting de conectividad (los logs se envían a CloudWatch Logs o S3).
 4. **Modelo de Coste (Muy importante para la certificación):**
    * Crear VPCs, Subredes e Internet Gateways es **100% GRATIS**.
    * Solo pagas por componentes adicionales de tráfico como *NAT Gateways*, *VPC Endpoints* o *VPNs*.
@@ -67,6 +68,19 @@ prioridad: "media"
 ¿Tiene algún coste la creación de una VPC básica, subredes e Internet Gateway? :: No, la VPC, las subredes y los IGWs son totalmente gratuitos. Solo se pagan componentes de tráfico como NAT Gateways o VPC Endpoints. #card
 
 ¿Qué función cumple el bloque CIDR en una VPC? :: Define el rango de direcciones IP privadas que estarán disponibles dentro de esa red virtual. #card
+
+¿Qué característica de Amazon VPC permite capturar información sobre el tráfico IP que llega o sale de las instancias EC2? :: VPC Flow Logs (captura metadatos del tráfico IP a nivel de VPC, subred o ENI; no confundir con NACLs o Security Groups, que filtran tráfico). #aws #vpc #clf-c02 #card
+
+## 🧪 Autoevaluación rápida (CLF-C02)
+
+1. **¿Qué característica de Amazon VPC permite a los usuarios capturar información sobre el tráfico IP que llega a las instancias Amazon EC2?**
+   - A) Network ACLs
+   - B) VPC Flow Logs
+   - C) Security groups
+   - D) Elastic network interfaces
+
+> [!success]- Ver respuesta
+> **B.** **VPC Flow Logs** captura metadatos del tráfico IP entrante y saliente (NACLs y Security Groups permiten/bloquean tráfico, no lo registran).
 
 > 💡 **Formato recomendado**:
 > - Inline: `¿Pregunta?::Respuesta #tags`

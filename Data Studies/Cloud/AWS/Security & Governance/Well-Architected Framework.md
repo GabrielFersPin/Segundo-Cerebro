@@ -1,19 +1,13 @@
 ---
 created: 2026-08-05
-modified: 2026-08-07
-area: "Cloud"
-tipo_nota: "🔬 Técnica/Científica"
-status: 🌿
-nivel-comprension: "🤔 Entiendo parcialmente"
-proxima_revision: 2026-08-14
-ultima_revision: 2026-08-07
-veces_revisado: 1
-tiempo_repaso: "15min"
-cards-deck: Nube
-proxima-revision: 2026-08-14
-resultado-repaso: ""
-intervalo-dias: 7
-prioridad: "media"
+modified: 2026-12-17
+area: Cloud
+tipo_nota: tecnica
+status: creciendo
+nivel-comprension: parcial
+proxima-revision: 2026-12-19
+tiempo-repaso: 10min
+prioridad: alta
 ---
 
 # Well-Architected Framework — Los 6 pilares de buenas prácticas
@@ -114,13 +108,43 @@ flowchart TB
 
 ---
 
+## ⚠️ Claves de examen CLF-C02 (Fallos Q24 y Q27)
+
+### 1. Well-Architected Framework vs. AWS CAF
+- **Well-Architected Framework** = **6 Pilares** técnicos para diseñar y evaluar cargas de trabajo en la nube.
+- **[[AWS CAF, 7 Rs y Disaster Recovery|AWS Cloud Adoption Framework (CAF)]]** = **6 Perspectivas** (*Business, People, Governance, Platform, Security, Operations*) para guiar la transformación organizacional hacia la nube.
+
+### 2. Pilar Reliability → Gestión del Cambio (Change Management)
+Para lograr fiabilidad mediante *change management* en AWS, dos pasos oficiales son:
+1. Usar **AWS Config** para generar un **inventario de recursos** y auditar cambios de configuración.
+2. Usar **AWS CloudTrail** para registrar todas las **llamadas API** en un log auditable (clave para análisis de causa raíz).
+
+*(No confundir con GuardDuty —detección de amenazas—, ACM —certificados SSL/TLS— ni Service Limits —cuotas—).*
+
+---
+
 ## 🎴 Flashcards
 
-¿Cuáles son los 6 pilares del Well-Architected Framework?::Operational Excellence; Security; Reliability; Performance Efficiency; Cost Optimization; Sustainability
+¿Cuáles son los 6 pilares del Well-Architected Framework?::Operational Excellence; Security; Reliability; Performance Efficiency; Cost Optimization; Sustainability #aws #clf-c02 #card
 
-¿Qué mide MTTR?::Mean Time To Recovery — tiempo medio para recuperar un servicio tras un fallo
+¿Qué diferencia hay entre los 6 pilares del Well-Architected y las 6 perspectivas del AWS CAF?::Well-Architected (6 pilares) evalúa el diseño técnico de arquitecturas; AWS CAF (6 perspectivas) guía a la organización en su transformación y adopción de la nube. #aws #clf-c02 #card
 
-¿Qué práctica reduce latencia para usuarios globales?::Usar CDN y caching en el borde
+Según Well-Architected (Reliability), ¿qué DOS servicios de AWS apoyan la gestión del cambio (change management)?::AWS Config (inventario y seguimiento de configuración) y AWS CloudTrail (registro auditable de llamadas API). #aws #clf-c02 #card
+
+¿Qué mide MTTR?::Mean Time To Recovery — tiempo medio para recuperar un servicio tras un fallo #card
+
+¿Qué práctica reduce latencia para usuarios globales?::Usar CDN y caching en el borde #card
+
+## 🧪 Autoevaluación rápida (CLF-C02)
+
+1. **Según el AWS Well-Architected Framework, ¿qué DOS acciones de gestión del cambio (change management) ayudan a lograr Reliability?**
+   - A) Usar AWS Certificate Manager para aprobar recursos
+   - B) Usar AWS Config para generar un inventario de recursos AWS
+   - C) Usar AWS CloudTrail para registrar llamadas API en un log auditable
+   - D) Usar service limits para impedir cambios de usuarios
+
+> [!success]- Ver respuesta
+> **B y C.** Config (inventario/cambios de configuración) y CloudTrail (log auditable de llamadas API).
 
 ---
 

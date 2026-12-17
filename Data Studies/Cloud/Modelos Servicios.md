@@ -1,7 +1,7 @@
 ---
 cards-deck: Nube::Modelos-Servicios
 tipo_nota: tecnica
-area: Infraestructura-Nube
+area: Cloud
 nivel-comprension: 🎯
 dias-para-revision: 195
 ultima-revision: 2026-09-30

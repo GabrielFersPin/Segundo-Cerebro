@@ -4,7 +4,7 @@ created: 2025-11-02
 modified: 2026-08-14
 status: 🎉 Completado / Archivado
 tipo_nota: tecnica
-area: Infraestructura-Nube
+area: Cloud
 nivel-comprension: 🎯
 proxima-revision: ""
 ultima-revision: 2026-08-14

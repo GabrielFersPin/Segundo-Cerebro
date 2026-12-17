@@ -1,17 +1,17 @@
 ---
 created: 2026-09-04
-modified: 2026-09-04
-area: ""
-tipo_nota: captura_rapida
-status: 🌱
-nivel-comprension: ""
-proxima-revision: 2026-09-07
+modified: 2026-12-17
+area: Cloud
+tipo_nota: tecnica
+status: creciendo
+nivel-comprension: parcial
+proxima-revision: 2026-12-25
 ultima-revision: 2026-09-04
 veces-revisado: 0
-tiempo-repaso: 5min
+tiempo-repaso: 10min
 resultado-repaso: ""
 intervalo-dias: 7
-prioridad: "media"
+prioridad: alta
 innerlevel_card_id: "obsidian-area-data-analytics-2026-11-30"
 innerlevel_last_sync: 2026-11-30
 ---
@@ -43,10 +43,11 @@ Se utiliza para:
 - Alimentar dashboards de herramientas como QuickSight.
 - Crear procesos de inteligencia empresarial y analítica histórica.
 
-A diferencia de Athena:
+A diferencia de Athena y RDS *(Clave Examen CLF-C02 — Q54)*:
 
-- Redshift: almacena los datos en un warehouse optimizado para análisis repetidos y consultas complejas.
-- [[Amazon Athena]]: consulta directamente archivos almacenados en S3 y cobra principalmente por los datos escaneados.
+- **Amazon Redshift (Data Warehouse / OLAP):** almacenamiento columnar gestionado para **data warehousing** y consultas analíticas SQL complejas sobre terabytes o petabytes.
+- **[[Amazon RDS]] / [[Amazon Aurora]] (OLTP):** bases de datos relacionales para transacciones operativas del día a día (pedidos, usuarios), **NO** son data warehouses.
+- **[[Amazon Athena]]:** consultas SQL serverless directamente sobre archivos en S3 pagando por datos escaneados.
 
 
 ---
@@ -62,7 +63,20 @@ A diferencia de Athena:
 
 ## 🎴 Flashcards
 
-_Flashcards pendientes de crear_
+¿Qué servicio de AWS está diseñado específicamente para Data Warehousing en la nube?::Amazon Redshift, un servicio de data warehouse gestionado para ejecutar consultas analíticas SQL complejas a escala de petabytes (OLAP). #aws #redshift #clf-c02 #card
+
+¿Por qué NO elegir Amazon RDS cuando el enunciado pide un Data Warehouse?::Porque RDS está optimizado para cargas transaccionales (OLTP), mientras que Amazon Redshift está optimizado para Data Warehousing y analítica masiva (OLAP). #aws #redshift #clf-c02 #card
+
+## 🧪 Autoevaluación rápida (CLF-C02)
+
+1. **¿Qué servicio proporciona a un usuario la capacidad de hacer data warehousing en la nube de AWS?**
+   - A) Amazon VPC
+   - B) Amazon Redshift
+   - C) Amazon EFS
+   - D) Amazon RDS
+
+> [!success]- Ver respuesta
+> **B.** **Data warehouse** en AWS siempre equivale a **Amazon Redshift**.
 
 > 💡 **Formato recomendado**:
 > - Inline: `¿Pregunta?::Respuesta #tags`

@@ -1,11 +1,11 @@
 ---
 created: 2026-08-20
-modified: 2026-12-10
+modified: 2026-12-17
 area: Cloud
 tipo_nota: captura_rapida
-status: maduro
-nivel-comprension: dominado
-proxima-revision: 2027-02-23
+status: creciendo
+nivel-comprension: parcial
+proxima-revision: 2026-12-25
 tiempo-repaso: 5min
 prioridad: media
 innerlevel_card_id: obsidian-area-cloud-2026-12-10
@@ -35,6 +35,10 @@ Características típicas:
 - ideal para backups, archivos, cumplimiento y retención a largo plazo,
 - recuperación puede ser más lenta (no está pensado para acceso frecuente).
 
+> [!warning] Casos de uso exactos en el examen CLF-C02 *(Fallo Q33)*
+> - ✅ **Sí sirve para:** **Active archives** (archivos retenidos por compliance o referencia histórica) y **Long-term analytic data** (datos analíticos a largo plazo guardados para futuros análisis).
+> - ❌ **NO sirve para:** datos cacheados (*cached data*), registros activos de bases de datos (*active database records*) ni recursos dinámicos de webs (*dynamic website assets*).
+
 ---
 
 ## 🔑 Keywords / Conceptos clave
@@ -56,7 +60,9 @@ Características típicas:
 
 ¿Cuál es la principal limitación de Glacier?::La recuperación suele ser más lenta que en almacenamiento de acceso frecuente. #aws #glacier#card
 
-¿Glacier está pensado para acceso frecuente o para archivado?::Para archivado y datos de acceso infrecuente. #aws #glacier#card  
+¿Glacier está pensado para acceso frecuente o para archivado?::Para archivado y datos de acceso infrecuente. #aws #glacier #card
+
+¿Qué DOS tipos de datos son adecuados para Amazon S3 Glacier en el examen CLF-C02?::Long-term analytic data (datos analíticos a largo plazo) y Active archives (archivos históricos/compliance). No sirve para caché, BD activa ni assets web dinámicos. #aws #glacier #clf-c02 #card
 
 > 💡 **Formato recomendado**:
 > - Inline: `¿Pregunta?::Respuesta #tags`
